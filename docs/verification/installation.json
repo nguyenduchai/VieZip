@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "build": "2",
+  "installed": "/Applications/ZipBrowser.app",
+  "backup": "/Users/admin/Library/Application Support/ZipBrowser/Backups/ZipBrowser-before-build2-20261008-082358.app",
+  "binary_sha256": "1c5808b8ec6557c775c0264d5526af2437eb7f6350e6ed82447299cf1f2096cf",
+  "tree_matches_release": true,
+  "signature_verified": true
+}

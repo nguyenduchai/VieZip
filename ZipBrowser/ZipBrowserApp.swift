@@ -6,6 +6,10 @@ struct ZipBrowserApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
     init() {
+        if UserDefaults.standard.integer(forKey: "browserLayoutRevision") < 1 {
+            UserDefaults.standard.set("Danh sách", forKey: "defaultViewMode")
+            UserDefaults.standard.set(1, forKey: "browserLayoutRevision")
+        }
         UserDefaults.standard.register(defaults: [
             "revealAfterExtract": true,
             "extractBesideArchive": false,
@@ -13,7 +17,7 @@ struct ZipBrowserApp: App {
             "maxTextPreviewMB": 2.0,
             "textPreviewFontSize": 12.0,
             "toolDirOverride": "",
-            "defaultViewMode": "Cột",
+            "defaultViewMode": "Danh sách",
             "showHiddenFiles": false,
             "textWrap": true,
             "imageBackground": "auto",
@@ -28,8 +32,9 @@ struct ZipBrowserApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .frame(minWidth: 800, minHeight: 580)
+                .frame(minWidth: 1000, minHeight: 600)
         }
+        .defaultSize(width: 1240, height: 760)
         Settings {
             SettingsView()
         }

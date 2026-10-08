@@ -30,6 +30,12 @@ class ArchiveTab: Identifiable {
     var model = ArchiveModel()
     var selectedFolder: String? = ""
     var sortOrder = [KeyPathComparator(\ArchiveEntry.name)]
+    var viewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "defaultViewMode") ?? "") ?? .list
+    var inspectorSection = InspectorSection.preview
+    private var backPaths: [String] = []
+    private var forwardPaths: [String] = []
+    var canGoBack: Bool { !backPaths.isEmpty }
+    var canGoForward: Bool { !forwardPaths.isEmpty }
     /// File đang mở/chờ mở ở tab (kể cả khi load chưa xong) — để chống trùng tab.
     var openingURL: URL?
     /// Chuỗi thư mục từ gốc tới cột đang xem, ví dụ ["", "docs", "docs/sub"].
@@ -54,6 +60,28 @@ class ArchiveTab: Identifiable {
 
     /// Hiển thị 1 thư mục (đồng bộ sidebar + cột + model).
     func showFolder(_ path: String) {
+        guard path != model.currentPath else { return }
+        backPaths.append(model.currentPath)
+        forwardPaths = []
+        model.searchText = ""
+        applyFolder(path)
+    }
+
+    func goBack() {
+        guard let path = backPaths.popLast() else { return }
+        forwardPaths.append(model.currentPath)
+        model.searchText = ""
+        applyFolder(path)
+    }
+
+    func goForward() {
+        guard let path = forwardPaths.popLast() else { return }
+        backPaths.append(model.currentPath)
+        model.searchText = ""
+        applyFolder(path)
+    }
+
+    private func applyFolder(_ path: String) {
         model.navigate(to: path)
         selectedFolder = path
         columnPath = Self.chain(for: path)
@@ -62,6 +90,8 @@ class ArchiveTab: Identifiable {
 
     func open(url: URL) {
         openingURL = url
+        backPaths = []
+        forwardPaths = []
         model.open(url: url)
         selectedFolder = ""
         columnPath = [""]
@@ -76,15 +106,26 @@ class Workspace {
     var tabs: [ArchiveTab] = [ArchiveTab()]
     var selectedID: UUID?
     var showPreview = UserDefaults.standard.object(forKey: "showPreviewDefault") as? Bool ?? true
-    var viewMode: ViewMode = ViewMode(
-        rawValue: UserDefaults.standard.string(forKey: "defaultViewMode") ?? ""
-    ) ?? .columns
-    /// Rộng panel preview chế độ list (nil = tự động theo cửa sổ).
-    var previewWidth: Double?
-    /// Rộng cột preview chế độ columns (nil = tự động theo cửa sổ).
-    var columnPreviewWidth: Double?
-    /// Rộng đo được của panel preview (để co/giãn cửa sổ cho vừa).
-    var measuredPreviewWidth: Double = 0
+    var viewMode: ViewMode {
+        get { selectedTab?.viewMode ?? .list }
+        set { selectedTab?.viewMode = newValue }
+    }
+    var showSidebar = true
+    var sidebarWidth = UserDefaults.standard.object(forKey: "browserSidebarWidth") as? Double ?? 200 {
+        didSet { UserDefaults.standard.set(sidebarWidth, forKey: "browserSidebarWidth") }
+    }
+    var previewWidth: Double? = UserDefaults.standard.object(forKey: "browserPreviewWidth") as? Double {
+        didSet {
+            if let previewWidth { UserDefaults.standard.set(previewWidth, forKey: "browserPreviewWidth") }
+            else { UserDefaults.standard.removeObject(forKey: "browserPreviewWidth") }
+        }
+    }
+    var columnPreviewWidth: Double? = UserDefaults.standard.object(forKey: "columnPreviewWidth") as? Double {
+        didSet {
+            if let columnPreviewWidth { UserDefaults.standard.set(columnPreviewWidth, forKey: "columnPreviewWidth") }
+            else { UserDefaults.standard.removeObject(forKey: "columnPreviewWidth") }
+        }
+    }
 
     init() {
         selectedID = tabs.first?.id
@@ -132,7 +173,7 @@ class Workspace {
     }
 
     private func persistSession() {
-        let paths = tabs.compactMap { $0.model.archiveURL?.path }
+        let paths = tabs.compactMap { ($0.model.archiveURL ?? $0.openingURL)?.path }
         UserDefaults.standard.set(paths, forKey: "sessionArchives")
     }
 
@@ -178,4 +219,10 @@ class Workspace {
         selectedID = tabs.first?.id
         persistSession()
     }
+}
+
+enum InspectorSection: String, CaseIterable, Identifiable {
+    case preview = "Xem trước"
+    case info = "Thông tin"
+    var id: Self { self }
 }

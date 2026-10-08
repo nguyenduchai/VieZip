@@ -20,33 +20,13 @@ private let archiveContentTypes: [UTType] = [
 
 // MARK: - Root (tab container)
 
-/// Đọc rộng thực tế của panel preview để co/giãn cửa sổ cho vừa.
-private struct PreviewWidthKey: PreferenceKey {
-    static var defaultValue: Double = 0
-    static func reduce(value: inout Double, nextValue: () -> Double) {
-        value = nextValue()
-    }
-}
-
-/// Lấy NSWindow chứa view (để resize theo nội dung).
-private struct WindowAccessor: NSViewRepresentable {
-    var callback: (NSWindow?) -> Void
-
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async { callback(view.window) }
-        return view
-    }
-
-    func updateNSView(_ view: NSView, context: Context) {}
-}
-
 struct ContentView: View {
     @State private var workspace = Workspace()
 
     var body: some View {
         VStack(spacing: 0) {
             TabBarView(workspace: workspace, onNewTab: openArchivePanel)
+                .disabled(workspace.selectedTab?.model.isLoading == true)
             Divider()
             if let tab = workspace.selectedTab {
                 ArchiveBrowserView(tab: tab, workspace: workspace)
@@ -55,6 +35,9 @@ struct ContentView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .openArchiveURLs)) { _ in
             drainPendingURLs()
+        }
+        .onChange(of: workspace.selectedTab?.model.isLoading) { _, isLoading in
+            if isLoading == false { drainPendingURLs() }
         }
         .onOpenURL { url in
             // Đường SwiftUI-native cho Open With / double-click từ Finder.
@@ -89,6 +72,7 @@ struct ContentView: View {
 
     /// Lấy URL chờ mở (kể cả khi app khởi động lạnh) đưa vào tab.
     private func drainPendingURLs() {
+        guard workspace.selectedTab?.model.isLoading != true else { return }
         let urls = AppDelegate.pendingURLs
         AppDelegate.pendingURLs = []
         if !urls.isEmpty {
@@ -143,7 +127,7 @@ private struct TabBarView: View {
             }
             .buttonStyle(.plain)
             .keyboardShortcut("t")
-            .help("Mở archive trong tab mới (⌘T)")
+            .help("Mở tệp nén trong tab mới (⌘T)")
         }
         .padding(.horizontal, 8)
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
@@ -172,12 +156,6 @@ private struct TabItemView: View {
                 .foregroundStyle(.secondary)
             Text(tab.title)
                 .lineLimit(1)
-            // Chấm báo tab có sửa đổi.
-            if tab.model.isArchiveOpen, tab.model.isDirty {
-                Circle()
-                    .fill(.orange)
-                    .frame(width: 6, height: 6)
-            }
             Button {
                 onClose()
             } label: {
@@ -207,41 +185,36 @@ private struct ArchiveBrowserView: View {
     @Bindable var tab: ArchiveTab
     @Bindable var workspace: Workspace
 
-    @State private var window: NSWindow?
     @State private var renameTarget: ArchiveEntry?
     @State private var pendingDelete: [ArchiveEntry]?
     @State private var infoEntry: ArchiveEntry?
+    @State private var extractionRequest: ExtractionRequest?
+    @State private var retryExtraction: ExtractionOptions?
+    @State private var conflictMessage = ""
+    @State private var showConflicts = false
+    @State private var completionMessage = ""
+    @State private var showCompletion = false
+    @State private var closeAfterCompletion = false
+    @State private var showArchiveInfo = false
+    @State private var quickLookEntry: ArchiveEntry?
 
     private var model: ArchiveModel { tab.model }
-
-    /// Preview có đang hiện không (cả 2 chế độ + khi tìm kiếm) — để co/giãn cửa sổ theo.
-    private var isPreviewVisible: Bool {
-        guard workspace.showPreview, model.isArchiveOpen, !model.visibleEntries.isEmpty else { return false }
-        if model.isSearching || workspace.viewMode == .list { return true }
-        return model.selection.first.flatMap({ model.entry(for: $0) })?.isDirectory == false
-    }
 
     var body: some View {
         mainColumn
             .navigationTitle(model.archiveName.isEmpty ? "ZipBrowser" : model.archiveName)
-        .searchable(text: $tab.model.searchText, prompt: "Tìm trong archive")
+        .searchable(text: $tab.model.searchText, prompt: "Tìm trong tệp nén")
         .toolbar { toolbarContent }
         .onDrop(of: [.fileURL], isTargeted: nil, perform: handleDrop)
-        .background(WindowAccessor { window = $0 })
-        .onPreferenceChange(PreviewWidthKey.self) { newWidth in
-            if workspace.measuredPreviewWidth != newWidth {
-                workspace.measuredPreviewWidth = newWidth
-            }
-        }
-        .onChange(of: isPreviewVisible) { _, visible in
-            adjustWindowForPreview(visible: visible)
-        }
         .onAppear { syncSettings() }
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
             syncSettings()
         }
         .onChange(of: model.searchText) { _, query in
             model.runContentSearch(query: query)
+        }
+        .onChange(of: model.searchScope) { _, _ in
+            model.runContentSearch(query: model.searchText)
         }
         .onChange(of: model.searchInContent) { _, _ in
             model.runContentSearch(query: model.searchText)
@@ -255,7 +228,38 @@ private struct ArchiveBrowserView: View {
         .sheet(item: $infoEntry) { entry in
             InfoSheet(model: model, entry: entry)
         }
-        .alert("Xóa khỏi archive?", isPresented: Binding(
+        .sheet(isPresented: $showArchiveInfo) {
+            VStack(spacing: 0) {
+                ArchiveInformation(model: model, entry: nil)
+                Button("Đóng") { showArchiveInfo = false }.padding()
+                    .keyboardShortcut(.cancelAction)
+            }.frame(width: 460, height: 420)
+        }
+        .sheet(item: $quickLookEntry) { entry in
+            VStack(spacing: 0) {
+                PreviewPane(model: model, entry: entry)
+                Button("Đóng") { quickLookEntry = nil }.padding(10)
+                    .keyboardShortcut(.cancelAction)
+            }.frame(width: 720, height: 580)
+        }
+        .sheet(item: $extractionRequest) { request in
+            if let archive = model.archiveURL {
+                ExtractionOptionsSheet(archiveURL: archive, entries: model.allEntries,
+                                       selectedPaths: request.selectedPaths, onExtract: runExtraction)
+            }
+        }
+        .alert("Có mục trùng tên", isPresented: $showConflicts) {
+            Button("Hủy", role: .cancel) { retryExtraction = nil }
+            Button("Giữ cả hai") { retryWithPolicy(.keepBoth) }
+            Button("Bỏ qua") { retryWithPolicy(.skip) }
+            Button("Thay thế tệp", role: .destructive) { retryWithPolicy(.replace) }
+        } message: { Text(conflictMessage) }
+        .alert("Giải nén hoàn tất", isPresented: $showCompletion) {
+            Button("OK") {
+                if closeAfterCompletion { workspace.close(id: tab.id) }
+            }
+        } message: { Text(completionMessage) }
+        .alert("Xóa khỏi tệp nén?", isPresented: Binding(
             get: { pendingDelete != nil },
             set: { if !$0 { pendingDelete = nil } }
         )) {
@@ -281,10 +285,6 @@ private struct ArchiveBrowserView: View {
         }
     }
 
-    private var previewEntry: ArchiveEntry? {
-        model.selection.first.flatMap { model.entry(for: $0) }
-    }
-
     /// Đồng bộ tùy chọn từ Cài đặt vào model của tab.
     private func syncSettings() {
         model.showHiddenFiles = UserDefaults.standard.bool(forKey: "showHiddenFiles")
@@ -295,84 +295,66 @@ private struct ArchiveBrowserView: View {
             get: { model.needsPassword },
             set: { if !$0 { model.cancelPassword() } }
         )
-    }    /// Co/giãn cửa sổ vừa khít khi panel preview hiện hoặc mất (animate).
-    private func adjustWindowForPreview(visible: Bool) {
-        guard let window else { return }
-        let measured = workspace.measuredPreviewWidth
-        let delta = (measured > 0 ? measured + 9 : 420)
-        var frame = window.frame
-        if visible {
-            let maxWidth = window.screen?.visibleFrame.width ?? 3000
-            frame.size.width = min(maxWidth, frame.size.width + delta)
-        } else {
-            frame.size.width = max(760, frame.size.width - delta)
-        }
-        window.setFrame(frame, display: true, animate: true)
     }
 
-    /// Rộng panel preview chế độ list: ~1/3 vùng chi tiết, tối thiểu 240,
-    /// không trần trên để luôn cân đối khi nới rộng cửa sổ.
-    /// User kéo divider để ghi đè trong [200, 640].
+    /// Dùng chiều rộng nội bộ; không đổi frame cửa sổ khi chọn tệp hoặc bật xem trước.
     private func previewWidthBinding(total: Double) -> Binding<Double> {
-        Binding(
-            get: {
-                if let manual = workspace.previewWidth { return manual }
-                return max(240, total * 0.32)
-            },
-            set: { workspace.previewWidth = min(640, max(200, $0)) }
+        let maximum = max(240, total - 320)
+        return Binding(
+            get: { min(maximum, max(240, workspace.previewWidth ?? total * 0.34)) },
+            set: { workspace.previewWidth = min(maximum, max(240, $0)) }
         )
     }
 
-    // MARK: - Main column (Columns kiểu Finder / List)
+    private func sidebarWidthBinding(total: Double) -> Binding<Double> {
+        Binding(get: { min(280, min(total * 0.26, max(160, workspace.sidebarWidth))) },
+                set: { workspace.sidebarWidth = min(280, max(160, $0)) })
+    }
 
-    /// Bảng + panel preview dùng chung cho chế độ List và khi tìm kiếm
-    /// (kể cả tìm ở chế độ Columns/Lưới — kết quả phẳng vẫn xem preview được).
     private var tableWithInspector: some View {
         GeometryReader { geo in
             HStack(spacing: 0) {
-                ResultsTableView(
-                    tab: tab,
-                    onOpenFile: { model.openEntry($0) },
-                    onExtractFile: { extractSingle($0) },
-                    onExtractSelection: { extractSelected() },
-                    onDelete: { confirmDelete($0) },
-                    onRename: { renameTarget = $0 },
-                    onShowInfo: { infoEntry = $0 },
-                    onShare: { shareEntries($0) }
-                )
-                // Rộng tự động theo cửa sổ, kéo divider để chỉnh tay, double-click để reset.
-                if workspace.showPreview {
-                    PreviewDivider(width: previewWidthBinding(total: geo.size.width)) {
-                        workspace.previewWidth = nil
+                if workspace.showSidebar {
+                    ArchiveSidebar(tab: tab, onArchiveInfo: { showArchiveInfo = true })
+                        .frame(width: sidebarWidthBinding(total: geo.size.width).wrappedValue)
+                    PreviewDivider(width: sidebarWidthBinding(total: geo.size.width), growsToRight: true) {
+                        workspace.sidebarWidth = 200
                     }
-                    PreviewPane(model: model, entry: previewEntry)
-                        .frame(width: previewWidthBinding(total: geo.size.width).wrappedValue)
-                        .reportWidth()
                 }
+                detailWithInspector(total: geo.size.width - (workspace.showSidebar ? sidebarWidthBinding(total: geo.size.width).wrappedValue + 9 : 0))
             }
         }
     }
 
-    /// Lưới thumbnail + panel preview.
-    private var galleryWithInspector: some View {
-        GeometryReader { geo in
-            HStack(spacing: 0) {
-                GalleryView(
-                    tab: tab,
-                    onOpenFile: { model.openEntry($0) },
-                    onDelete: { confirmDelete($0) },
-                    onRename: { renameTarget = $0 },
-                    onShowInfo: { infoEntry = $0 },
-                    onShare: { shareEntries($0) }
-                )
-                if workspace.showPreview {
-                    PreviewDivider(width: previewWidthBinding(total: geo.size.width)) {
-                        workspace.previewWidth = nil
-                    }
-                    PreviewPane(model: model, entry: previewEntry)
-                        .frame(width: previewWidthBinding(total: geo.size.width).wrappedValue)
-                        .reportWidth()
+    private func detailWithInspector(total: Double) -> some View {
+        HStack(spacing: 0) {
+            Group {
+                if model.visibleEntries.isEmpty {
+                    if model.isSearching {
+                        SearchEmptyView(query: model.searchText, archiveName: model.archiveName,
+                                        totalFiles: model.fileCount, onClear: { model.searchText = "" })
+                    } else { FolderEmptyView() }
+                } else if workspace.viewMode == .gallery && !model.isSearching {
+                    GalleryView(tab: tab, onOpenFile: { model.openEntry($0) },
+                                onExtractFile: extractSingle,
+                                onDelete: { confirmDelete($0) }, onRename: { renameTarget = $0 },
+                                onShowInfo: showEntryInfo, onShare: shareEntries,
+                                onQuickLook: { quickLookEntry = $0 })
+                } else {
+                    ResultsTableView(tab: tab, onOpenFile: { model.openEntry($0) },
+                                     onExtractFile: extractSingle, onExtractSelection: extractSelected,
+                                     onDelete: { confirmDelete($0) }, onRename: { renameTarget = $0 },
+                                     onShowInfo: showEntryInfo, onShare: shareEntries,
+                                     onQuickLook: { quickLookEntry = $0 })
                 }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if workspace.showPreview {
+                PreviewDivider(width: previewWidthBinding(total: total)) { workspace.previewWidth = nil }
+                ArchiveInspector(model: model, section: $tab.inspectorSection) { entries in
+                    extractionRequest = ExtractionRequest(selectedPaths: Set(entries.map(\.path)))
+                }
+                .frame(width: previewWidthBinding(total: total).wrappedValue)
             }
         }
     }
@@ -383,33 +365,15 @@ private struct ArchiveBrowserView: View {
             Divider()
             if !model.isArchiveOpen {
                 welcomeView
-            } else if model.isSearching && model.visibleEntries.isEmpty {
-                SearchEmptyView(
-                    query: model.searchText.trimmingCharacters(in: .whitespaces),
-                    archiveName: model.archiveName,
-                    totalFiles: model.fileCount,
-                    onClear: { model.searchText = "" }
-                )
-            } else if !model.isSearching && workspace.viewMode == .list && model.visibleEntries.isEmpty {
-                FolderEmptyView()
-            } else if model.isSearching || workspace.viewMode == .list {
-                // Bảng kết quả + preview (cả khi tìm ở chế độ Columns/Lưới):
-                // kết quả phẳng có path/snippet, preview bên phải kéo được.
-                tableWithInspector
-            } else if workspace.viewMode == .gallery {
-                galleryWithInspector
+            } else if workspace.viewMode == .columns && !model.isSearching {
+                ColumnBrowserView(tab: tab, showPreview: workspace.showPreview,
+                                  manualPreviewWidth: $workspace.columnPreviewWidth,
+                                  onOpenFile: { model.openEntry($0) }, onExtractFile: extractSingle,
+                                  onDelete: { confirmDelete($0) }, onRename: { renameTarget = $0 },
+                                  onShowInfo: showEntryInfo, onShare: shareEntries,
+                                  onQuickLook: { quickLookEntry = $0 })
             } else {
-                ColumnBrowserView(
-                    tab: tab,
-                    showPreview: workspace.showPreview,
-                    manualPreviewWidth: $workspace.columnPreviewWidth,
-                    onOpenFile: { model.openEntry($0) },
-                    onExtractFile: { extractSingle($0) },
-                    onDelete: { confirmDelete($0) },
-                    onRename: { renameTarget = $0 },
-                    onShowInfo: { infoEntry = $0 },
-                    onShare: { shareEntries($0) }
-                )
+                tableWithInspector
             }
             Divider()
             statusBar
@@ -417,11 +381,25 @@ private struct ArchiveBrowserView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    private func showEntryInfo(_ entry: ArchiveEntry) {
+        model.selection = [entry.id]
+        tab.inspectorSection = .info
+        workspace.showPreview = true
+        if workspace.viewMode == .columns { infoEntry = entry }
+    }
+
     // MARK: - Breadcrumb + bộ lọc tìm kiếm
 
     private var breadcrumbBar: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 2) {
+            HStack(spacing: 6) {
+                Button { tab.goBack() } label: { Image(systemName: "chevron.left") }
+                    .disabled(!tab.canGoBack || model.isLoading)
+                    .help("Thư mục trước")
+                Button { tab.goForward() } label: { Image(systemName: "chevron.right") }
+                    .disabled(!tab.canGoForward || model.isLoading)
+                    .help("Thư mục tiếp theo")
+                Divider().frame(height: 18)
                 Button {
                     tab.showFolder("")
                 } label: {
@@ -431,7 +409,7 @@ private struct ArchiveBrowserView: View {
                 .help("Về thư mục gốc")
                 .disabled(!model.isArchiveOpen)
 
-                Text(model.archiveName.isEmpty ? "Chưa mở archive" : model.archiveName)
+                Text(model.archiveName.isEmpty ? "Chưa mở tệp nén" : model.archiveName)
                     .font(.headline)
                     .lineLimit(1)
                     .padding(.trailing, 4)
@@ -469,6 +447,9 @@ private struct ArchiveBrowserView: View {
     /// Hàng lọc khi tìm kiếm: loại file, dung lượng, tìm trong nội dung.
     private var searchFilterRow: some View {
         HStack(spacing: 8) {
+            Picker("Phạm vi", selection: $tab.model.searchScope) {
+                ForEach(ArchiveSearchScope.allCases) { Text($0.rawValue).tag($0) }
+            }.pickerStyle(.menu).frame(maxWidth: 180)
             Picker("Loại", selection: $tab.model.searchKind) {
                 ForEach(SearchKindFilter.allCases) { kind in
                     Text(kind.rawValue).tag(kind)
@@ -523,7 +504,7 @@ private struct ArchiveBrowserView: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
             HStack(spacing: 10) {
-                Button("Mở archive…") { openArchivePanel() }
+                Button("Mở tệp nén…") { openArchivePanel() }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut("o")
                 Button("Tạo ZIP mới…") { createZipPanel() }
@@ -600,7 +581,7 @@ private struct ArchiveBrowserView: View {
                 Spacer()
                 Text("Tổng: \(ByteCountFormatter.string(fromByteCount: Int64(model.totalUncompressed), countStyle: .file))")
             } else {
-                Text("Chưa mở archive")
+                Text("Chưa mở tệp nén")
                 Spacer()
             }
         }
@@ -616,11 +597,12 @@ private struct ArchiveBrowserView: View {
             VStack(spacing: 10) {
                 if let done = model.progressDone {
                     ProgressView(value: Double(done), total: Double(max(1, model.progressTotal))) {
-                        Text("Đang giải nén \(done)/\(model.progressTotal)…")
+                        Text(model.cancelRequested ? "Đang hủy… chờ mục đang xử lý hoàn tất" : "Đang giải nén \(done)/\(model.progressTotal) mục…")
                     }
                     .frame(width: 260)
                     Button("Hủy") { model.cancelRequested = true }
                         .buttonStyle(.borderless)
+                        .disabled(model.cancelRequested)
                 } else {
                     ProgressView("Đang xử lý…")
                 }
@@ -634,64 +616,74 @@ private struct ArchiveBrowserView: View {
 
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
-        ToolbarItemGroup(placement: .primaryAction) {
-            Menu {
-                Button("Mở archive…") { openArchivePanel() }
-                    .keyboardShortcut("o")
-                Divider()
-                Button("Archive ZIP mới từ thư mục…") { createZipPanel() }
-                Button("Thêm file vào archive này…") { addFilesPanel() }
-                    .disabled(!(model.isArchiveOpen && model.format == .zip))
-            } label: {
-                Label("Mở", systemImage: "folder")
-                    .labelStyle(.titleAndIcon)
-            }
-            .help("Mở archive, tạo ZIP mới hoặc thêm file vào ZIP")
-
-            Menu {
-                Button("Giải nén mục đã chọn…") { extractSelected() }
-                    .disabled(model.selection.isEmpty)
-                Button("Giải nén tất cả…") { extractAll() }
-                    .disabled(!model.isArchiveOpen)
-            } label: {
-                Label("Giải nén", systemImage: "square.and.arrow.down")
-                    .labelStyle(.titleAndIcon)
-            }
-            .help("Giải nén ra thư mục")
-            .disabled(!model.isArchiveOpen)
+        ToolbarItemGroup(placement: .navigation) {
+            Button(action: openArchivePanel) { toolbarLabel("Mở…", icon: "folder") }
+                .keyboardShortcut("o")
+                .help("Mở một hoặc nhiều tệp nén")
+            Button(action: createZipPanel) { toolbarLabel("Tạo ZIP…", icon: "doc.badge.plus") }
+                .disabled(model.isLoading)
+            Button(action: addFilesPanel) { toolbarLabel("Thêm…", icon: "plus") }
+                .disabled(!model.isArchiveOpen || model.format != .zip || model.isLoading)
+                .help(model.format?.isReadOnly == true ? "Định dạng này chỉ hỗ trợ đọc và giải nén" : "Thêm tệp hoặc thư mục vào ZIP")
+        }
+        ToolbarItem(placement: .primaryAction) {
+            Button(action: extractAll) { toolbarLabel("Giải nén…", icon: "square.and.arrow.down") }
+                .tint(.accentColor)
+                .disabled(!model.isArchiveOpen || model.isLoading)
+                .help("Chọn phạm vi, thư mục đích và cách xử lý trùng tên")
         }
         ToolbarItem(placement: .principal) {
             Picker("Chế độ xem", selection: $workspace.viewMode) {
                 ForEach(ViewMode.allCases) { mode in
-                    Image(systemName: mode.systemIcon)
-                        .help(mode.rawValue)
-                        .tag(mode)
+                    Image(systemName: mode.systemIcon).help(mode.rawValue).tag(mode)
                 }
             }
             .pickerStyle(.segmented)
-            .frame(width: 152)
-            .help("Chuyển chế độ xem Cột / Danh sách / Lưới")
+            .frame(width: 125)
             .disabled(!model.isArchiveOpen)
         }
-        ToolbarItem {
-            Button {
-                workspace.showPreview.toggle()
-            } label: {
-                Image(systemName: "sidebar.right")
+        ToolbarItemGroup {
+            Button { workspace.showSidebar.toggle() } label: {
+                Label("Cây thư mục", systemImage: "sidebar.left")
             }
-            .help("Bật/tắt xem trước")
+            .disabled(!model.isArchiveOpen || (workspace.viewMode == .columns && !model.isSearching))
+            .help("Bật/tắt cây thư mục")
+            Button { workspace.showPreview.toggle() } label: {
+                Label("Xem trước", systemImage: "sidebar.right")
+            }
+            .keyboardShortcut("p", modifiers: [.command, .option])
+            .help("Bật/tắt vùng Xem trước và Thông tin")
         }
+    }
+
+    private func toolbarLabel(_ title: String, icon: String) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: icon)
+            Text(title)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(title)
     }
 
     // MARK: - Actions
 
     private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
-        for provider in providers {
-            _ = provider.loadObject(ofClass: URL.self) { url, _ in
-                if let url, ArchiveFormat(url: url) != nil {
-                    DispatchQueue.main.async { tab.open(url: url) }
+        guard !model.isLoading else { return false }
+        Task {
+            var urls: [URL] = []
+            for provider in providers {
+                let url: URL? = await withCheckedContinuation { continuation in
+                    _ = provider.loadObject(ofClass: URL.self) { url, _ in continuation.resume(returning: url) }
                 }
+                if let url { urls.append(url) }
             }
+            let archives = urls.filter { ArchiveFormat(url: $0) != nil }
+            let sources = urls.filter { ArchiveFormat(url: $0) == nil }
+            if !sources.isEmpty {
+                if model.isArchiveOpen && model.format == .zip { addFiles(sources) }
+                else { model.errorMessage = "Hãy mở một tệp ZIP để thêm tệp hoặc thư mục." }
+            }
+            if !archives.isEmpty { workspace.open(urls: archives) }
         }
         return true
     }
@@ -743,7 +735,7 @@ private struct ArchiveBrowserView: View {
 
     /// Thêm file/thư mục vào file .zip đang mở (đặt dưới thư mục hiện tại).
     private func addFilesPanel() {
-        guard model.isArchiveOpen, model.format == .zip, let zipURL = model.archiveURL else {
+        guard model.isArchiveOpen, model.format == .zip else {
             model.errorMessage = "Chỉ thêm được file vào archive .zip (RAR/7Z/TAR chỉ đọc)."
             return
         }
@@ -754,7 +746,11 @@ private struct ArchiveBrowserView: View {
         open.prompt = "Thêm vào archive"
         open.message = "Chọn file hoặc thư mục để thêm dưới '\(model.currentPath.isEmpty ? "gốc" : model.currentPath)'"
         guard open.runModal() == .OK, !open.urls.isEmpty else { return }
-        let urls = open.urls
+        addFiles(open.urls)
+    }
+
+    private func addFiles(_ urls: [URL]) {
+        guard let zipURL = model.archiveURL, model.format == .zip, !model.isLoading else { return }
         let basePath = model.currentPath
         let existing = Set(model.allEntries.map(\.path))
         model.isLoading = true
@@ -774,24 +770,6 @@ private struct ArchiveBrowserView: View {
                 reportError(error)
             }
         }
-    }
-
-    private func saveDirectoryPanel() -> URL? {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = false
-        panel.canChooseDirectories = true
-        panel.canCreateDirectories = true
-        panel.prompt = "Giải nén vào đây"
-        return panel.runModal() == .OK ? panel.url : nil
-    }
-
-    /// Đích giải nén theo Cài đặt: cạnh file (cùng tên) hoặc hỏi mỗi lần.
-    private func extractionDestination() -> URL? {
-        if UserDefaults.standard.bool(forKey: "extractBesideArchive"),
-           let archive = model.archiveURL {
-            return QuickExtractor.outputDirectory(for: archive)
-        }
-        return saveDirectoryPanel()
     }
 
     /// Hiện kết quả trong Finder nếu user bật tùy chọn.
@@ -823,110 +801,73 @@ private struct ArchiveBrowserView: View {
     }
 
     private func extractSingle(_ entry: ArchiveEntry) {
-        guard !entry.isDirectory else { return }
-        guard let dest = extractionDestination() else { return }
-        extractWithProgress(entries: [entry], to: dest)
-    }
-
-    /// Giải nén từng file với tiến trình % + nút Hủy.
-    /// ZIP nhiều file: chia N luồng song song (N theo Cài đặt, mặc định 4).
-    /// RAR/7Z/TAR: tuần tự (tránh tranh chấp giải nén solid).
-    private func extractWithProgress(entries: [ArchiveEntry], to dest: URL) {
-        model.isLoading = true
-        model.cancelRequested = false
-        model.progressTotal = entries.count
-        model.progressDone = 0
-        let threads = max(1, UserDefaults.standard.integer(forKey: "extractThreads"))
-        let parallel = entries.count >= 8 && model.format == .zip && threads > 1
-        Task {
-            do {
-                guard let reader = model.readerSnapshot() else {
-                    throw ArchiveReaderError.openFailed("Chưa mở archive.")
-                }
-                try await Task.detached(priority: .userInitiated) {
-                    if parallel {
-                        let chunks = entries.chunked(into: max(1, (entries.count + threads - 1) / threads))
-                        var done = 0
-                        try await withThrowingTaskGroup(of: Int.self) { group in
-                            for chunk in chunks {
-                                group.addTask {
-                                    var n = 0
-                                    for (i, e) in chunk.enumerated() {
-                                        if i % 10 == 0 {
-                                            let cancelled = await MainActor.run { model.cancelRequested }
-                                            if cancelled { throw CancellationError() }
-                                        }
-                                        _ = try reader.extract(entry: e, to: dest)
-                                        n += 1
-                                    }
-                                    return n
-                                }
-                            }
-                            for try await n in group {
-                                done += n
-                                let d = done
-                                await MainActor.run { model.progressDone = d }
-                            }
-                        }
-                    } else {
-                        for (i, e) in entries.enumerated() {
-                            if i % 10 == 0 {
-                                let cancelled = await MainActor.run { model.cancelRequested }
-                                if cancelled { throw CancellationError() }
-                            }
-                            _ = try reader.extract(entry: e, to: dest)
-                            let done = i + 1
-                            if done % 5 == 0 || done == entries.count {
-                                await MainActor.run { model.progressDone = done }
-                            }
-                        }
-                    }
-                }.value
-                revealIfNeeded(dest)
-                deleteSourceIfNeeded()
-            } catch is CancellationError {
-                model.errorMessage = "Đã hủy giải nén."
-            } catch {
-                reportError(error)
-            }
-            model.isLoading = false
-            model.progressDone = nil
-            model.cancelRequested = false
-        }
-    }
-
-    /// Xóa file archive gốc sau khi giải nén xong (nếu bật trong Cài đặt),
-    /// rồi đóng tab vì file không còn tồn tại.
-    private func deleteSourceIfNeeded() {
-        guard UserDefaults.standard.bool(forKey: "deleteSourceAfterExtract"),
-              let src = model.archiveURL,
-              FileManager.default.fileExists(atPath: src.path) else { return }
-        do {
-            try FileManager.default.removeItem(at: src)
-            workspace.close(id: tab.id)
-        } catch {
-            model.errorMessage = "Giải nén xong nhưng không xóa được file gốc: \(error.localizedDescription)"
-        }
+        extractionRequest = ExtractionRequest(selectedPaths: [entry.path])
     }
 
     private func extractSelected() {
-        let entries = model.selection.compactMap { model.entry(for: $0) }.filter { !$0.isDirectory }
-        guard !entries.isEmpty else {
-            model.errorMessage = "Hãy chọn ít nhất một file để giải nén."
-            return
-        }
-        guard let dest = extractionDestination() else { return }
-        extractWithProgress(entries: entries, to: dest)
+        guard !model.selection.isEmpty else { return }
+        extractionRequest = ExtractionRequest(selectedPaths: model.selection)
     }
 
     private func extractAll() {
-        guard let dest = extractionDestination() else { return }
-        let entries = model.allEntries.filter { !$0.isDirectory }
-        guard !entries.isEmpty else {
-            model.errorMessage = "Archive không có file nào để giải nén."
-            return
+        extractionRequest = ExtractionRequest(selectedPaths: nil)
+    }
+
+    private func retryWithPolicy(_ policy: ExtractionConflictPolicy) {
+        guard var options = retryExtraction else { return }
+        options.conflictPolicy = policy
+        retryExtraction = nil
+        runExtraction(options)
+    }
+
+    private func runExtraction(_ options: ExtractionOptions) {
+        guard let archive = model.archiveURL, let reader = model.readerSnapshot() else { return }
+        let entries = model.allEntries
+        let threads = model.format == .zip ? max(1, UserDefaults.standard.integer(forKey: "extractThreads")) : 1
+        model.isLoading = true
+        model.cancelRequested = false
+        model.progressDone = 0
+        model.progressTotal = ExtractionPlan.expandedEntries(all: entries, selectedPaths: options.selectedPaths).count
+        Task {
+            defer {
+                model.isLoading = false
+                model.progressDone = nil
+                model.cancelRequested = false
+            }
+            do {
+                let result = try await Task.detached(priority: .userInitiated) {
+                    try await ExtractionService.run(reader: reader, archiveURL: archive,
+                                                    allEntries: entries, options: options, threads: threads,
+                                                    cancelled: { await MainActor.run { model.cancelRequested } },
+                                                    progress: { done, total in
+                                                        await MainActor.run {
+                                                            model.progressDone = done
+                                                            model.progressTotal = total
+                                                        }
+                                                    })
+                }.value
+                closeAfterCompletion = false
+                completionMessage = "Đã giải nén \(result.completed) mục. Bỏ qua \(result.skipped) mục.\n\nĐích: \(result.destination.path)"
+                if options.trashSource && result.mayTrashSource {
+                    do {
+                        try FileManager.default.trashItem(at: archive, resultingItemURL: nil)
+                        closeAfterCompletion = true
+                        completionMessage += "\n\nTệp nén gốc đã được chuyển vào Thùng rác."
+                    } catch {
+                        completionMessage += "\n\nTệp nén gốc được giữ lại: \(error.localizedDescription)"
+                    }
+                }
+                if options.reveal { NSWorkspace.shared.open(result.destination) }
+                showCompletion = true
+            } catch let conflict as ExtractionConflict {
+                retryExtraction = options
+                conflictMessage = conflict.errorDescription ?? "Có mục trùng tên."
+                conflictMessage += "\n\n" + conflict.paths.prefix(5).joined(separator: "\n")
+                showConflicts = true
+            } catch is CancellationError {
+                model.errorMessage = "Đã hủy giải nén. Các mục đã hoàn tất được giữ tại thư mục đích; tệp nén gốc được giữ lại."
+            } catch { reportError(error) }
         }
-        extractWithProgress(entries: entries, to: dest)
     }
 
     // MARK: - Xóa / đổi tên (chỉ .zip)
@@ -990,6 +931,7 @@ private struct SharePresenter {
 /// double-click reset về tự động.
 struct PreviewDivider: View {
     var width: Binding<Double>
+    var growsToRight = false
     var onReset: () -> Void
 
     @State private var dragStart: Double?
@@ -1011,7 +953,7 @@ struct PreviewDivider: View {
                     DragGesture(minimumDistance: 1)
                         .onChanged { value in
                             if dragStart == nil { dragStart = width.wrappedValue }
-                            width.wrappedValue = (dragStart ?? width.wrappedValue) - value.translation.width
+                            width.wrappedValue = (dragStart ?? width.wrappedValue) + (growsToRight ? value.translation.width : -value.translation.width)
                         }
                         .onEnded { _ in dragStart = nil }
                 )
@@ -1092,16 +1034,6 @@ private struct FolderEmptyView: View {
 }
 
 /// Báo rộng thực tế của panel preview lên PreferenceKey.
-extension View {
-    func reportWidth() -> some View {
-        background {
-            GeometryReader { geo in
-                Color.clear.preference(key: PreviewWidthKey.self, value: geo.size.width)
-            }
-        }
-    }
-}
-
 // MARK: - Sheet nhập mật khẩu
 
 private struct PasswordSheet: View {
@@ -1118,7 +1050,7 @@ private struct PasswordSheet: View {
                     .font(.system(size: 22))
                     .foregroundStyle(.secondary)
             }
-            Text("Archive được bảo vệ bằng mật khẩu")
+            Text("Tệp nén được bảo vệ bằng mật khẩu")
                 .font(.headline)
             if model.passwordRejected {
                 Text("Mật khẩu chưa đúng, vui lòng thử lại.")
@@ -1132,7 +1064,7 @@ private struct PasswordSheet: View {
                 Button("Hủy") { model.cancelPassword() }
                     .keyboardShortcut(.cancelAction)
                 Spacer()
-                Button("Mở archive") { model.retryWithPassword(password) }
+                Button("Mở tệp nén") { model.retryWithPassword(password) }
                     .buttonStyle(.borderedProminent)
                     .disabled(password.isEmpty)
                     .keyboardShortcut(.defaultAction)
@@ -1267,4 +1199,3 @@ private struct InfoSheet: View {
         }
     }
 }
-

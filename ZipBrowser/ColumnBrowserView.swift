@@ -19,6 +19,7 @@ struct ColumnBrowserView: View {
     var onRename: (ArchiveEntry) -> Void
     var onShowInfo: (ArchiveEntry) -> Void
     var onShare: ([ArchiveEntry]) -> Void
+    var onQuickLook: (ArchiveEntry) -> Void
 
     /// Lựa chọn trong từng cột (key = path của cột).
     @State private var colSel: [String: String] = [:]
@@ -31,10 +32,9 @@ struct ColumnBrowserView: View {
             .flatMap { $0.isDirectory ? nil : $0 }
     }
 
-    /// Cột hiển thị: bỏ cột gốc khi đã đi sâu (sidebar đã đảm nhiệm điều hướng),
-    /// chỉ giữ cột gốc khi đang đứng ở gốc.
+    /// Giữ cột gốc để luôn có đường điều hướng khi không dùng sidebar.
     private var visibleColumns: [String] {
-        tab.columnPath.count > 1 ? Array(tab.columnPath.dropFirst()) : tab.columnPath
+        tab.columnPath
     }
 
     static let columnWidth: Double = 240
@@ -77,6 +77,7 @@ struct ColumnBrowserView: View {
                                           let provider = NSItemProvider(contentsOf: url) else { return nil }
                                     return provider
                                 },
+                                onExtract: onExtractFile,
                                 onDelete: onDelete,
                                 onRename: onRename,
                                 onShowInfo: onShowInfo,
@@ -95,7 +96,6 @@ struct ColumnBrowserView: View {
                             }
                             PreviewPane(model: model, entry: file)
                                 .frame(width: previewWidthBinding(viewport: geo.size.width).wrappedValue)
-                                .reportWidth()
                                 .id("preview-pane")
                         }
                     }
@@ -116,9 +116,18 @@ struct ColumnBrowserView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear {
+            for (parent, child) in zip(tab.columnPath, tab.columnPath.dropFirst()) { colSel[parent] = child }
+            if let file = selectedFile { colSel[file.parentPath] = file.id }
+        }
         .onKeyPress(.leftArrow, action: focusParent)
         .onKeyPress(.rightArrow, action: focusChildOrOpen)
         .onKeyPress(.return, action: openFocused)
+        .onKeyPress(.space) {
+            guard let file = selectedFile else { return .ignored }
+            onQuickLook(file)
+            return .handled
+        }
     }
 
     /// Co preview hien khong (cot preview + divider keo).
@@ -166,8 +175,9 @@ struct ColumnBrowserView: View {
     }
 
     private func handleDoubleClick(_ entry: ArchiveEntry) {
-        // Thư mục đã mở bằng single-click; double-click file thì mở file (nếu Cài đặt cho phép).
-        if !entry.isDirectory, doubleClickOpensFile() {
+        if entry.isDirectory {
+            tab.showFolder(entry.path)
+        } else if doubleClickOpensFile() {
             onOpenFile(entry)
         }
     }
@@ -178,10 +188,8 @@ struct ColumnBrowserView: View {
         guard tab.columnFocus > 0, tab.columnFocus < tab.columnPath.count else { return .ignored }
         let parent = tab.columnPath[tab.columnFocus]
         let grandParent = tab.columnPath[tab.columnFocus - 1]
-        tab.columnFocus -= 1
+        tab.showFolder(grandParent)
         colSel[grandParent] = parent
-        tab.showFolder(parent)
-        // showFolder reset focus về cuối (= parent) — đúng ý.
         return .handled
     }
 
@@ -215,11 +223,13 @@ private struct FolderColumn: View {
     var selection: Binding<String?>
     var onDoubleClick: (ArchiveEntry) -> Void
     var onDrag: (ArchiveEntry) -> NSItemProvider?
+    var onExtract: (ArchiveEntry) -> Void
     var onDelete: ([ArchiveEntry]) -> Void
     var onRename: (ArchiveEntry) -> Void
     var onShowInfo: (ArchiveEntry) -> Void
     var onShare: ([ArchiveEntry]) -> Void
     var isZip: Bool
+    @FocusState private var hasFocus: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -274,6 +284,7 @@ private struct FolderColumn: View {
                             } else {
                                 Button("Mở file") { onDoubleClick(entry) }
                             }
+                            Button("Giải nén mục này…") { onExtract(entry) }
                             Divider()
                             Button("Thông tin") { onShowInfo(entry) }
                             Button("Chia sẻ…") { onShare([entry]) }
@@ -287,6 +298,11 @@ private struct FolderColumn: View {
                     }
                 }
                 .listStyle(.plain)
+                .focusable()
+                .focused($hasFocus)
+                .onChange(of: selection.wrappedValue) { _, value in
+                    if value != nil { hasFocus = true }
+                }
             }
         }
         .frame(maxHeight: .infinity)
@@ -305,6 +321,8 @@ struct ResultsTableView: View {
     var onRename: (ArchiveEntry) -> Void
     var onShowInfo: (ArchiveEntry) -> Void
     var onShare: ([ArchiveEntry]) -> Void
+    var onQuickLook: (ArchiveEntry) -> Void
+    @FocusState private var hasFocus: Bool
 
     private var model: ArchiveModel { tab.model }
 
@@ -351,25 +369,33 @@ struct ResultsTableView: View {
             }
             .width(min: 70, ideal: 100)
 
-            TableColumn("Ngày sửa", sortUsing: KeyPathComparator(\ArchiveEntry.modifiedDate)) { entry in
-                Text(dateString(for: entry)).foregroundStyle(.secondary)
-            }
-            .width(min: 110, ideal: 150)
-
-            TableColumn("Nén còn", sortUsing: KeyPathComparator(\ArchiveEntry.compressedSize)) { entry in
-                Text(entry.isDirectory || entry.compressedSize == 0 ? "—" : ByteCountFormatter.string(fromByteCount: Int64(entry.compressedSize), countStyle: .file))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-            }
-            .width(min: 70, ideal: 95)
-
             TableColumn("Dung lượng", sortUsing: KeyPathComparator(\ArchiveEntry.size)) { entry in
                 Text(entry.isDirectory ? "—" : ByteCountFormatter.string(fromByteCount: Int64(entry.size), countStyle: .file))
                     .monospacedDigit()
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .width(min: 70, ideal: 95)
+
+            TableColumn("Ngày sửa", sortUsing: KeyPathComparator(\ArchiveEntry.modifiedDate)) { entry in
+                Text(dateString(for: entry)).foregroundStyle(.secondary)
+            }
+            .width(min: 110, ideal: 150)
+
+        }
+        .focusable()
+        .focused($hasFocus)
+        .onChange(of: model.selection) { _, selection in
+            if !selection.isEmpty { hasFocus = true }
+        }
+        .onKeyPress(.space) {
+            guard let id = model.selection.first, let entry = model.entry(for: id) else { return .ignored }
+            onQuickLook(entry)
+            return .handled
+        }
+        .onKeyPress(.return) {
+            guard let id = model.selection.first, let entry = model.entry(for: id) else { return .ignored }
+            if entry.isDirectory { tab.showFolder(entry.path) } else { onOpenFile(entry) }
+            return .handled
         }
         .onTapGesture(count: 2) {
             if doubleClickOpensFile(),
@@ -385,6 +411,7 @@ struct ResultsTableView: View {
             if ids.count == 1, let entry = model.entry(for: ids.first ?? "") {
                 if entry.isDirectory {
                     Button("Mở thư mục") { tab.showFolder(entry.path) }
+                    Button("Giải nén thư mục này…") { onExtractFile(entry) }
                 } else {
                     Button("Mở file") { onOpenFile(entry) }
                     Button("Giải nén file này…") { onExtractFile(entry) }

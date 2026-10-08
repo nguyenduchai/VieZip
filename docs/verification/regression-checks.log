@@ -1,0 +1,13 @@
+PASS: folder selection, empty folder, source preserved
+PASS: full extraction and completion eligibility
+PASS: conflict prompt before writing
+PASS: keep both and Unicode filenames
+PASS: skip conflicts keeps originals
+PASS: replace existing file after extraction
+PASS: folder collision preserves subtree
+PASS: cancellation before writing
+PASS: unsafe paths rejected before writing
+PASS: destination symlinks rejected
+PASS: Unicode selection and compound archive suffix
+PASS: navigation, per-tab state, search scope
+ALL 12 REGRESSION CHECKS PASSED

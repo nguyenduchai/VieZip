@@ -7,10 +7,14 @@ import SwiftUI
 struct GalleryView: View {
     @Bindable var tab: ArchiveTab
     var onOpenFile: (ArchiveEntry) -> Void
+    var onExtractFile: (ArchiveEntry) -> Void
+    @State private var selectionAnchor: String?
     var onDelete: ([ArchiveEntry]) -> Void
     var onRename: (ArchiveEntry) -> Void
     var onShowInfo: (ArchiveEntry) -> Void
     var onShare: ([ArchiveEntry]) -> Void
+    var onQuickLook: (ArchiveEntry) -> Void
+    @FocusState private var hasFocus: Bool
 
     private var model: ArchiveModel { tab.model }
 
@@ -46,16 +50,18 @@ struct GalleryView: View {
                                                      entryPath: entry.path, size: entry.size),
                         thumbnail: { posterURL(for: entry) }
                     )
-                    .onTapGesture { model.selection = [entry.id] }
+                    .onTapGesture { select(entry) }
                     .onTapGesture(count: 2) {
-                        if doubleClickOpensFile() { model.openEntry(entry) }
+                        if entry.isDirectory { tab.showFolder(entry.path) }
+                        else if doubleClickOpensFile() { onOpenFile(entry) }
                     }
                     .contextMenu {
                         if entry.isDirectory {
-                            Button("Mở thư mục") { model.openEntry(entry) }
+                            Button("Mở thư mục") { tab.showFolder(entry.path) }
                         } else {
                             Button("Mở file") { onOpenFile(entry) }
                         }
+                        Button("Giải nén mục này…") { onExtractFile(entry) }
                         Divider()
                         Button("Thông tin") { onShowInfo(entry) }
                         Button("Chia sẻ…") { onShare([entry]) }
@@ -70,6 +76,34 @@ struct GalleryView: View {
             }
             .padding(14)
         }
+        .focusable()
+        .focusEffectDisabled()
+        .focused($hasFocus)
+        .onKeyPress(.space) {
+            guard let id = model.selection.sorted().first, let entry = model.entry(for: id) else { return .ignored }
+            onQuickLook(entry)
+            return .handled
+        }
+        .onKeyPress(.return) {
+            guard let id = model.selection.sorted().first, let entry = model.entry(for: id) else { return .ignored }
+            if entry.isDirectory { tab.showFolder(entry.path) } else { onOpenFile(entry) }
+            return .handled
+        }
+    }
+
+    private func select(_ entry: ArchiveEntry) {
+        let modifiers = NSEvent.modifierFlags
+        if modifiers.contains(.command) {
+            if model.selection.contains(entry.id) { model.selection.remove(entry.id) }
+            else { model.selection.insert(entry.id) }
+        } else if modifiers.contains(.shift), let anchor = selectionAnchor {
+            let ids = model.children(of: model.currentPath).map(\.id)
+            if let a = ids.firstIndex(of: anchor), let b = ids.firstIndex(of: entry.id) {
+                model.selection = Set(ids[min(a,b)...max(a,b)])
+            }
+        } else { model.selection = [entry.id] }
+        if !modifiers.contains(.shift) { selectionAnchor = entry.id }
+        hasFocus = true
     }
 
     /// Giải nén file ảnh ra cache để làm thumbnail (cache dùng lại các lần sau).

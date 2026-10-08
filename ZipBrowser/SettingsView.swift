@@ -14,7 +14,7 @@ struct SettingsView: View {
     @State private var dBeside = false
     @State private var dReveal = true
     @State private var dToolDir = ""
-    @State private var dViewMode = ViewMode.columns.rawValue
+    @State private var dViewMode = ViewMode.list.rawValue
     @State private var dHidden = false
     @State private var dWrap = true
     @State private var dImageBG = "auto"
@@ -29,17 +29,19 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    settingsSection(icon: "gear", title: "Chung") { generalRows }
-                    settingsSection(icon: "eye", title: "Hiển thị") { displayRows }
-                    settingsSection(icon: "square.and.arrow.down", title: "Giải nén") { extractRows }
-                    settingsSection(icon: "speedometer", title: "Hiệu năng") { performanceRows }
-                    settingsSection(icon: "wrench", title: "Công cụ RAR") { toolsRows }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+            TabView {
+                settingsPage { generalRows }
+                    .tabItem { Label("Chung", systemImage: "gear") }
+                settingsPage { displayRows }
+                    .tabItem { Label("Hiển thị", systemImage: "eye") }
+                settingsPage { extractRows }
+                    .tabItem { Label("Giải nén", systemImage: "square.and.arrow.down") }
+                settingsPage { toolsRows }
+                    .tabItem { Label("Định dạng & công cụ", systemImage: "wrench") }
+                settingsPage { performanceRows }
+                    .tabItem { Label("Nâng cao", systemImage: "speedometer") }
             }
+            .padding(12)
             Divider()
             HStack {
                 Button("Mặc định") { resetDefaults() }
@@ -56,7 +58,7 @@ struct SettingsView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
         }
-        .frame(width: 520, height: 520)
+        .frame(width: 680, height: 560)
         .onAppear { loadDrafts() }
         .alert("Đặt app mặc định", isPresented: $showDefaultResult) {
             Button("OK", role: .cancel) {}
@@ -65,13 +67,8 @@ struct SettingsView: View {
         }
     }
 
-    private func settingsSection<Content: View>(icon: String, title: String,
-                                                @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Label(title, systemImage: icon)
-                .font(.headline)
-            content()
-        }
+    private func settingsPage<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        ScrollView { VStack(alignment: .leading, spacing: 12) { content() }.padding(16) }
     }
 
     // MARK: - Đọc / ghi / so sánh
@@ -84,7 +81,7 @@ struct SettingsView: View {
         dBeside = d.bool(forKey: "extractBesideArchive")
         dReveal = d.object(forKey: "revealAfterExtract") as? Bool ?? true
         dToolDir = d.string(forKey: "toolDirOverride") ?? ""
-        dViewMode = d.string(forKey: "defaultViewMode") ?? ViewMode.columns.rawValue
+        dViewMode = d.string(forKey: "defaultViewMode") ?? ViewMode.list.rawValue
         dHidden = d.bool(forKey: "showHiddenFiles")
         dWrap = d.object(forKey: "textWrap") as? Bool ?? true
         dImageBG = d.string(forKey: "imageBackground") ?? "auto"
@@ -122,7 +119,7 @@ struct SettingsView: View {
             || dBeside != d.bool(forKey: "extractBesideArchive")
             || dReveal != (d.object(forKey: "revealAfterExtract") as? Bool ?? true)
             || dToolDir != (d.string(forKey: "toolDirOverride") ?? "")
-            || dViewMode != (d.string(forKey: "defaultViewMode") ?? ViewMode.columns.rawValue)
+            || dViewMode != (d.string(forKey: "defaultViewMode") ?? ViewMode.list.rawValue)
             || dHidden != d.bool(forKey: "showHiddenFiles")
             || dWrap != (d.object(forKey: "textWrap") as? Bool ?? true)
             || dImageBG != (d.string(forKey: "imageBackground") ?? "auto")
@@ -140,7 +137,7 @@ struct SettingsView: View {
         dBeside = false
         dReveal = true
         dToolDir = ""
-        dViewMode = ViewMode.columns.rawValue
+        dViewMode = ViewMode.list.rawValue
         dHidden = false
         dWrap = true
         dImageBG = "auto"
@@ -268,8 +265,8 @@ struct SettingsView: View {
             content: { Toggle("", isOn: $dReveal).labelsHidden() }
         )
         SettingRow(
-            title: "Xóa file gốc",
-            subtitle: "Xóa archive sau khi giải nén thành công (chỉ trong app)",
+            title: "Đưa tệp gốc vào Thùng rác",
+            subtitle: "Chỉ sau giải nén toàn bộ, không có mục bị bỏ qua; có thể đổi trong từng lần giải nén",
             content: { Toggle("", isOn: $dDeleteSrc).labelsHidden() }
         )
     }
@@ -305,7 +302,7 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var toolsRows: some View {
-        Text("Đọc file .rar cần `lsar` và `unar`. App tự tìm trong /opt/homebrew, /usr/local và PATH.")
+        Text("ZIP thường: mở, tạo và sửa. RAR/7Z/TAR: mở và giải nén, chỉ đọc. RAR và ZIP mã hóa cần lsar/unar. ZIP AES chưa được hỗ trợ bởi engine hiện tại.")
             .font(.callout)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)

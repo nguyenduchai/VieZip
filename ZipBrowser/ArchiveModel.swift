@@ -36,6 +36,7 @@ class ArchiveModel {
     var searchKind: SearchKindFilter = .all
     var searchSize: SearchSizeFilter = .all
     var searchDate: SearchDateFilter = .all
+    var searchScope = ArchiveSearchScope.all
     var searchInContent = false
     var contentMatches = Set<String>()
     var contentSnippets = [String: String]()
@@ -140,7 +141,7 @@ class ArchiveModel {
             let folded = Self.foldVietnamese(q)
             return allEntries
                 .filter { e in
-                    guard !e.isDirectory, isVisible(e),
+                    guard !e.isDirectory, isVisible(e), isWithinSearchScope(e),
                           searchKind.matches(e), searchSize.matches(size: e.size),
                           searchDate.matches(e.modifiedDate) else { return false }
                     if (foldedPathMap[e.id] ?? Self.foldVietnamese(e.path)).contains(folded) { return true }
@@ -149,6 +150,10 @@ class ArchiveModel {
                 .sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
         }
         return children(of: currentPath)
+    }
+
+    func isWithinSearchScope(_ entry: ArchiveEntry) -> Bool {
+        searchScope == .all || currentPath.isEmpty || entry.path.hasPrefix(currentPath + "/")
     }
 
     var totalUncompressed: UInt64 { cachedTotalUncompressed }
@@ -388,7 +393,7 @@ class ArchiveModel {
             (UserDefaults.standard.object(forKey: "maxTextPreviewMB") as? Double ?? 2) * 1024 * 1024)
         // Ngân sách quét: tối đa 3000 file / 200MB (file đã lọc text + size).
         var candidates = allEntries.filter {
-            !$0.isDirectory && $0.isPreviewableAsText && $0.size > 0 && $0.size <= maxBytes
+            !$0.isDirectory && isWithinSearchScope($0) && $0.isPreviewableAsText && $0.size > 0 && $0.size <= maxBytes
         }
         var budget = UInt64(200 * 1024 * 1024)
         var kept: [ArchiveEntry] = []
@@ -400,7 +405,7 @@ class ArchiveModel {
         }
         candidates = kept
         contentTruncated = candidates.count < allEntries.filter {
-            !$0.isDirectory && $0.isPreviewableAsText && $0.size > 0 && $0.size <= maxBytes
+            !$0.isDirectory && isWithinSearchScope($0) && $0.isPreviewableAsText && $0.size > 0 && $0.size <= maxBytes
         }.count
         isContentSearching = true
         contentTask = Task {

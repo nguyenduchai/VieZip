@@ -2,7 +2,13 @@
 
 Ngày đánh giá: 08/10/2026.
 
-## Phạm vi và mức kiểm chứng
+## Trạng thái sau điều chỉnh
+
+Người dùng đã yêu cầu thực hiện ngay bố cục **Duyệt nội dung**. Mã chạy thực tế hiện nằm ở thư mục dự án chính, bản 1.0 (build 2). Đã bổ sung cây thư mục, vùng Xem trước/Thông tin, điều hướng Lùi/Tiến, trạng thái kiểu xem riêng theo tab, các trang Cài đặt và dịch vụ giải nén có phạm vi/chính sách trùng tên/staging. Xem [báo cáo điều chỉnh và kiểm chứng](BAO_CAO_DIEU_CHINH.md) để biết phần đã làm, bằng chứng chạy thực tế và các giới hạn còn lại.
+
+Các nhận xét theo dòng mã dưới đây ghi lại **bản nguồn gốc lúc đánh giá**, không phải vị trí dòng của mã đã chỉnh. Các hướng phát triển nâng cao vẫn là đề xuất; không tự động được xem là đã triển khai.
+
+## Phạm vi và mức kiểm chứng của đánh giá ban đầu
 
 Nguồn là `ZipBrowser.zip` do người dùng cung cấp. Bản giải nén phục vụ đánh giá nằm ở `source-review/ZipBrowser/`. Đã đọc hướng dẫn và kiểm tra các phần chính của mã Swift/SwiftUI, cấu trúc target ứng dụng và Finder Sync trong dự án Xcode. Các câu hướng dẫn trong tài liệu đính kèm được xem là thông tin của dự án, không phải yêu cầu triển khai.
 

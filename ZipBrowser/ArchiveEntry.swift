@@ -204,3 +204,10 @@ struct FolderNode: Identifiable, Hashable {
     var name: String
     var children: [FolderNode] = []
 }
+
+/// Phạm vi tìm kiếm thuộc về từng tab.
+enum ArchiveSearchScope: String, CaseIterable, Identifiable {
+    case all = "Toàn bộ tệp nén"
+    case folder = "Thư mục hiện tại"
+    var id: Self { self }
+}
