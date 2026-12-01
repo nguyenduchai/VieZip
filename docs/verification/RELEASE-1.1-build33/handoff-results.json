@@ -10,8 +10,8 @@
   "appRestoredDeepStrictSignature": "PASS",
   "sourceCRC": "PASS",
   "sourceFileBytes": "PASS",
-  "sourceFilesExcludingThisRecord": 822,
-  "sourceFileManifestSHA256": "08b689fdd6e1252f07733fdf244850734435b063da4a5a819bdd73733482a073",
+  "sourceFilesExcludingThisRecord": 824,
+  "sourceFileManifestSHA256": "87c4d6c8aa615eec3d4836b45a184171ee1cf3e0a9e01cb4c2252ef16a0d6d39",
   "excluded": [
     "build",
     "source-review",
