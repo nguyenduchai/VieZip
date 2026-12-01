@@ -32,7 +32,7 @@
    xattr -dr com.apple.quarantine /Applications/VieZip.app
    ```
 
-4. Bật menu Finder (tùy chọn): **Cài đặt hệ thống → Chung → Mục đăng nhập & Tiện ích mở rộng → Finder → VieZip**.
+4. Bật menu Finder (tùy chọn): **Cài đặt hệ thống → Chung → Mục đăng nhập & Tiện ích mở rộng → Finder**, bật **Giải nén nhanh**. Chuột phải vào tệp nén trong Finder sẽ có lệnh “Giải nén nhanh với VieZip”.
 
 > [!NOTE]
 > Bản phát hành chạy trên **macOS 26 trở lên, máy Mac Apple Silicon**. Mỗi bản phát hành có kèm tệp `.sha256` để đối chiếu.
@@ -47,10 +47,11 @@ Phạm vi chức năng đã chốt: duyệt, kiểm tra, giải nén, đối chi
 
 | | Tính năng | Mô tả |
 |---|---|---|
-| 🗂️ | **Duyệt như Finder** | Ba kiểu xem Danh sách, Cột, Lưới; cây thư mục; vùng Xem trước / Thông tin; sắp xếp theo tên, loại, dung lượng, ngày sửa |
-| 📑 | **Nhiều tab** | Mỗi tệp nén một tab, tab và ô tìm kiếm chung một hàng tiêu đề; mở từ Finder vào tab riêng, chống mở trùng |
+| 🗂️ | **Duyệt như Finder** | Ba kiểu xem Danh sách, Cột, Lưới; cây thư mục; vùng Xem trước / Thông tin kéo giãn được; Xem nhanh bằng Space; giao diện Liquid Glass của macOS 26 |
+| 📑 | **Nhiều tab** | Mỗi tệp nén một tab trên hàng riêng dưới thanh công cụ, có menu danh sách khi nhiều tab; mở từ Finder vào tab riêng, chống mở trùng |
+| 🖱️ | **Kéo ra ngoài** | Kéo một tệp trong tệp nén thả thẳng vào Finder hay ứng dụng khác; tệp lớn được giải nén khi thả |
 | ↩️ | **Mở lại đúng chỗ** | Mỗi archive nhớ thư mục và tệp đang xem; màn hình bắt đầu có lưới thẻ “Tiếp tục duyệt” kèm ảnh thu nhỏ |
-| 🔎 | **Tìm kiếm tiếng Việt** | Có hoặc không dấu (`huong dan` khớp `Hướng dẫn.md`); lọc theo phạm vi, loại, dung lượng, ngày; tìm trong nội dung văn bản |
+| 🔎 | **Tìm kiếm tiếng Việt** | Ô tìm trên thanh công cụ, có hoặc không dấu (`huong dan` khớp `Hướng dẫn.md`); lọc theo phạm vi, loại, dung lượng, ngày; tìm trong nội dung văn bản |
 | 📦 | **Giải nén an toàn** | Giải nén toàn bộ hoặc từng mục qua vùng tạm; 4 cách xử lý trùng tên; từ chối đường dẫn không an toàn, liên kết và tệp đặc biệt |
 | ✅ | **Kiểm tra & đối chiếu** | Kiểm tra toàn vẹn CRC32/cấu trúc; SHA-256 và đối chiếu hash tham chiếu |
 | 🧾 | **Xuất báo cáo** | Danh mục hoặc kết quả giải nén ra CSV/TXT UTF-8, kèm hash, đích thực tế, trạng thái và thời gian có múi giờ |
@@ -58,17 +59,17 @@ Phạm vi chức năng đã chốt: duyệt, kiểm tra, giải nén, đối chi
 | 🔤 | **Tên Unicode chuẩn** | Đọc đúng tên UTF-8 NFC/NFD thiếu cờ mã chữ, CP437 và trường Unicode Path |
 | ⚡ | **Mở tệp lớn nhanh** | Liệt kê từ central directory, dựng chỉ mục nền, cache snapshot trong RAM; giao diện không treo với archive hàng trăm nghìn mục |
 | 🌐 | **Song ngữ** | Tiếng Việt / English / Theo hệ thống cho giao diện, menu và hộp thoại |
-| 🧩 | **Tích hợp Finder** | Extension menu chuột phải để giải nén nhanh; nhận vai trò ứng dụng mặc định cho các định dạng hỗ trợ |
+| 🧩 | **Tích hợp Finder** | Menu chuột phải “Giải nén nhanh với VieZip”; đặt VieZip làm ứng dụng mặc định cho từng định dạng ngay trong Cài đặt |
 
 ## Định dạng hỗ trợ
 
 | Định dạng | Duyệt, xem trước, giải nén | Kiểm tra toàn vẹn |
 |---|---|---|
 | ZIP (kể cả ZIP64) | ZIPFoundation tích hợp | Đọc toàn bộ dữ liệu, đối chiếu CRC32 và dung lượng từng mục |
-| ZIP mã hóa (ZipCrypto / AES) | Thư viện có sẵn trong ứng dụng/macOS | libarchive của hệ thống |
-| 7Z | libarchive của hệ thống | libarchive của hệ thống |
-| TAR và các biến thể nén | libarchive của hệ thống | Cấu trúc/header (TAR không có checksum từng tệp) |
-| RAR | Cần `lsar` / `unar` | libarchive của hệ thống |
+| ZIP mã hóa (ZipCrypto / AES) | libarchive của hệ thống | libarchive của hệ thống |
+| 7Z, CB7 | libarchive của hệ thống | libarchive của hệ thống |
+| TAR, TGZ/GZ, TBZ2/BZ2, TXZ/XZ | libarchive của hệ thống | Cấu trúc/header (TAR không có checksum từng tệp) |
+| RAR, CBR | Cần `lsar` / `unar` | libarchive của hệ thống |
 
 > [!NOTE]
 > Tạo ZIP AES-256 cần `7zz` hoặc `7z` cài bên ngoài. Mật khẩu khi tạo mới giới hạn ở 1–99 ký tự ASCII in được; ứng dụng báo rõ và không tự hạ xuống ZipCrypto.
@@ -178,7 +179,7 @@ Bỏ `--publish` để chỉ tạo và kiểm tra DMG trong `build/release/`. C�
 
 ## Tài liệu
 
-- 📘 [Hướng dẫn sử dụng](docs/HuongDanSuDung.md)
+- 📘 [Hướng dẫn sử dụng](docs/HuongDanSuDung.md) (viết cho build 10; phần chức năng vẫn đúng, một số mô tả vị trí nút và tab đã cũ)
 - 📌 [Phạm vi nghiệp vụ đã chốt](docs/PHAM_VI_CHOT_NGHIEP_VU.md)
 - 📊 [Đánh giá tổng thể giao diện và thuật toán (build 25–28)](docs/bao-cao/BAO_CAO_DANH_GIA_TONG_THE.md)
 - 🗃️ Báo cáo theo build:
@@ -201,6 +202,8 @@ Bỏ `--publish` để chỉ tạo và kiểm tra DMG trong `build/release/`. C�
 | 30–32 | 19/11/2026 | Kéo giãn lại vùng xem trước, sửa thanh công cụ, màn hình bắt đầu mới |
 | 29 | 12/11/2026 | Đổi tên **ZipBrowser → VieZip**; tự chép cài đặt từ `com.example.ZipBrowser` |
 | 25–28 | 12/11/2026 | Tối ưu hiệu suất mở/xem trước/tìm kiếm, chuẩn hóa giao diện, dọn mã |
+| 17–24 | 12/11/2026 | Kéo mục ra Finder, hàng tab riêng dưới thanh công cụ, vùng Thông tin, chuẩn hóa ba kiểu xem |
+| 11–16 | 11/11/2026 | Tối ưu mở tệp lớn, giao diện Liquid Glass (từ đây yêu cầu macOS 26) |
 | 10 | 21/10/2026 | Cài đặt dạng thanh bên tinh gọn |
 | 3–9 | 10–19/10/2026 | Nghiệp vụ, mở trực tiếp, Unicode, tối ưu mở tệp, menu, tab gọn, song ngữ |
 | 1.0 | 08/10/2026 | Bản duyệt nội dung đầu tiên |
