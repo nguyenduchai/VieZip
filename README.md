@@ -41,6 +41,8 @@
 
 VieZip mở tệp nén như mở một thư mục: duyệt cây thư mục, xem trước tài liệu, tìm theo tên hoặc nội dung, rồi chỉ giải nén đúng phần cần dùng. Ứng dụng phục vụ công việc tiếp nhận và đối chiếu hồ sơ, nên **tệp nén nhận được luôn chỉ đọc và luôn được giữ nguyên**.
 
+<p align="center"><img src="docs/images/browse.png" width="820" alt="Duyệt tệp nén: cây thư mục, danh sách và vùng xem trước"></p>
+
 Phạm vi chức năng đã chốt: duyệt, kiểm tra, giải nén, đối chiếu hash, xuất danh mục và tạo ZIP mới. Không chỉnh sửa trực tiếp archive, không lưu mật khẩu, không có hàng đợi hay cơ sở dữ liệu hồ sơ. Chi tiết tại [Phạm vi nghiệp vụ](docs/PHAM_VI_CHOT_NGHIEP_VU.md).
 
 ## Tính năng chính
