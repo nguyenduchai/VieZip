@@ -1,0 +1,21 @@
+{
+  "method": "One unar invocation per batch (indices), per-file hand-off on each \"... OK.\" line, final reconciliation; cancellation kills unar",
+  "measurements_ms": {
+    "test_read_format_rar5_multiple_files.rar (4 files)": {
+      "perFile": 83,
+      "batch": 33
+    },
+    "test_read_format_rar5_multiple_files_solid.rar (4 files)": {
+      "perFile": 78,
+      "batch": 20
+    },
+    "test_read_format_rar_compress_normal.rar (3 files, link excluded)": {
+      "perFile": 51,
+      "batch": 18
+    }
+  },
+  "allDelivered": true,
+  "sizesMatch": true,
+  "encrypted": "test_read_format_rar5_encrypted.rar: no/wrong password -> authRequired with the failing entry reported; unar itself cannot extract one entry even with the probed password, so behaviour matches the per-file path.",
+  "limits": "No large RAR fixture available (rar tool not installed); per-call unar overhead ~20 ms measured."
+}

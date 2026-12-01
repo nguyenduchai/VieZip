@@ -1,0 +1,17 @@
+Window: "", App: ZipBrowser.
+0 dialog Description: alert, Secondary Actions: Raise
+	1 image ZipBrowser alert
+	2 text Close 3 tabs? Source archives are preserved. The open session is saved according to your settings.
+	3 button Cancel, ID: action-button-1
+	4 button Close tabs, ID: action-button-2
+5 menu bar
+	6 ZipBrowser
+	7 File
+	8 Edit
+	9 View
+	10 Go
+	11 Archive
+	12 Window
+	13 Help
+
+The focused UI element is 0 dialog Description: alert, Secondary Actions: Raise

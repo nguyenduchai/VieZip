@@ -1,0 +1,102 @@
+{
+  "cases" : [
+    {
+      "case" : "central-invalid-local-valid.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "cp437.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-empty-name.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-invalid-utf8.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-short.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-truncated.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-wrong-crc.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-wrong-version.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "extra-zero-length.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "macos-vietnamese.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "malformed-before-valid.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "mixed-encodings.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "unicode-extra-both.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "unicode-extra-central.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "unicode-extra-local.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "utf8-NFC-flagged.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "utf8-NFC-unflagged.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "utf8-NFD-flagged.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "utf8-NFD-unflagged.zip: exact names, lookup, selected\/full extraction, bytes and unchanged source",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Encryption metadata scan uses the same UTF-8, CP437 and Unicode-extra decoder",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Unicode Path extra field cannot bypass path traversal protection",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Explicit invalid UTF-8 is rejected without silently omitting a name",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Vietnamese search without accents matches decomposed names",
+      "status" : "PASS"
+    },
+    {
+      "case" : "CSV and TXT exports retain the corrected Vietnamese names",
+      "status" : "PASS"
+    }
+  ],
+  "count" : 24,
+  "status" : "PASS"
+}

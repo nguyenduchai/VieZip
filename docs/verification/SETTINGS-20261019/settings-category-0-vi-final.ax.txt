@@ -1,0 +1,44 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Chung Cài đặt Thay đổi chỉ áp dụng khi bấm Lưu.
+		3 nút Description: Chung, ID: settings.category.0
+		4 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		5 nút Description: Giao diện, ID: settings.category.2
+		6 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		7 nút Description: Giải nén, ID: settings.category.4
+		8 nút Description: Báo cáo, ID: settings.category.5
+		9 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 vùng cuộn
+			12 text Ngôn ngữ Áp dụng cho giao diện, menu và hộp thoại sau khi mở lại.
+			13 nút bật lên Description: Ngôn ngữ, Value: Tiếng Việt, ID: settings.language
+			14 text Khôi phục các tab
+			15 nút chuyển đổi Description: Khôi phục các tab, Value: off, ID: settings.restore
+			16 text Mở lại tệp nén của phiên trước. Khi không có phiên cũ
+			17 nút bật lên Description: Khi không có phiên cũ, Value: Màn hình bắt đầu, ID: settings.startup
+			18 text Số tệp gần đây
+			19 nút bật lên Description: Số tệp gần đây, Value: 10, ID: settings.recents
+			20 text Ứng dụng mở mặc định Chỉ thay đổi những định dạng bạn chọn khi bấm Đặt mặc định.
+			21 hộp kiểm Description: ZIP, Value: 1
+			22 hộp kiểm Description: RAR, Value: 0
+			23 hộp kiểm Description: 7Z, Value: 0
+			24 hộp kiểm Description: TAR, Value: 0
+			25 nút Đặt mặc định…
+		26 liên kết Khôi phục mặc định…
+		27 nút Hủy
+		28 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	29 nút đóng
+	30 nút thu phóng (disabled)
+	31 text Cài đặt ZipBrowser
+32 menu bar
+	33 ZipBrowser
+	34 Tệp
+	35 Sửa
+	36 Xem
+	37 Điều hướng
+	38 Tệp nén
+	39 Cửa sổ
+	40 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

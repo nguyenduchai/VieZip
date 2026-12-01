@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "domain": "com.example.ZipBrowser",
+  "originalPreferencesRestoredExactly": true,
+  "originalKeyCount": 66,
+  "removedOnlyQACreatedKeys": 7,
+  "appStopped": true,
+  "macOSNotificationPermissionUnchanged": true,
+  "fileAssociationsUnchanged": true,
+  "privateBackup": "/Users/admin/Library/Application Support/ZipBrowser/TestBackups/refined-20261020/preferences-before-ui.plist",
+  "finalLayoutCheckOriginalPreferencesRestoredExactly": true,
+  "finalLayoutCheckOriginalKeyCount": 66,
+  "finalLayoutCheckPrivateBackup": "/Users/admin/Library/Application Support/ZipBrowser/TestBackups/refined-20261021/preferences-before-layout-check.plist"
+}

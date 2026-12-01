@@ -1,0 +1,16 @@
+The following is a diff from the previous accessibility tree for Window: "Cài đặt ZipBrowser" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~		11 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+~			53 tam giác hiển thị Description: Nâng cao, Value: on
++			54 text Cỡ chữ xem trước
++			55 nút bật lên Description: Cỡ chữ xem trước, Value: 12 pt, ID: settings.previewFont
++			56 text Kích thước ảnh thu nhỏ
++			57 nút bật lên Description: Kích thước ảnh thu nhỏ, Value: Vừa, ID: settings.thumb
++			58 text Nền xem ảnh
++			59 nút bật lên Description: Nền xem ảnh, Value: Tự động, ID: settings.imageBG
++			60 thanh cuộn (settable, float) 0
++				61 chỉ báo giá trị (settable, float) 0
++				62 nút mũi tên tăng dần
++				63 nút mũi tên giảm dần
++				64 nút trang tăng dần
++				65 nút trang giảm dần
+The focused UI element is 0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

@@ -1,0 +1,50 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Giao diện Dễ đọc, vừa đủ thông tin cho mỗi cửa sổ. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn
+			16 text Bố cục & chữ Giao diện
+			17 nút bật lên Description: Giao diện, Value: Theo hệ thống, ID: settings.theme
+			18 text Chế độ xem ban đầu Áp dụng cho tab mới.
+			19 nút bật lên Description: Chế độ xem ban đầu, Value: Danh sách, ID: settings.view
+			20 text Mật độ hàng
+			21 nút bật lên Description: Mật độ hàng, Value: Thoáng, ID: settings.density
+			22 text Cỡ chữ danh sách
+			23 nút bật lên Description: Cỡ chữ danh sách, Value: 13 pt, ID: settings.font
+			24 text Nội dung hiển thị Hiện tệp ẩn
+			25 nút chuyển đổi Description: Hiện tệp ẩn, Value: off, ID: settings.hidden
+			26 text Tên bắt đầu bằng dấu chấm. Ẩn metadata macOS
+			27 nút chuyển đổi Description: Ẩn metadata macOS, Value: on, ID: settings.hideMac
+			28 text Ẩn __MACOSX và .DS_Store trong trình duyệt; giải nén toàn bộ vẫn giữ chúng. Ẩn tệp tạm Office
+			29 nút chuyển đổi Description: Ẩn tệp tạm Office, Value: on, ID: settings.hideOffice
+			30 text Ẩn tên bắt đầu bằng ~$ khi duyệt.
+			31 tam giác hiển thị Description: Nâng cao, Value: on, ID: settings.advanced
+		32 liên kết Khôi phục nhóm…
+		33 nút Hủy
+		34 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	35 nút đóng
+	36 nút thu phóng (disabled)
+	37 text Cài đặt ZipBrowser
+38 menu bar
+	39 ZipBrowser
+	40 Tệp
+	41 Sửa
+	42 Xem
+	43 Điều hướng
+	44 Tệp nén
+	45 Cửa sổ
+	46 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

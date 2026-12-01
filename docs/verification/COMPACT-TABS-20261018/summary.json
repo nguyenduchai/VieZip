@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "8",
+  "automatic": {
+    "passed": 263,
+    "failed": 0,
+    "suites": [
+      {
+        "name": "compact-tabs",
+        "passed": 54
+      },
+      {
+        "name": "menu",
+        "passed": 27
+      },
+      {
+        "name": "regression",
+        "passed": 12
+      },
+      {
+        "name": "direct-open",
+        "passed": 15
+      },
+      {
+        "name": "casework",
+        "passed": 115
+      },
+      {
+        "name": "unicode",
+        "passed": 24
+      },
+      {
+        "name": "performance",
+        "passed": 16
+      }
+    ]
+  },
+  "native": {
+    "observedPassed": 36,
+    "finalCriticalFlows": "PASS",
+    "stagedEvidence": "gui-results.json",
+    "initialFailuresRetained": "gui-initial-failures.json"
+  },
+  "skipped": [
+    {
+      "cases": 2,
+      "scope": "Historical real-archive Unicode checks",
+      "reason": "No real case documents used in this synthetic test session; previous results not counted as current PASS."
+    }
+  ],
+  "notReverified": [
+    "Runtime on other macOS versions",
+    "Finder Sync/Services extension activation in Finder",
+    "Every format/password/error combination through GUI",
+    "Full native UI with 120 tabs; only layout math tests cover that count"
+  ],
+  "sourcePreservation": "12/12 synthetic archives unchanged",
+  "automaticCompileInputsUnchangedAfterRun": true
+}

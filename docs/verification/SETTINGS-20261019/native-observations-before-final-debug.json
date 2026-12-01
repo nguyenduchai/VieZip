@@ -1,0 +1,172 @@
+[
+  {
+    "case": "Settings VI initial layout",
+    "status": "FAIL",
+    "detail": "Search & Preview sidebar label clipped; will widen sidebar in debug pass."
+  },
+  {
+    "case": "VI settings category 0",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 1",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 2",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 3",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 4",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 5",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI Storage & Tools first run",
+    "status": "FAIL",
+    "detail": "Opening category crashed in ExternalTool.find → Process.waitUntilExit while SwiftUI was rendering. Original crash 2026-10-19-082147 retained separately."
+  },
+  {
+    "case": "VI category 0 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 1 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 2 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 3 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 4 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 5 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 6 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "Cancel discards settings draft",
+    "status": "PASS"
+  },
+  {
+    "case": "List single-click folder selects without entering",
+    "status": "PASS"
+  },
+  {
+    "case": "List double-click folder with real pointer",
+    "status": "PASS",
+    "detail": "Entered Hồ sơ; breadcrumb and children changed. AX row action alone was not a physical double click."
+  },
+  {
+    "case": "List single-click file previews Unicode content",
+    "status": "PASS"
+  },
+  {
+    "case": "Default application receives Unicode temporary copy",
+    "status": "PASS",
+    "detail": "Observed own cached document in Sublime Text; source archive not opened for writing."
+  },
+  {
+    "case": "List real double-click opens file",
+    "status": "PASS"
+  },
+  {
+    "case": "Columns single-click folder only selects",
+    "status": "PASS"
+  },
+  {
+    "case": "Columns double-click folder enters",
+    "status": "FAIL"
+  },
+  {
+    "case": "Columns Return opens selected folder",
+    "status": "PASS"
+  },
+  {
+    "case": "Gallery single-click folder selects without opening",
+    "status": "PASS"
+  },
+  {
+    "case": "Gallery double-click folder enters",
+    "status": "PASS"
+  },
+  {
+    "case": "Gallery double-click opens file",
+    "status": "PASS"
+  },
+  {
+    "case": "Language change labels Save & Reopen",
+    "status": "FAIL"
+  },
+  {
+    "case": "Switch VI to EN reopens app and preserves open archive with restore-session disabled",
+    "status": "PASS",
+    "detail": "Native File/Edit/View/Go/Archive/Window/Help and browser are English; source filename remains Unicode."
+  },
+  {
+    "case": "EN settings category 0",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 1",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 2",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 3",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 4",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 5",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 6",
+    "status": "PASS"
+  },
+  {
+    "case": "Restore defaults affects draft and current category",
+    "status": "PASS"
+  },
+  {
+    "case": "Cancelling reset keeps English saved preferences",
+    "status": "PASS"
+  }
+]

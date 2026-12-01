@@ -1,0 +1,44 @@
+{
+ "status": "PASS",
+ "passCount": 457,
+ "failCount": 0,
+ "suites": {
+  "settings": 188,
+  "menu": 27,
+  "compact-tabs": 47,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 29,
+  "regression": 12
+ },
+ "uiStructure": "PASS 64/64 (ui-structure.log)",
+ "localization": "PASS (l10n.log, 22 new keys in vi/en)",
+ "newChecks": [
+  "Recent history remembers when each archive was opened",
+  "Open dates are kept only for archives still in the history",
+  "Removing a recent archive also forgets its open date",
+  "Clearing recent archives clears every open date",
+  "H1 start screen exists and the welcome view uses it",
+  "H2 two-column layout with a scrolling single-column fallback",
+  "H3 dragging files over the window highlights the drop zone",
+  "H4 shortcut key caps are verbatim"
+ ],
+ "changes": [
+  "New start screen from the approved mockup: header, \"Bắt đầu\" column (Open, Create ZIP, drop zone), \"Mở gần đây\" list with format badge, Finder-style location, size and last-opened time, shortcut row",
+  "First run (no recents): three getting-started steps and the supported formats with a Settings link",
+  "Two columns from 940x500 pt of content, otherwise one scrolling column",
+  "Workspace records last-opened time per recent archive (recentArchiveDates)",
+  "Drop zone highlights while files are dragged over the window"
+ ],
+ "sourceFilesChangedSinceBuild31": [
+  "Tests/SettingsChecks.swift",
+  "VieZip.xcodeproj/project.pbxproj",
+  "VieZip/ContentView.swift",
+  "VieZip/DesignTokens.swift",
+  "VieZip/Workspace.swift",
+  "VieZip/en.lproj/Localizable.strings",
+  "VieZip/vi.lproj/Localizable.strings",
+  "scripts/check-ui-structure.py"
+ ]
+}

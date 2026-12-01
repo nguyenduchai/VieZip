@@ -1,0 +1,19 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "29",
+ "minimumSystemVersion": "26.0",
+ "change": "Rename ZipBrowser -> VieZip (folder, project, target, app, bundle IDs) with one-time settings migration from com.example.ZipBrowser",
+ "testCases": "453 PASS (settings 184, casework 115, compact-tabs 47, open 29, menu 27, unicode 24, direct-open 15, regression 12)",
+ "uiStructure": "PASS 55/55",
+ "localization": "PASS",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as installed ZipBrowser build 28 (app: get-task-allow; extension: sandbox, user-selected r/w, absolute-path exception /)",
+ "launchSmokeTest": "PASS: /Applications/VieZip.app launched with two synthetic archives, quit via Apple Event, no crash report",
+ "settingsMigration": "PASS: every com.example.ZipBrowser key present in com.example.VieZip with equal values; ZipBrowser domain unchanged (exported before/after)",
+ "userPreferences": "Smoke-test entries removed from recentArchives/sessionArchives; VieZip domain equals ZipBrowser domain plus migratedFromZipBrowser",
+ "visualCheck": "NOT PERFORMED by Claude: computer-use access declined",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

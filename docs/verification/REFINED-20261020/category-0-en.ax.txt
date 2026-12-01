@@ -1,0 +1,61 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser General Language, startup, and recent files. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Placeholder: Search settings…, ID: settings.search
+		6 button Description: Browsing & Tabs, ID: settings.category.1
+		7 button Description: Appearance, ID: settings.category.2
+		8 button Description: Search & Preview, ID: settings.category.3
+		9 text Tasks
+		10 button Description: Extraction, ID: settings.category.4
+		11 button Description: Reports, ID: settings.category.5
+		12 text System
+		13 button Description: Storage & Tools, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 scroll area Secondary Actions: Scroll Up, Scroll Down
+			16 text Application language
+			17 image Description: Globe, ID: globe
+			18 text Language Applies to the interface, menus and dialogs after reopening.
+			19 pop up button Description: Language, Value: English, ID: settings.language
+			20 text Startup Restore Tabs
+			21 toggle button Description: Restore Tabs, Value: off, ID: settings.restore
+			22 text Reopen archives from the previous session. Without a Previous Session
+			23 pop up button Description: Without a Previous Session, Value: Welcome Screen, ID: settings.startup
+			24 text Recent files Keep recent-file history New
+			25 toggle button Description: Keep recent-file history, Value: off, ID: settings.recordRecent
+			26 text Turn off to stop recording recent file paths. Recent Files Limit
+			27 pop up button (disabled) Description: Recent Files Limit, Value: 10, ID: settings.recents
+			28 disclosure triangle Description: Advanced, Value: on
+			29 text Startup Maximum restored tabs New Avoid loading too many archives at startup.
+			30 pop up button (disabled) Description: Maximum restored tabs, Value: 10 tabs, ID: settings.restoreLimit
+			31 text Default Application Only selected formats change when you click Set Default.
+			32 checkbox Description: ZIP, Value: 1
+			33 checkbox Description: RAR, Value: 0
+			34 checkbox Description: 7Z, Value: 0
+			35 checkbox Description: TAR, Value: 0
+			36 button Set Default…
+			37 scroll bar (settable, float) 0
+				38 value indicator (settable, float) 0
+				39 increment arrow button
+				40 decrement arrow button
+				41 increment page button
+				42 decrement page button
+		43 link Reset Category…
+		44 button Cancel
+		45 button (disabled) Description: Save Changes, ID: settings.save
+	46 close button
+	47 zoom button (disabled)
+	48 text ZipBrowser Settings
+49 menu bar
+	50 ZipBrowser
+	51 File
+	52 Edit
+	53 View
+	54 Go
+	55 Archive
+	56 Window
+	57 Help
+
+The focused UI element is 5 text field (settable) Placeholder: Search settings…, ID: settings.search

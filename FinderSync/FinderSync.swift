@@ -2,7 +2,7 @@ import Cocoa
 import FinderSync
 import os.log
 
-private let fsLog = OSLog(subsystem: "com.example.ZipBrowser.QuickExtract", category: "FinderSync")
+private let fsLog = OSLog(subsystem: "com.example.VieZip.QuickExtract", category: "FinderSync")
 
 /// FinderSync Extension: menu chuột phải TOP-LEVEL trong Finder
 /// (không nằm trong submenu Services).
@@ -20,7 +20,7 @@ final class FinderSync: FIFinderSync {
         }
         FIFinderSyncController.default().directoryURLs = watched
         os_log("ext launched, watching %{public}d dirs", log: fsLog, watched.count)
-        NSLog("[ZipBrowser FinderSync] ext launched")
+        NSLog("[VieZip FinderSync] ext launched")
     }
 
     override func menu(for menuKind: FIMenuKind) -> NSMenu? {
@@ -32,8 +32,8 @@ final class FinderSync: FIFinderSync {
         guard !selected.isEmpty else { return nil }
         let menu = NSMenu()
         let title = selected.count == 1
-            ? "Giải nén nhanh với ZipBrowser"
-            : "Giải nén nhanh \(selected.count) file với ZipBrowser"
+            ? "Giải nén nhanh với VieZip"
+            : "Giải nén nhanh \(selected.count) file với VieZip"
         let item = NSMenuItem(title: title, action: #selector(quickExtract(_:)), keyEquivalent: "")
         item.target = self
         menu.addItem(item)
@@ -44,12 +44,13 @@ final class FinderSync: FIFinderSync {
         let archives = (FIFinderSyncController.default().selectedItemURLs() ?? [])
             .filter { ArchiveFormat(url: $0) != nil }
         guard !archives.isEmpty else { return }
-        NSLog("[ZipBrowser FinderSync] quickExtract %d archives", archives.count)
+        NSLog("[VieZip FinderSync] quickExtract %d archives", archives.count)
+        Task {
         var outputs: [URL] = []
         var firstError: Error?
         for archive in archives {
             do {
-                outputs.append(try QuickExtractor.extract(archive: archive))
+                outputs.append(try await QuickExtractor.extract(archive: archive))
             } catch {
                 if firstError == nil { firstError = error }
             }
@@ -63,6 +64,7 @@ final class FinderSync: FIFinderSync {
             alert.informativeText = firstError.localizedDescription
             alert.alertStyle = .warning
             alert.runModal()
+        }
         }
     }
 }

@@ -1,0 +1,6 @@
+PASS I01 GUI CSV parsed independently with raw names and source hash 
+PASS I02 GUI TXT UTF-8 metadata and timezone 
+PASS I03 GUI full extraction matches Python ZIP bytes and empty folders 
+PASS I04 GUI result report hashes match independently read output bytes 
+PASS I05 GUI-created AES ZIP integrity and output bytes verified by 7-Zip 
+PASS I06 All received GUI archive fixtures remain byte-identical 

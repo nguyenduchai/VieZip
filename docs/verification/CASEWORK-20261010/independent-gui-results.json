@@ -1,0 +1,38 @@
+[
+  {
+    "id": "I01",
+    "name": "GUI CSV parsed independently with raw names and source hash",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "I02",
+    "name": "GUI TXT UTF-8 metadata and timezone",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "I03",
+    "name": "GUI full extraction matches Python ZIP bytes and empty folders",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "I04",
+    "name": "GUI result report hashes match independently read output bytes",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "I05",
+    "name": "GUI-created AES ZIP integrity and output bytes verified by 7-Zip",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "I06",
+    "name": "All received GUI archive fixtures remain byte-identical",
+    "status": "PASS",
+    "detail": ""
+  }
+]

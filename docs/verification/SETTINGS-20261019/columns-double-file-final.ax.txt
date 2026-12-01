@@ -1,0 +1,67 @@
+Window: "Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip", App: ZipBrowser.
+0 cửa sổ thông thường Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 nút (disabled) Description: Quay Lại, Help: Thư mục trước, ID: chevron.left
+		3 nút (disabled) Description: Chuyển Tiếp, Help: Thư mục tiếp theo, ID: chevron.right
+		4 nút Description: Bản Lưu Trữ, Help: Về thư mục gốc, ID: archivebox
+		5 text Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Value: Tất cả nội dung
+		6 vùng cuộn Secondary Actions: Scroll Left, Scroll Right
+			7 hình ảnh Description: Bản Lưu Trữ, ID: archivebox
+			8 text Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip 3
+			9 vùng cuộn
+				10 danh sách
+					11 row (selectable) Value: Danh sách dài, Description: Di Chuyển
+Chuyển Tiếp
+					12 row (selectable) Value: Hồ sơ, Description: Di Chuyển
+Chuyển Tiếp
+					13 row (selected) Description: Tài Liệu Văn Bản Thuần Túy, Value: Hello.txt
+			14 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+			15 text Hello.txt Văn bản  •  848 byte  •  8:18 19 thg 10, 2026
+			16 nút Description: Giảm Cỡ Chữ, Help: Chữ nhỏ hơn
+			17 text 12pt
+			18 nút Description: Tăng Cỡ Chữ, Help: Chữ lớn hơn
+			19 vùng cuộn Secondary Actions: Scroll Left, Scroll Right
+				20 text ZipBrowser QA disposable file.
+English content.
+Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line 
+					21 text ZipBrowser QA disposable file.
+English content.
+Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long
+				22 thanh cuộn (settable, float) 0
+					23 chỉ báo giá trị (settable, float) 0
+					24 nút mũi tên tăng dần
+					25 nút mũi tên giảm dần
+					26 nút trang tăng dần
+					27 nút trang giảm dần
+			28 thanh cuộn (settable, float) 0
+				29 chỉ báo giá trị (settable, float) 0
+				30 nút mũi tên tăng dần
+				31 nút mũi tên giảm dần
+				32 nút trang tăng dần
+				33 nút trang giảm dần
+		34 text ZIP Chỉ đọc • 4 thư mục • 84 tệp • Đã chọn 1: 848 byte Tổng: 2 KB
+	35 thanh công cụ
+		36 container Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Secondary Actions: Xóa khỏi thanh công cụ
+			37 container
+				38 nút (selected) Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+				39 nút Description: Đóng tab Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: xmark
+			40 nút Description: Mở tab mới, Help: Mở tệp nén trong tab mới (⌘T), ID: plus
+			41 trường văn bản tìm kiếm (settable) Description: Tìm trong tab hiện tại, Help: Tìm trong tab hiện tại (⌘F), Placeholder: Tìm trong tệp nén, ID: archive-search
+				42 nút Tìm kiếm
+	43 nút đóng
+	44 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	45 nút thu nhỏ
+46 menu bar
+	47 ZipBrowser
+	48 Tệp
+	49 Sửa
+	50 Xem
+	51 Điều hướng
+	52 Tệp nén
+	53 Cửa sổ
+	54 Trợ giúp
+
+Selected:
+	13 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

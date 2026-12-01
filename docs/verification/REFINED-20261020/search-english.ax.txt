@@ -1,0 +1,37 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Search settings Find settings by their Vietnamese or English names. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Value: closing multiple, Placeholder: Search settings…, ID: settings.search
+		6 button Description: Clear search, ID: xmark.circle.fill
+		7 button Description: Browsing & Tabs, ID: settings.category.1
+		8 button Description: Appearance, ID: settings.category.2
+		9 button Description: Search & Preview, ID: settings.category.3
+		10 text Tasks
+		11 button Description: Extraction, ID: settings.category.4
+		12 button Description: Reports, ID: settings.category.5
+		13 text System
+		14 button Description: Storage & Tools, ID: settings.category.6
+		15 text 1.1 · Build 10
+		16 scroll area
+			17 text 1 matching settings
+			18 button Description: Confirm closing multiple tabs, Browsing & Tabs, New, ID: settings.result.confirmCloseMany
+		19 link (disabled) Reset Category…
+		20 button Cancel
+		21 button (disabled) Description: Save Changes, ID: settings.save
+	22 close button
+	23 zoom button (disabled)
+	24 text ZipBrowser Settings
+25 menu bar
+	26 ZipBrowser
+	27 File
+	28 Edit
+	29 View
+	30 Go
+	31 Archive
+	32 Window
+	33 Help
+
+The focused UI element is 5 text field (settable) Value: closing multiple, Placeholder: Search settings…, ID: settings.search

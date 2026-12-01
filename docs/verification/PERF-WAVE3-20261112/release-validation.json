@@ -1,0 +1,19 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "26",
+ "minimumSystemVersion": "26.0",
+ "change": "Performance wave 3 from BAO_CAO_DANH_GIA_TONG_THE.md (P1-1..P1-7)",
+ "testCases": "452 PASS (settings 180, casework 115, compact-tabs 54, menu 27, open 25, unicode 24, direct-open 15, regression 12)",
+ "uiStructure": "PASS 45/45",
+ "localization": "PASS",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as build 25 (compared with the installed app before replacing it)",
+ "previousBuild25": "moved to Trash with restore-map.json after build 26 passed checks",
+ "launchSmokeTest": "PASS: launched from /Applications with synthetic image archives (TGZ, ZIP) in Gallery view, thumbnails generated, quit via Apple Event, no crash report",
+ "userPreferences": "Exported before the smoke test and re-imported; verified identical. Test thumbnails (thumbnail cache was empty before) removed.",
+ "visualCheck": "NOT PERFORMED by Claude: computer-use access declined",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

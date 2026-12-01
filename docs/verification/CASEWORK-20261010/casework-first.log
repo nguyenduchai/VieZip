@@ -1,0 +1,34 @@
+Tests/CaseworkChecks.swift:237:33: error: call can throw but is not marked with 'try'
+235 |                 let out=root.appendingPathComponent(aes ? "created-aes-out":"created-plain-out")
+236 |                 // System libarchive is independent of the creating ZIPFoundation/7-Zip engine.
+237 |                 let independent=LibArchiveReader(url:dest,password:aes ? fixturePassword:nil)
+    |                                 |- error: call can throw but is not marked with 'try'
+    |                                 |- note: did you mean to use 'try'?
+    |                                 |- note: did you mean to handle error as optional value?
+    |                                 `- note: did you mean to disable error propagation?
+238 |                 for e in try independent.listEntries() { _ = try independent.extract(entry:e,to:out) }
+239 |                 try comparePayload(out)
+
+Tests/CaseworkChecks.swift:89:58: error: main actor-isolated local function 'file' cannot be called from outside of the actor
+ 87 |         await check("H12", "Cancel streaming SHA-256") {
+ 88 |             let token=WorkCancellation()
+ 89 |             let task=Task.detached { try FileHash.sha256(file("large.bin"), cancellation: token) }
+    |                                                          `- error: main actor-isolated local function 'file' cannot be called from outside of the actor
+ 90 |             try await Task.sleep(nanoseconds: 2_000_000);token.cancel()
+ 91 |             _ = try await expectFailure { _ = try await task.value }
+
+Tests/CaseworkChecks.swift:111:71: error: main actor-isolated local function 'file' cannot be called from outside of the actor
+109 |         await check("V-cancel", "Cancel native integrity stream") {
+110 |             let token=WorkCancellation()
+111 |             let task=Task.detached { try ArchiveVerification.test(url:file("large.zip"),password:nil,cancellation:token) }
+    |                                                                       `- error: main actor-isolated local function 'file' cannot be called from outside of the actor
+112 |             try await Task.sleep(nanoseconds:2_000_000);token.cancel()
+113 |             _ = try await expectFailure { _ = try await task.value }
+
+Tests/CaseworkChecks.swift:269:68: error: main actor-isolated local function 'file' cannot be called from outside of the actor
+267 |         await check("C-inflight-cancel", "Cancel streaming compression") {
+268 |             let token=WorkCancellation()
+269 |             let task=Task.detached { try ZipCreation.create(items:[file("large.bin")],to:root.appendingPathComponent("inflight-cancel.zip"),cancellation:token) }
+    |                                                                    `- error: main actor-isolated local function 'file' cannot be called from outside of the actor
+270 |             try await Task.sleep(nanoseconds:10_000_000);token.cancel()
+271 |             _ = try await expectFailure { _ = try await task.value }

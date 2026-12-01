@@ -1,0 +1,25 @@
+{
+  "fixture": "Synthetic: 2,000 Vietnamese-named text files in 40 folders + one 8 MB random file; ZIP (deflate) and tar.gz",
+  "build": "swiftc -O, core sources",
+  "unit": "ms",
+  "before": {
+    "zipFullExtract": 30600,
+    "zipContentSearch": 25956,
+    "tarGzFullExtract": 19490,
+    "tarGzContentSearch": 13987,
+    "expand20kSelection": 443
+  },
+  "after": {
+    "zipFullExtract": 2355,
+    "zipContentSearch": 1654,
+    "tarGzFullExtract": 2122,
+    "tarGzContentSearch": 1582,
+    "expand20kSelection": 182
+  },
+  "textutilDeadlock": {
+    "docxHtmlBytes": 371386,
+    "before": "blocked >8 s (pipe deadlock)",
+    "after": "read complete"
+  },
+  "scope": "Single machine, single run per figure after warm-up; filesystem-bound after fix. Not a full-window SwiftUI timing."
+}

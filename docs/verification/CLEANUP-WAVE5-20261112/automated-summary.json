@@ -1,0 +1,32 @@
+{
+ "status": "PASS",
+ "passCount": 449,
+ "failCount": 0,
+ "suites": {
+  "settings": 180,
+  "menu": 27,
+  "compact-tabs": 47,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 29,
+  "regression": 12
+ },
+ "uiStructure": "PASS 55/55 (ui-structure.log)",
+ "localization": "PASS (l10n/localization-results.json, 223 compiler-discovered UI keys) after a clean rebuild; the first run failed only on an iCloud duplicate of an old intermediate ('ContentView 2.stringsdata'), so build/DerivedData was moved to Trash and rebuilt",
+ "compactTabsSuite": "54 -> 47 checks: cases for the unused CompactTabLayout/slots were replaced by checks of TabStripMetrics, the width calculation TabStrip actually uses",
+ "newChecks": [
+  "File and folder counts follow hidden-file, macOS-metadata and Office-temporary filters",
+  "TabStripMetrics: tab widths bounded, overflow only when needed, invalid inputs safe"
+ ],
+ "changes": [
+  "Removed dead code: CompactTabLayout/CompactTabSlot, ExternalTool.runShell, ArchiveFormat.isReadOnly, TempJanitor.prefixes, ArchiveModel.scanContent/extractEntries/createZip, Array.chunked, NSString.deletingLastPathComponentOrRoot, maxInlineTextPreviewSize, revealIfNeeded, FolderNode.outlineChildren, unused emptyStateIcon token, doubleClickOpensFile write",
+  "TabStrip width calculation moved into TabStripMetrics (testable, single source for the tab tokens)",
+  "fileCount/folderCount counted per visibility mask so Info and search-empty texts match the browser filters",
+  "Preview text font default 12 -> 13 pt to match Settings",
+  "ArchiveOpenCache keeps a running total instead of summing all snapshots on every store",
+  "Extraction planning remembers verified parent folders within the plan pass; the write pass still re-checks every level"
+ ],
+ "afterRun": "Only the build number changed after the test runs.",
+ "note": "Visual check not performed by Claude (computer-use access declined)."
+}

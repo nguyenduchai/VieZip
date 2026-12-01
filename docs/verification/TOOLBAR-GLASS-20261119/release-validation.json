@@ -1,0 +1,20 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "30",
+ "minimumSystemVersion": "26.0",
+ "change": "Fix blue glass spreading from Extract to the preview toggle and window flash/jank when opening an archive",
+ "testCases": "453 PASS (settings 184, casework 115, compact-tabs 47, open 29, menu 27, unicode 24, direct-open 15, regression 12)",
+ "uiStructure": "PASS 57/57",
+ "localization": "PASS",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as installed build 29 (app: get-task-allow; extension: sandbox, user-selected r/w, absolute-path exception /)",
+ "visualCheck": "PASS: window-only captures of build 30 for (1) launch with archive, (2) start screen then open, (3) open another archive while showing one; Extract has its own blue capsule, preview toggle separate, window width constant (no shrink/white frame). Captures in screens/.",
+ "launchSmokeTest": "PASS: /Applications/VieZip.app build 30 launched with a synthetic archive, window shown, quit via Apple Event",
+ "focusNote": "Window focus occasionally went to another app after open in both build 29 and build 30 (system/cooperative activation), not a regression",
+ "previousBuild29": "moved to Trash with restore-map.json (~/.Trash/VieZip-build29-replaced-20261119-152931)",
+ "userPreferences": "Restored from build/pref-backup/before-tests-20261119.plist; three smoke-test recents from 13/11 removed",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

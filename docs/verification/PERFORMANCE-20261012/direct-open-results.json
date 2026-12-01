@@ -1,0 +1,66 @@
+{
+  "cases" : [
+    {
+      "case" : "Cold open before UI selects the requested file, overriding old session",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Second file opens immediately in another tab while first file loads",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Repeated file during loading selects its existing tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Each tab reads the exact requested archive contents",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Reopening an existing file preserves its search, view and selection",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Symlink path selects the existing source tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Multiple-file request creates ordered unique tabs and selects last new file",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Unsupported file, remote URL and directory do not replace the current tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Mixed request opens the supported archive",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Missing file reports error in its own named tab and preserves other tabs",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Corrupt archive remains separate when a valid archive is opened next",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Closed file can be reopened in a fresh tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Normal launch restores valid files once; subsequent Finder file gets another tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Restore preference does not block direct file opening",
+      "status" : "PASS"
+    },
+    {
+      "case" : "All opened source archives remain byte-for-byte unchanged",
+      "status" : "PASS"
+    }
+  ],
+  "count" : 15,
+  "status" : "PASS"
+}

@@ -1,0 +1,80 @@
+Window: "ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 nút (disabled) Description: Quay Lại, Help: Thư mục trước, ID: chevron.left
+		3 nút (disabled) Description: Chuyển Tiếp, Help: Thư mục tiếp theo, ID: chevron.right
+		4 nút Description: Bản Lưu Trữ, Help: Về thư mục gốc, ID: archivebox
+		5 text Help: QA-3-Hồ-sơ.zip, Value: Tất cả nội dung
+		6 vùng cuộn
+			7 danh sách Cây thư mục trong tệp nén
+				8 row (selectable) Trong tệp nén
+				9 row (selected) Tất cả nội dung
+				10 row (selectable) Danh sách dài
+				11 row (selectable) Hồ sơ
+				12 row (selectable) Tệp nén
+				13 row (selectable) Thông tin tệp nén
+				14 row (selectable) Nguồn chỉ đọc
+		15 vùng cuộn Secondary Actions: Scroll Left, Scroll Right
+			16 đường viền
+				17 row (selectable) Description: Di Chuyển, Value: Danh sách dài
+Thư mục
+—
+—
+				18 row (selectable) Description: Di Chuyển, Value: Hồ sơ
+Thư mục
+—
+—
+				19 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Hello.txt
+Văn bản
+42 byte
+22:47 20/10/2026
+				20 row (selectable) Description: Tài Liệu, Value: Review.command
+COMMAND
+46 byte
+22:47 20/10/2026
+				21 container
+					22 nút sắp xếp Tên
+					23 nút sắp xếp Loại
+					24 nút sắp xếp Dung lượng
+					25 nút sắp xếp Ngày sửa
+			26 thanh cuộn (settable, float) 0
+				27 chỉ báo giá trị (settable, float) 0
+				28 nút mũi tên tăng dần
+				29 nút mũi tên giảm dần
+				30 nút trang tăng dần
+				31 nút trang giảm dần
+		32 container Xem trước và thông tin
+			33 Nội dung vùng bên phải
+				34 nút radio Description: Xem trước, Value: 1
+				35 nút radio Description: Thông tin, Value: 0
+			36 text Không có gì để xem trước Chọn một file trong danh sách
+		37 text ZIP Chỉ đọc • 2 thư mục • 83 tệp Tổng: 1 KB
+	38 thanh công cụ
+		39 container Help: QA-1-Hồ-sơ.zip, Secondary Actions: Xóa khỏi thanh công cụ
+			40 container
+				41 nút QA-1-Hồ-sơ.zip
+				42 nút Description: Đóng tab QA-1-Hồ-sơ.zip, Help: QA-1-Hồ-sơ.zip, ID: xmark
+			43 container
+				44 nút QA-2-Hồ-sơ.zip
+				45 nút Description: Đóng tab QA-2-Hồ-sơ.zip, Help: QA-2-Hồ-sơ.zip, ID: xmark
+			46 container
+				47 nút (selected) QA-3-Hồ-sơ.zip
+				48 nút Description: Đóng tab QA-3-Hồ-sơ.zip, Help: QA-3-Hồ-sơ.zip, ID: xmark
+			49 nút Description: Mở tab mới, Help: Mở tệp nén trong tab mới (⌘T), ID: plus
+			50 nút menu 5, Description: đi xuống, Help: Danh sách đầy đủ 5 tab, ID: chevron.down
+			51 trường văn bản tìm kiếm (settable) Description: Tìm trong tab hiện tại, Help: Tìm trong tab hiện tại (⌘F), Placeholder: Tìm trong tệp nén, ID: archive-search
+				52 nút (disabled) Tìm kiếm
+	53 nút đóng
+	54 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	55 nút thu nhỏ
+56 menu bar
+	57 ZipBrowser
+	58 Tệp
+	59 Sửa
+	60 Xem
+	61 Điều hướng
+	62 Tệp nén
+	63 Cửa sổ
+	64 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise

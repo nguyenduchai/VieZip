@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Current release packages retained; obsolete package and duplicate app selected",
+    "Other-project DerivedData is preserved",
+    "Newer candidate blocks cleanup before any move",
+    "Obsolete artifacts move to recoverable Trash with an exact restore map",
+    "Second cleanup is idempotent"
+  ]
+}

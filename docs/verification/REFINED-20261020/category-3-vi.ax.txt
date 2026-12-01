@@ -1,0 +1,59 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Tìm kiếm & xem trước Tìm tiếng Việt và xem tài liệu nhanh. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			16 text Tìm kiếm Tìm không phân biệt dấu
+			17 nút chuyển đổi Description: Tìm không phân biệt dấu, Value: on, ID: settings.accent
+			18 text Ví dụ: ho so tìm được hồ sơ. Phạm vi tìm mặc định
+			19 nút bật lên Description: Phạm vi tìm mặc định, Value: Toàn bộ tệp nén, ID: settings.searchScope
+			20 text Tìm trong nội dung
+			21 nút chuyển đổi Description: Tìm trong nội dung, Value: on, ID: settings.content
+			22 text Quét văn bản được hỗ trợ; tệp lớn có thể mất thêm thời gian. Xem trước Hiện vùng xem trước
+			23 nút chuyển đổi Description: Hiện vùng xem trước, Value: on, ID: settings.preview
+			24 text Tự xuống dòng văn bản
+			25 nút chuyển đổi Description: Tự xuống dòng văn bản, Value: off, ID: settings.wrap
+			26 text Giới hạn xem văn bản Tệp lớn hơn chuyển sang Quick Look.
+			27 nút bật lên Description: Giới hạn xem văn bản, Value: 2 MB, ID: settings.maxText
+			28 text Value: Hiển thị nâng cao Cỡ chữ xem trước, ID: settings.advanced
+			29 nút bật lên Description: Cỡ chữ xem trước, Value: 12 pt, ID: settings.advanced
+			30 text Value: Kích thước ảnh thu nhỏ, ID: settings.advanced
+			31 nút bật lên Description: Kích thước ảnh thu nhỏ, Value: Vừa, ID: settings.advanced
+			32 text Value: Nền xem ảnh, ID: settings.advanced
+			33 nút bật lên Description: Nền xem ảnh, Value: Tự động, ID: settings.advanced
+			34 tam giác hiển thị Description: Nâng cao, Value: on, ID: settings.advanced
+			35 thanh cuộn (settable, float) 0
+				36 chỉ báo giá trị (settable, float) 0
+				37 nút mũi tên tăng dần
+				38 nút mũi tên giảm dần
+				39 nút trang tăng dần
+				40 nút trang giảm dần
+		41 liên kết Khôi phục nhóm…
+		42 nút Hủy
+		43 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	44 nút đóng
+	45 nút thu phóng (disabled)
+	46 text Cài đặt ZipBrowser
+47 menu bar
+	48 ZipBrowser
+	49 Tệp
+	50 Sửa
+	51 Xem
+	52 Điều hướng
+	53 Tệp nén
+	54 Cửa sổ
+	55 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

@@ -1,0 +1,57 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Extraction Destinations, conflicts, and large archives. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Placeholder: Search settings…, ID: settings.search
+		6 button Description: Browsing & Tabs, ID: settings.category.1
+		7 button Description: Appearance, ID: settings.category.2
+		8 button Description: Search & Preview, ID: settings.category.3
+		9 text Tasks
+		10 button Description: Extraction, ID: settings.category.4
+		11 button Description: Reports, ID: settings.category.5
+		12 text System
+		13 button Description: Storage & Tools, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 scroll area Secondary Actions: Scroll Up, Scroll Down
+			16 text Destination Default Destination
+			17 pop up button Description: Default Destination, Value: Beside the Archive, ID: settings.destination
+			18 text Create Enclosing Folder
+			19 toggle button Description: Create Enclosing Folder, Value: on, ID: settings.enclosing
+			20 text Name Conflicts
+			21 pop up button Description: Name Conflicts, Value: Ask Before Replacing, ID: settings.conflict
+			22 text Processing & Notifications Reveal Results in Finder
+			23 toggle button Description: Reveal Results in Finder, Value: off, ID: settings.reveal
+			24 text Reveal results in Finder when finished. Preserve Modification Dates
+			25 toggle button Description: Preserve Modification Dates, Value: on, ID: settings.preserveDates
+			26 text When the archive format supplies dates.
+			27 disclosure triangle Description: Advanced, Value: on
+			28 text Processing & Notifications Large-extraction warning New Based on the size declared by the archive.
+			29 pop up button Description: Large-extraction warning, Value: Over 1 GB, ID: settings.largeExtract
+			30 text Notify when extraction finishes New
+			31 toggle button Description: Notify when extraction finishes, Value: off, ID: settings.notifyDone
+			32 text Only notify while another app is active. The source archive is always preserved.
+			33 scroll bar (settable, float) 0
+				34 value indicator (settable, float) 0
+				35 increment arrow button
+				36 decrement arrow button
+				37 increment page button
+				38 decrement page button
+		39 link Reset Category…
+		40 button Cancel
+		41 button (disabled) Description: Save Changes, ID: settings.save
+	42 close button
+	43 zoom button (disabled)
+	44 text ZipBrowser Settings
+45 menu bar
+	46 ZipBrowser
+	47 File
+	48 Edit
+	49 View
+	50 Go
+	51 Archive
+	52 Window
+	53 Help
+
+The focused UI element is 5 text field (settable) Placeholder: Search settings…, ID: settings.search

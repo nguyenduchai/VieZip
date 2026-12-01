@@ -1,0 +1,55 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Storage & Tools Cache limits and supporting tools. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Placeholder: Search settings…, ID: settings.search
+		6 button Description: Browsing & Tabs, ID: settings.category.1
+		7 button Description: Appearance, ID: settings.category.2
+		8 button Description: Search & Preview, ID: settings.category.3
+		9 text Tasks
+		10 button Description: Extraction, ID: settings.category.4
+		11 button Description: Reports, ID: settings.category.5
+		12 text System
+		13 button Description: Storage & Tools, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 scroll area Secondary Actions: Scroll Up, Scroll Down
+			16 text Temporary files & Cache Keep Temporary Files For Skip documents still open in another application.
+			17 pop up button Description: Keep Temporary Files For, Value: 7 Days, ID: settings.tempDays
+			18 text Temporary Files Limit
+			19 pop up button Description: Temporary Files Limit, Value: 2 GB, ID: settings.tempBudget
+			20 text Thumbnail Cache Limit
+			21 pop up button Description: Thumbnail Cache Limit, Value: 512 MB, ID: settings.thumbBudget
+			22 disclosure triangle Description: Advanced, Value: on
+			23 text Supporting tools External Tool Discovery Tools are never downloaded or installed automatically.
+			24 pop up button Description: External Tool Discovery, Value: Automatic, ID: settings.toolSearch
+			25 text No tools folder selected
+				26 text No tools folder selected
+			27 button Choose Tools Folder…
+			28 text Available Tools lsar /opt/homebrew/bin/lsar unar /opt/homebrew/bin/unar 7zz /opt/homebrew/bin/7zz 7z Not found
+			29 button Clean Unused Temporary Files
+			30 button Clear Thumbnail Cache
+			31 scroll bar (settable, float) 0
+				32 value indicator (settable, float) 0
+				33 increment arrow button
+				34 decrement arrow button
+				35 increment page button
+				36 decrement page button
+		37 link Reset Category…
+		38 button Cancel
+		39 button (disabled) Description: Save Changes, ID: settings.save
+	40 close button
+	41 zoom button (disabled)
+	42 text ZipBrowser Settings
+43 menu bar
+	44 ZipBrowser
+	45 File
+	46 Edit
+	47 View
+	48 Go
+	49 Archive
+	50 Window
+	51 Help
+
+The focused UI element is 5 text field (settable) Placeholder: Search settings…, ID: settings.search

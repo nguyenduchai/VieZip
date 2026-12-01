@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "7",
+  "method": "Native macOS via cua_repl; synthetic fixtures only; independent filesystem/CSV/ZIP verification",
+  "count": 26,
+  "cases": [
+    {
+      "id": "GUI01",
+      "case": "Màn hình chào ẩn toolbar thao tác, tìm kiếm, thanh tab và breadcrumb",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI02",
+      "case": "Cmd+O mở hộp chọn rồi đọc archive A, một tệp dùng tên tệp làm tiêu đề",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI03",
+      "case": "Cmd+T khi thanh tab đang ẩn mở archive B ở tab riêng, nội dung đúng B",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI04",
+      "case": "Chuyển lại tab A đọc đúng nội dung A, không trộn dữ liệu",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI05",
+      "case": "Tìm de nghi khớp một tên Unicode NFD Đề nghị.txt",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI06",
+      "case": "Xem trước hiển thị đúng Nội dung Unicode tiếng Việt",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI07",
+      "case": "Cmd+E mở giải nén với phạm vi Các mục đã chọn",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI08",
+      "case": "Giải nén lựa chọn hoàn tất hai mục gồm tệp và thư mục cha, đối chiếu byte độc lập",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI09",
+      "case": "Xuất kết quả giải nén bật sau thao tác và tự chọn kết quả gần nhất",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI10",
+      "case": "Lưu CSV UTF-8 thành công, xác minh độc lập đường dẫn Unicode, hash nguồn/đích và phiên bản",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI11",
+      "case": "Đổi sang Cột qua menu, cây thư mục bị vô hiệu khi không tìm kiếm",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI12",
+      "case": "Đổi sang Lưới qua menu, giữ thư mục và tên Unicode",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI13",
+      "case": "Danh sách mặc định hiển thị đúng tên, loại, dung lượng và ngày",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI14",
+      "case": "Kiểm tra toàn vẹn qua Công cụ trả PASS 3 tệp với CRC32/dung lượng",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI15",
+      "case": "Option+Cmd+I mở thông tin đúng archive, toàn bộ Công cụ vô hiệu trong hộp thoại",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI16",
+      "case": "SHA-256 tính đúng và đối chiếu KHỚP với giá trị nguồn đã xác minh độc lập",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI17",
+      "case": "Shift+Cmd+E chọn Toàn bộ tệp nén, đếm đúng 3 tệp/1 thư mục; Hủy trở về",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI18",
+      "case": "Shift+Cmd+N chọn nguồn và tạo ZIP thành công, kết quả mở tab riêng, CRC/byte đúng",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI19",
+      "case": "Cmd+, mở Cài đặt; Công cụ bị vô hiệu; Cmd+W đóng riêng Cài đặt giữ ba tab",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI20",
+      "case": "Tab mới chưa giải nén vô hiệu Xuất kết quả giải nén",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI21",
+      "case": "Xuất danh mục tự chọn Toàn bộ danh mục và vô hiệu hash tệp kết quả",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI22",
+      "case": "Cmd+W đóng từng tab, từ hai còn một thì ẩn thanh tab và hiện tên archive",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI23",
+      "case": "Đóng tệp cuối cùng trở về màn hình chào, không còn tìm kiếm/breadcrumb",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI24",
+      "case": "Đóng cửa sổ bằng nút native rồi Cmd+O mở lại cửa sổ/hộp chọn",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI25",
+      "case": "Option+Cmd+P ẩn rồi bật lại vùng xem trước",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI26",
+      "case": "Toàn bộ ba nguồn mẫu giữ nguyên byte sau kiểm thử native",
+      "status": "PASS"
+    }
+  ],
+  "limits": [
+    "Không kiểm thử lại mọi tổ hợp định dạng/mật khẩu bằng GUI; các ca engine dùng bộ tự động 115 ca.",
+    "Việc cửa sổ trống thực sự biến mất sau Cmd+W không được kết luận bằng AX vì việc truy vấn có thể mở lại cửa sổ; đường đóng native rồi Cmd+O đã quan sát thành công.",
+    "Hai archive nguồn thực của lần kiểm tra Unicode trước hiện không còn tại đường dẫn metadata; không tính hai ca đó là PASS lần này.",
+    "Finder Service/Finder Sync GUI không thay đổi trong lần này và không kiểm thử lại trạng thái hệ thống nạp extension."
+  ],
+  "finalSmoke": "PASS: final Release native File/View titles, Cmd+O opens archive, Cmd+T opens another chooser, Cancel and Quit"
+}

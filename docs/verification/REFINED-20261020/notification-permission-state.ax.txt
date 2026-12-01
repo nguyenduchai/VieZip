@@ -1,0 +1,60 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Giải nén Đích lưu, trùng tên và xử lý tệp lớn. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			16 text Nơi lưu kết quả Thư mục đích mặc định
+			17 nút bật lên Description: Thư mục đích mặc định, Value: Bên cạnh tệp nén, ID: settings.destination
+			18 text Tạo thư mục bao ngoài
+			19 nút chuyển đổi Description: Tạo thư mục bao ngoài, Value: on, ID: settings.enclosing
+			20 text Khi trùng tên
+			21 nút bật lên Description: Khi trùng tên, Value: Hỏi trước khi thay thế, ID: settings.conflict
+			22 text Xử lý & thông báo Mở thư mục kết quả
+			23 nút chuyển đổi Description: Mở thư mục kết quả, Value: off, ID: settings.reveal
+			24 text Hiện kết quả trong Finder khi hoàn tất. Giữ ngày sửa đổi
+			25 nút chuyển đổi Description: Giữ ngày sửa đổi, Value: on, ID: settings.preserveDates
+			26 text Khi định dạng cung cấp thông tin ngày giờ.
+			27 tam giác hiển thị Description: Nâng cao, Value: on
+			28 text Xử lý & thông báo Cảnh báo giải nén lớn Mới Dựa trên dung lượng khai báo trong tệp nén.
+			29 nút bật lên Description: Cảnh báo giải nén lớn, Value: Trên 1 GB, ID: settings.largeExtract
+			30 text Báo khi giải nén xong Mới
+			31 nút chuyển đổi Description: Báo khi giải nén xong, Value: on, ID: settings.notifyDone
+			32 text Chỉ thông báo khi bạn đang ở ứng dụng khác. Cho phép thông báo trong macOS để sử dụng lựa chọn này.
+			33 nút Description: Cho phép thông báo…, ID: settings.notifications.permission
+			34 text Tệp nén nguồn luôn được giữ nguyên.
+			35 thanh cuộn (settable, float) 0
+				36 chỉ báo giá trị (settable, float) 0
+				37 nút mũi tên tăng dần
+				38 nút mũi tên giảm dần
+				39 nút trang tăng dần
+				40 nút trang giảm dần
+		41 liên kết Khôi phục nhóm…
+		42 text Value: Chưa lưu thay đổi, ID: settings.draft-status
+		43 nút Hủy
+		44 nút Description: Lưu thay đổi, ID: settings.save
+	45 nút đóng
+	46 nút thu phóng (disabled)
+	47 text Cài đặt ZipBrowser
+48 menu bar
+	49 ZipBrowser
+	50 Tệp
+	51 Sửa
+	52 Xem
+	53 Điều hướng
+	54 Tệp nén
+	55 Cửa sổ
+	56 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

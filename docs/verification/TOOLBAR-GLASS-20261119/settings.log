@@ -1,0 +1,203 @@
+VieZip/ArchiveModel.swift:1224:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1215 |         }
+1216 |         preparingFileCount += 1
+1217 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1218 |             defer { self.preparingFileCount -= 1 }
+1219 |             do {
+     :
+1222 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1223 |                 TemporaryDocumentLease.protect(url, application:application)
+1224 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1225 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1226 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: All 44 approved controls have unique stable identifiers
+PASS: Exactly six new options are distinguished in the settings schema
+PASS: All seven categories contain real persisted controls
+PASS: Editing and cancelling a draft writes no preferences
+PASS: Reset current category preserves language and unrelated draft values
+PASS: Reset all returns a clean complete draft
+PASS: Persist and reopen language=system
+PASS: Persist and reopen language=vi
+PASS: Persist and reopen language=en
+PASS: Persist and reopen restore=true
+PASS: Persist and reopen restore=false
+PASS: Persist and reopen restoreLimit=5
+PASS: Persist and reopen restoreLimit=10
+PASS: Persist and reopen restoreLimit=20
+PASS: Persist and reopen startup=last
+PASS: Persist and reopen startup=picker
+PASS: Persist and reopen recents=5
+PASS: Persist and reopen recents=10
+PASS: Persist and reopen recents=20
+PASS: Persist and reopen recents=30
+PASS: Persist and reopen recordRecent=true
+PASS: Persist and reopen recordRecent=false
+PASS: Persist and reopen focusNew=true
+PASS: Persist and reopen focusNew=false
+PASS: Persist and reopen rememberFolder=true
+PASS: Persist and reopen rememberFolder=false
+PASS: Persist and reopen newTabPosition=end
+PASS: Persist and reopen newTabPosition=after
+PASS: Persist and reopen confirmCloseMany=true
+PASS: Persist and reopen confirmCloseMany=false
+PASS: Persist and reopen confirmExecutable=true
+PASS: Persist and reopen confirmExecutable=false
+PASS: Persist and reopen theme=system
+PASS: Persist and reopen theme=light
+PASS: Persist and reopen theme=dark
+PASS: Persist and reopen view=Danh sách
+PASS: Persist and reopen view=Cột
+PASS: Persist and reopen view=Lưới
+PASS: Persist and reopen density=comfortable
+PASS: Persist and reopen density=compact
+PASS: Persist and reopen font=12
+PASS: Persist and reopen font=13
+PASS: Persist and reopen font=14
+PASS: Persist and reopen font=15
+PASS: Persist and reopen hidden=true
+PASS: Persist and reopen hidden=false
+PASS: Persist and reopen hideMac=true
+PASS: Persist and reopen hideMac=false
+PASS: Persist and reopen hideOffice=true
+PASS: Persist and reopen hideOffice=false
+PASS: Persist and reopen accent=true
+PASS: Persist and reopen accent=false
+PASS: Persist and reopen searchScope=archive
+PASS: Persist and reopen searchScope=folder
+PASS: Persist and reopen content=true
+PASS: Persist and reopen content=false
+PASS: Persist and reopen preview=true
+PASS: Persist and reopen preview=false
+PASS: Persist and reopen wrap=true
+PASS: Persist and reopen wrap=false
+PASS: Persist and reopen maxText=1
+PASS: Persist and reopen maxText=2
+PASS: Persist and reopen maxText=5
+PASS: Persist and reopen maxText=10
+PASS: Persist and reopen previewFont=12
+PASS: Persist and reopen previewFont=13
+PASS: Persist and reopen previewFont=14
+PASS: Persist and reopen previewFont=16
+PASS: Persist and reopen thumb=small
+PASS: Persist and reopen thumb=medium
+PASS: Persist and reopen thumb=large
+PASS: Persist and reopen imageBG=auto
+PASS: Persist and reopen imageBG=white
+PASS: Persist and reopen imageBG=black
+PASS: Persist and reopen destination=ask
+PASS: Persist and reopen destination=beside
+PASS: Persist and reopen destination=last
+PASS: Persist and reopen enclosing=true
+PASS: Persist and reopen enclosing=false
+PASS: Persist and reopen conflict=ask
+PASS: Persist and reopen conflict=keepBoth
+PASS: Persist and reopen conflict=skip
+PASS: Persist and reopen reveal=true
+PASS: Persist and reopen reveal=false
+PASS: Persist and reopen preserveDates=true
+PASS: Persist and reopen preserveDates=false
+PASS: Persist and reopen largeExtract=1
+PASS: Persist and reopen largeExtract=5
+PASS: Persist and reopen largeExtract=10
+PASS: Persist and reopen largeExtract=off
+PASS: Persist and reopen notifyDone=true
+PASS: Persist and reopen notifyDone=false
+PASS: Persist and reopen reportFormat=csv
+PASS: Persist and reopen reportFormat=txt
+PASS: Persist and reopen reportScope=all
+PASS: Persist and reopen reportScope=selected
+PASS: Persist and reopen archiveHash=true
+PASS: Persist and reopen archiveHash=false
+PASS: Persist and reopen fileHashes=true
+PASS: Persist and reopen fileHashes=false
+PASS: Persist and reopen reportDates=iso
+PASS: Persist and reopen reportDates=locale
+PASS: Persist and reopen rememberExport=true
+PASS: Persist and reopen rememberExport=false
+PASS: Persist and reopen tempDays=1
+PASS: Persist and reopen tempDays=3
+PASS: Persist and reopen tempDays=7
+PASS: Persist and reopen tempBudget=1
+PASS: Persist and reopen tempBudget=2
+PASS: Persist and reopen tempBudget=4
+PASS: Persist and reopen thumbBudget=128
+PASS: Persist and reopen thumbBudget=256
+PASS: Persist and reopen thumbBudget=512
+PASS: Persist and reopen toolSearch=auto
+PASS: Persist and reopen toolSearch=custom
+PASS: Disabling history keeps old entries and records no new path
+PASS: Enabled history deduplicates and respects the saved count
+PASS: Malformed values cannot escape approved bounds
+PASS: Legacy destination, view and preview font migrate without losing meaning
+PASS: Explicit report defaults replace stale remembered choices
+PASS: Fixture opens with all raw entries retained
+PASS: Default filters hide macOS and Office entries from browsing
+PASS: Show hidden alone does not override metadata hiding
+PASS: Independent display filters reveal retained originals
+PASS: Accent-insensitive filename search finds Vietnamese
+PASS: Accent-sensitive filename search rejects unaccented query
+PASS: Accent-sensitive search still accepts the correct Unicode
+PASS: Single selection keeps current folder and enables Open
+PASS: Folder opening and Back retain navigation history
+PASS: Restore applies the cap after rejecting missing directories and duplicate archives
+PASS: Restore cap remains idempotent
+PASS: Finder explicit opening bypasses the restoration cap
+PASS: Disabled session restore still opens no saved archives
+PASS: Restored or explicit archive batch finishes reading all tabs
+PASS: Restored or explicit archive batch finishes reading all tabs
+PASS: Cancel closing multiple tabs leaves every tab and saved session unchanged
+PASS: Confirm closing other tabs preserves the requested active tab
+PASS: Closing fewer than three tabs does not prompt
+PASS: Disabling multiple-tab confirmation bypasses only that prompt
+PASS: Quit confirmation threshold includes three tabs but excludes two
+PASS: Cancelling executable opening refuses launch
+PASS: Explicit approval permits the guarded opening
+PASS: Normal Unicode documents open without executable prompts
+PASS: Executable detection includes script-without-extension without a known suffix
+PASS: Executable detection includes native-binary without a known suffix
+PASS: Executable detection includes windows.bin without a known suffix
+PASS: Executable detection includes linux.bin without a known suffix
+PASS: Executable prompt preference can be disabled without affecting document opens
+PASS: Large extraction warning uses a strict decimal GB threshold
+PASS: Directory metadata does not inflate extraction estimates
+PASS: Overflow in declared archive sizes saturates safely
+PASS: Disabled large extraction warning ignores even large declared sizes
+PASS: Saved 5 GB threshold differs from 1 GB
+PASS: Selected extraction estimates only the expanded selection
+PASS: Completion notifications are gated while the app is active
+PASS: Completion notifications are enabled for background completion
+PASS: Disabling notifications suppresses foreground and background delivery
+PASS: Settings search matches Vietnamese without accents
+PASS: Settings search accepts English labels in Vietnamese UI
+PASS: Settings search rejects missing terms and supports combined keywords
+PASS: Preserve date uses archive metadata
+PASS: Disabling preserve dates assigns extraction time
+PASS: ISO report dates are explicit and UTF-8 safe
+PASS: Locale date option changes rendered timestamps
+PASS: A live document lease protects its cache tree
+PASS: A dead process cannot retain an expired cache lease
+PASS: Cleanup keeps live documents and unrelated files
+PASS: Cleanup removes only expired app-owned files
+PASS: Cleanup also removes expired files left by the ZipBrowser name
+PASS: A live ZipBrowser-era lease still protects its cache
+PASS: ZipBrowser settings migrate without overwriting VieZip values
+PASS: ZipBrowser settings migrate only once
+PASS: Thumbnail budget evicts least-recently-used files first
+PASS: Opaque thumbnails are stored as JPEG and transparent ones as PNG
+PASS: Thumbnails cached as PNG by earlier builds are read from disk at their stored size
+PASS: Recent thumbnail reads do not rewrite the access date
+PASS: Thumbnails unused for over a day are touched for LRU eviction
+PASS: New tabs honor background focus and insertion position
+PASS: Opening an existing tab still focuses it
+PASS: Finder opening takes focus even when new tabs normally stay in background
+PASS: Office lock filenames are valid literal archive paths
+PASS: Home-style paths remain rejected
+PASS: Extract All keeps hidden macOS and Office bytes despite browser filters
+PASS: Read, search and extraction preserve exact source bytes
+SETTINGS: 184 PASS

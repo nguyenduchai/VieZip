@@ -1,0 +1,55 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Tìm kiếm & xem trước Cài đặt Thay đổi chỉ áp dụng khi bấm Lưu.
+		3 nút Description: Chung, ID: settings.category.0
+		4 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		5 nút Description: Giao diện, ID: settings.category.2
+		6 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		7 nút Description: Giải nén, ID: settings.category.4
+		8 nút Description: Báo cáo, ID: settings.category.5
+		9 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			12 text Tìm không phân biệt dấu
+			13 nút chuyển đổi Description: Tìm không phân biệt dấu, Value: on, ID: settings.accent
+			14 text Ví dụ: ho so tìm được hồ sơ. Phạm vi tìm mặc định
+			15 nút bật lên Description: Phạm vi tìm mặc định, Value: Toàn bộ tệp nén, ID: settings.searchScope
+			16 text Tìm trong nội dung
+			17 nút chuyển đổi Description: Tìm trong nội dung, Value: off, ID: settings.content
+			18 text Quét văn bản được hỗ trợ; tệp lớn có thể mất thêm thời gian. Hiện vùng xem trước
+			19 nút chuyển đổi Description: Hiện vùng xem trước, Value: on, ID: settings.preview
+			20 text Tự xuống dòng văn bản
+			21 nút chuyển đổi Description: Tự xuống dòng văn bản, Value: off, ID: settings.wrap
+			22 text Giới hạn xem văn bản Tệp lớn hơn chuyển sang Quick Look.
+			23 nút bật lên Description: Giới hạn xem văn bản, Value: 2 MB, ID: settings.maxText
+			24 tam giác hiển thị Description: Nâng cao, Value: on
+			25 text Cỡ chữ xem trước
+			26 nút bật lên Description: Cỡ chữ xem trước, Value: 12 pt, ID: settings.previewFont
+			27 text Kích thước ảnh thu nhỏ
+			28 nút bật lên Description: Kích thước ảnh thu nhỏ, Value: Vừa, ID: settings.thumb
+			29 text Nền xem ảnh
+			30 nút bật lên Description: Nền xem ảnh, Value: Tự động, ID: settings.imageBG
+			31 thanh cuộn (settable, float) 0
+				32 chỉ báo giá trị (settable, float) 0
+				33 nút mũi tên tăng dần
+				34 nút mũi tên giảm dần
+				35 nút trang tăng dần
+				36 nút trang giảm dần
+		37 liên kết Khôi phục mặc định…
+		38 nút Hủy
+		39 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	40 nút đóng
+	41 nút thu phóng (disabled)
+	42 text Cài đặt ZipBrowser
+43 menu bar
+	44 ZipBrowser
+	45 Tệp
+	46 Sửa
+	47 Xem
+	48 Điều hướng
+	49 Tệp nén
+	50 Cửa sổ
+	51 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

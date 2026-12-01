@@ -1,0 +1,19 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "28",
+ "minimumSystemVersion": "26.0",
+ "change": "Wave 5 from BAO_CAO_DANH_GIA_TONG_THE.md: dead code removed, TabStripMetrics, filter-aware counts, preview font default, cache running total, plan-phase target check memo",
+ "testCases": "449 PASS (settings 180, casework 115, compact-tabs 47, open 29, menu 27, unicode 24, direct-open 15, regression 12)",
+ "uiStructure": "PASS 55/55",
+ "localization": "PASS (clean rebuild)",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as build 27 (compared with the installed app before replacing it)",
+ "previousBuild27": "user's running build 27 quit via Apple Event at the user's request, then moved to Trash with restore-map.json",
+ "launchSmokeTest": "PASS: launched from /Applications with two synthetic archives (external open, so the user's session was not restored), quit via Apple Event, no crash report",
+ "userPreferences": "Exported before the smoke test and re-imported; verified identical (including the user's session tabs)",
+ "visualCheck": "NOT PERFORMED by Claude: computer-use access declined",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

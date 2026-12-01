@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "20",
+  "minimumSystemVersion": "26.0",
+  "sourceFiles": 80,
+  "sourceSnapshotMatches": true,
+  "installedEqualsReleaseBytesModesLinks": true,
+  "deepStrictSignature": "PASS",
+  "previousBuild19": "moved to Trash with restore-map.json after build 20 passed checks",
+  "launchSmokeTest": "PASS: launched from /Applications with synthetic fixture, quit via Apple Event, no crash report",
+  "userPreferences": "Restored and verified equal (session, recents, layout widths)",
+  "visualCheck": "NOT PERFORMED by Claude: computer-use access declined",
+  "architecture": "arm64",
+  "signing": "local ad-hoc; not notarized",
+  "note": "Installed from a copy made outside the iCloud-synced project folder (ditto --noextattr), xattrs cleared and Finder bundle bit removed before signature verification."
+}

@@ -1,0 +1,46 @@
+ZipBrowser/ArchiveModel.swift:864:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+855 |         }
+856 |         preparingFileCount += 1
+857 |         Task { @MainActor in
+    |              |- note: 'self' implicitly strongly captured here
+    |              `- note: add 'self' as a capture list item to silence
+858 |             defer { self.preparingFileCount -= 1 }
+859 |             do {
+    :
+862 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+863 |                 TemporaryDocumentLease.protect(url, application:application)
+864 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+    |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                                                   `- note: explicitly assign the capture list item to silence
+865 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+866 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: Empty workspace hides tab strip and uses app title
+PASS: Empty workspace enables Open and Create
+PASS: Empty workspace disables archive-only commands
+PASS: Open request accepted without a visible tab strip
+PASS: Repeated shortcut cannot queue a second dialog
+PASS: Request delivered exactly once to selected tab
+PASS: Presented dialog disables every menu action and tab close
+PASS: Loading file uses filename title and shows single tab
+PASS: Loading disables archive actions but permits another Open
+PASS: Loaded archive enables core tools and extract all
+PASS: Selection extraction disabled before selection
+PASS: Stale selection cannot enable extraction
+PASS: Valid Unicode selection enables extraction
+PASS: Result export disabled until extraction has a report
+PASS: Result export enabled for completed report
+PASS: Columns keeps the single sidebar toggle usable
+PASS: Search in columns keeps sidebar available
+PASS: Two archives show tab strip and neutral window title
+PASS: New tab has independent selection and operation report
+PASS: Selected tab accepts command
+PASS: Wrong tab cannot take command
+PASS: Tab switch cancels stale queued command
+PASS: Returning tab retains view, selection and report
+PASS: Busy state is revalidated when command is consumed
+PASS: Closing command owner clears pending action and keeps remaining tab
+PASS: Last file close returns to clean welcome workspace
+PASS: Menu operations preserve source bytes
+ALL 27 MENU CHECKS PASSED

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "privateBackup": "/Users/admin/Library/Application Support/ZipBrowser/TestBackups/compact-tabs-20261018/preferences-before-ui.plist",
+  "restoredTestOwnedKeys": [
+    "restoreSession",
+    "sessionArchives",
+    "NSOSPLastRootDirectory",
+    "NSWindow Frame GoToSheet",
+    "NSWindow Frame archive-browser"
+  ],
+  "originalRecentsRetained": true,
+  "testRecentsRemoved": true,
+  "unrelatedCurrentKeysPreserved": true
+}

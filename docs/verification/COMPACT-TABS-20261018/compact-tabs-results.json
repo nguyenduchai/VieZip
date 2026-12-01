@@ -1,0 +1,222 @@
+{
+  "cases" : [
+    {
+      "case" : "Layout width 588, 1 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 4 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 4 tabs, selected 2: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 4 tabs, selected 3: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 12 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 12 tabs, selected 6: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 12 tabs, selected 11: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 120 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 120 tabs, selected 60: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 588, 120 tabs, selected 119: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 1 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 4 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 4 tabs, selected 2: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 4 tabs, selected 3: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 12 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 12 tabs, selected 6: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 12 tabs, selected 11: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 120 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 120 tabs, selected 60: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 888, 120 tabs, selected 119: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 1 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 4 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 4 tabs, selected 2: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 4 tabs, selected 3: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 12 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 12 tabs, selected 6: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 12 tabs, selected 11: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 120 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 120 tabs, selected 60: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1128, 120 tabs, selected 119: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 1 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 4 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 4 tabs, selected 2: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 4 tabs, selected 3: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 12 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 12 tabs, selected 6: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 12 tabs, selected 11: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 120 tabs, selected 0: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 120 tabs, selected 60: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Layout width 1488, 120 tabs, selected 119: fits and selected visible",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Empty and zero-width layout has no indices or negative sizes",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Invalid selection clamps to available range",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Single title width is bounded without stretching short names",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Welcome cannot focus unavailable archive search",
+      "status" : "PASS"
+    },
+    {
+      "case" : "One archive has a visible tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Find issues a fresh focus request",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Search query stays with its archive when switching tabs",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Clearing selected query preserves other tab query",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Modal dialog blocks search focus requests",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Busy archive blocks search focus requests",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Deferred tab snapshot retains identities and widths after live array shrinks",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Closing inactive tail tab keeps active UUID visible without stale positions",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Closing active tail selects surviving tab and rebuilds visible slots",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Closing other tabs leaves one stable slot",
+      "status" : "PASS"
+    }
+  ],
+  "count" : 54,
+  "status" : "PASS"
+}

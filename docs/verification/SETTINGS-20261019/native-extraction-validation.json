@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "nativeCompletedItems": 91,
+  "filesByteCompared": 87,
+  "allFileBytesMatch": true,
+  "officeLockFileRetained": true,
+  "macMetadataRetained": true,
+  "unicodeNamesRetained": true,
+  "sourceSHA256Unchanged": true,
+  "sourceSHA256": "a30a5a2bf42af78a751167b6daed450e4e8882b5a4dcd4a7b2b4d5a5e50dcc52",
+  "outputFolder": "/Users/admin/Library/Application Support/ZipBrowser/QAFixtures/settings-20261019/Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026"
+}

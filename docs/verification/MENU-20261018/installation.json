@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "7",
+  "backup": "/Users/admin/Library/Application Support/ZipBrowser/Backups/ZipBrowser-before-build7-20261018-123713.app",
+  "installed": "/Applications/ZipBrowser.app",
+  "releaseBundleBytesModes": "PASS",
+  "deepStrictSignature": "PASS",
+  "architecture": "arm64",
+  "menuLocalizationFix": "Native system menu titles retained; Vietnamese command labels",
+  "installedBundleManifestSHA256": "959dc442d45c02f66b8c1df4c07b39fe36608f22a1b7f912140bbd9008b6ccf2"
+}

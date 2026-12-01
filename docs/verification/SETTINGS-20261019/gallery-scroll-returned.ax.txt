@@ -1,0 +1,73 @@
+Window: "ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 nút Description: Quay Lại, Help: Thư mục trước, ID: chevron.left
+		3 nút (disabled) Description: Chuyển Tiếp, Help: Thư mục tiếp theo, ID: chevron.right
+		4 nút Description: Bản Lưu Trữ, Help: Về thư mục gốc, ID: archivebox
+		5 text Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Value: Tất cả nội dung
+		6 hình ảnh Description: Chuyển Tiếp, ID: chevron.right
+		7 liên kết Danh sách dài
+		8 vùng cuộn
+			9 danh sách Cây thư mục trong tệp nén
+				10 row (selectable) Trong tệp nén
+				11 row (selectable) Tất cả nội dung
+				12 row (selected) Danh sách dài
+				13 row (selectable, collapsed) Description: Hồ sơ, Secondary Actions: Expand
+					14 tam giác hiển thị 0
+				15 row (selectable) Tệp nén
+				16 row (selectable) Thông tin tệp nén
+				17 row (selectable) Nguồn chỉ đọc
+		18 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			19 bộ sưu tập Secondary Actions: AXScrollToTop, AXScrollToBottom
+				20 text Mục 009.txt Mục 010.txt Mục 011.txt 6 byte 7 byte 7 byte
+				21 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				22 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				23 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				24 text Mục 012.txt Mục 013.txt Mục 014.txt 7 byte 7 byte 7 byte
+				25 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				26 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				27 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				28 text Mục 015.txt Mục 016.txt Mục 017.txt 7 byte 7 byte 7 byte
+				29 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				30 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				31 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				32 text Mục 018.txt Mục 019.txt Mục 020.txt 7 byte 7 byte 7 byte
+				33 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				34 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+				35 hình ảnh Description: Tài Liệu Văn Bản Thuần Túy, ID: doc.text.fill
+			36 thanh cuộn (settable, float) 0.1631050017327019
+				37 chỉ báo giá trị (settable, float) 0.1631050017327019
+				38 nút mũi tên tăng dần
+				39 nút mũi tên giảm dần
+				40 nút trang tăng dần
+				41 nút trang giảm dần
+		42 container Xem trước và thông tin
+			43 Nội dung vùng bên phải
+				44 nút radio Description: Xem trước, Value: 1
+				45 nút radio Description: Thông tin, Value: 0
+			46 text Không có gì để xem trước Chọn một file trong danh sách
+		47 text ZIP Chỉ đọc • 4 thư mục • 84 tệp Tổng: 2 KB
+	48 thanh công cụ
+		49 container Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Secondary Actions: Xóa khỏi thanh công cụ
+			50 container
+				51 nút (selected) Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+				52 nút Description: Đóng tab Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: xmark
+			53 container
+				54 nút Second-tab-English-test.zip
+				55 nút Description: Đóng tab Second-tab-English-test.zip, Help: Second-tab-English-test.zip, ID: xmark
+			56 nút Description: Mở tab mới, Help: Mở tệp nén trong tab mới (⌘T), ID: plus
+			57 nút menu Tất cả 2 tab, Description: đi xuống, Help: Danh sách đầy đủ 2 tab
+			58 trường văn bản tìm kiếm (settable) Description: Tìm trong tab hiện tại, Help: Tìm trong tab hiện tại (⌘F), Placeholder: Tìm trong tệp nén, ID: archive-search
+				59 nút Tìm kiếm
+	60 nút đóng
+	61 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	62 nút thu nhỏ
+63 menu bar
+	64 ZipBrowser
+	65 Tệp
+	66 Sửa
+	67 Xem
+	68 Điều hướng
+	69 Tệp nén
+	70 Cửa sổ
+	71 Trợ giúp

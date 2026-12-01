@@ -1,0 +1,326 @@
+{
+  "initialFailure": "Storage & Tools crashed while synchronous tool lookup reentered a SwiftUI render",
+  "exception": {
+    "codes": "0x0000000000000000, 0x0000000000000000",
+    "rawCodes": [
+      0,
+      0
+    ],
+    "type": "EXC_CRASH",
+    "signal": "SIGABRT"
+  },
+  "frames": [
+    {
+      "symbol": "__pthread_kill"
+    },
+    {
+      "symbol": "pthread_kill"
+    },
+    {
+      "symbol": "abort"
+    },
+    {
+      "symbol": "AG::precondition_failure(char const*, ...)"
+    },
+    {
+      "symbol": "AG::Graph::value_set(AG::data::ptr<AG::Node>, AGSwiftMetadata const*, void const*) (.cold.1)"
+    },
+    {
+      "symbol": "AG::Graph::value_set(AG::data::ptr<AG::Node>, AGSwiftMetadata const*, void const*)"
+    },
+    {
+      "symbol": "ViewGraph.beginNextUpdate(at:)"
+    },
+    {
+      "symbol": "ViewGraph.updateOutputs(at:)"
+    },
+    {
+      "symbol": "closure #1 in ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)"
+    },
+    {
+      "symbol": "ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)"
+    },
+    {
+      "symbol": "closure #1 in NSHostingView.layout()"
+    },
+    {
+      "symbol": "<deduplicated_symbol>"
+    },
+    {
+      "symbol": "<deduplicated_symbol>"
+    },
+    {
+      "symbol": "+[NSAnimationContext runAnimationGroup:]"
+    },
+    {
+      "symbol": "NSHostingView.layout()"
+    },
+    {
+      "symbol": "@objc NSHostingView.layout()"
+    },
+    {
+      "symbol": "___NSViewLayout_block_invoke"
+    },
+    {
+      "symbol": "NSPerformVisuallyAtomicChange"
+    },
+    {
+      "symbol": "_NSViewLayout"
+    },
+    {
+      "symbol": "__36-[NSView _layoutSubtreeWithOldSize:]_block_invoke"
+    },
+    {
+      "symbol": "NSPerformVisuallyAtomicChange"
+    },
+    {
+      "symbol": "-[NSView _layoutSubtreeWithOldSize:]"
+    },
+    {
+      "symbol": "__36-[NSView _layoutSubtreeWithOldSize:]_block_invoke"
+    },
+    {
+      "symbol": "NSPerformVisuallyAtomicChange"
+    },
+    {
+      "symbol": "-[NSView _layoutSubtreeWithOldSize:]"
+    },
+    {
+      "symbol": "__56-[NSView _layoutSubtreeIfNeededAndAllowTemporaryEngine:]_block_invoke"
+    },
+    {
+      "symbol": "NSPerformVisuallyAtomicChange"
+    },
+    {
+      "symbol": "-[NSView _layoutSubtreeIfNeededAndAllowTemporaryEngine:]"
+    },
+    {
+      "symbol": "NSPerformVisuallyAtomicChange"
+    },
+    {
+      "symbol": "-[NSView layoutSubtreeIfNeeded]"
+    },
+    {
+      "symbol": "-[NSWindow(NSConstraintBasedLayoutInternal) _layoutViewTree]"
+    },
+    {
+      "symbol": "-[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded]"
+    },
+    {
+      "symbol": "__NSWindowGetDisplayCycleObserverForLayout_block_invoke"
+    },
+    {
+      "symbol": "NSDisplayCycleObserverInvoke"
+    },
+    {
+      "symbol": "NSDisplayCycleFlush"
+    },
+    {
+      "symbol": "CA::Transaction::run_commit_handlers(CATransactionPhase)"
+    },
+    {
+      "symbol": "CA::Transaction::commit()"
+    },
+    {
+      "symbol": "CA::Transaction::flush()"
+    },
+    {
+      "symbol": "CA::Transaction::flush_as_runloop_observer(bool)"
+    },
+    {
+      "symbol": "stepTransactionFlush"
+    },
+    {
+      "symbol": "UC::DriverCore::continueProcessing()"
+    },
+    {
+      "symbol": "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__"
+    },
+    {
+      "symbol": "__CFRunLoopDoSource0"
+    },
+    {
+      "symbol": "__CFRunLoopDoSources0"
+    },
+    {
+      "symbol": "__CFRunLoopRun"
+    },
+    {
+      "symbol": "_CFRunLoopRunSpecificWithOptions"
+    },
+    {
+      "symbol": "-[NSConcreteTask waitUntilExit]"
+    },
+    {
+      "symbol": "specialized static ExternalTool.runShell(_:args:)",
+      "sourceLine": 516,
+      "sourceFile": "ArchiveReader.swift"
+    },
+    {
+      "symbol": "static ExternalTool.runShell(_:args:)",
+      "sourceFile": "/<compiler-generated>"
+    },
+    {
+      "symbol": "static ExternalTool.find(_:)",
+      "sourceLine": 426,
+      "sourceFile": "ArchiveReader.swift"
+    },
+    {
+      "symbol": "closure #1 in closure #1 in closure #1 in SettingsView.storageActions.getter",
+      "sourceLine": 160,
+      "sourceFile": "SettingsView.swift"
+    },
+    {
+      "symbol": "specialized closure #1 in HStack.init(alignment:spacing:content:)",
+      "sourceFile": "<stdin>"
+    },
+    {
+      "symbol": "specialized _VariadicView.Tree.init(_:content:)",
+      "sourceFile": "/<compiler-generated>"
+    },
+    {
+      "symbol": "specialized HStack.init(alignment:spacing:content:)",
+      "sourceFile": "/<compiler-generated>"
+    },
+    {
+      "symbol": "closure #1 in closure #1 in SettingsView.storageActions.getter",
+      "sourceLine": 160,
+      "sourceFile": "SettingsView.swift"
+    },
+    {
+      "symbol": "closure #1 in closure #1 in ForEachState.item(at:offset:)"
+    },
+    {
+      "symbol": "closure #1 in static AGAttribute.syncMainIfReferences<A>(flags:disqualifyAttribute:do:)"
+    },
+    {
+      "symbol": "static AGAttribute.syncMainIfReferences<A>(flags:disqualifyAttribute:do:)"
+    },
+    {
+      "symbol": "ForEachState.item(at:offset:)"
+    },
+    {
+      "symbol": "ForEachState.forEachItem(from:style:do:)"
+    },
+    {
+      "symbol": "specialized ForEachList.applyNodes(from:style:list:transform:to:)"
+    },
+    {
+      "symbol": "protocol witness for ViewList.applyNodes(from:style:list:transform:to:) in conformance ForEachList<A, B, C>"
+    },
+    {
+      "symbol": "_ViewList_Node.applySublists(from:style:transform:to:)"
+    },
+    {
+      "symbol": "partial apply for closure #1 in _ViewList_Node.applySublists(from:style:transform:to:)"
+    },
+    {
+      "symbol": "protocol witness for ViewList.applyNodes(from:style:list:transform:to:) in conformance _ViewList_Group"
+    },
+    {
+      "symbol": "ViewList.applySublists(from:list:to:)"
+    },
+    {
+      "symbol": "specialized DynamicContainerInfo.updateItems(disableTransitions:dirtyFlags:hasDepth:)"
+    },
+    {
+      "symbol": "specialized DynamicContainerInfo.updateValue()"
+    },
+    {
+      "symbol": "specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:)"
+    },
+    {
+      "symbol": "AG::Graph::UpdateStack::update()"
+    },
+    {
+      "symbol": "AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int)"
+    },
+    {
+      "symbol": "AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long)"
+    },
+    {
+      "symbol": "AGGraphGetValue"
+    },
+    {
+      "symbol": "specialized DynamicLayoutComputer.updateValue()"
+    },
+    {
+      "symbol": "specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:)"
+    },
+    {
+      "symbol": "AG::Graph::UpdateStack::update()"
+    },
+    {
+      "symbol": "AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int)"
+    },
+    {
+      "symbol": "AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long)"
+    },
+    {
+      "symbol": "AGGraphGetInputValue"
+    },
+    {
+      "symbol": "_PaddingLayout.sizeThatFits(in:context:child:)"
+    },
+    {
+      "symbol": "protocol witness for UnaryLayout.sizeThatFits(in:context:child:) in conformance _PaddingLayout"
+    },
+    {
+      "symbol": "UnaryLayoutEngine.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "LayoutEngineBox.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "LayoutProxy.dimensions(in:)"
+    },
+    {
+      "symbol": "StackLayout.UnmanagedImplementation.resize(_:proposal:proxy:)"
+    },
+    {
+      "symbol": "StackLayout.UnmanagedImplementation.sizeChildrenUsingMajorAxisProposal(_:minorProposalForChild:)"
+    },
+    {
+      "symbol": "specialized StackLayout.UnmanagedImplementation.placeChildren1(in:minorProposalForChild:)"
+    },
+    {
+      "symbol": "StackLayout.UnmanagedImplementation.placeChildren(in:)"
+    },
+    {
+      "symbol": "<deduplicated_symbol>"
+    },
+    {
+      "symbol": "closure #1 in ViewLayoutEngine.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "ViewLayoutEngine.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "LayoutEngineBox.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "_PaddingLayout.sizeThatFits(in:context:child:)"
+    },
+    {
+      "symbol": "protocol witness for UnaryLayout.sizeThatFits(in:context:child:) in conformance _PaddingLayout"
+    },
+    {
+      "symbol": "UnaryLayoutEngine.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "LayoutEngineBox.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "_PaddingLayout.sizeThatFits(in:context:child:)"
+    },
+    {
+      "symbol": "protocol witness for UnaryLayout.sizeThatFits(in:context:child:) in conformance _PaddingLayout"
+    },
+    {
+      "symbol": "UnaryLayoutEngine.sizeThatFits(_:)"
+    },
+    {
+      "symbol": "LayoutEngineBox.sizeThatFits(_:)"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "10",
+  "appPackage": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build10-macOS.zip",
+  "sourcePackage": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build10-source.zip",
+  "appArchitecture": "arm64",
+  "appCRC": "PASS",
+  "appRestoredBundleBytesAndModes": "PASS",
+  "appRestoredDeepStrictSignature": "PASS",
+  "sourceCRC": "PASS",
+  "sourceFileBytes": "PASS",
+  "sourceFilesExcludingThisRecord": 426,
+  "sourceFileManifestSHA256": "8d2aafd90adb4035a18123790a3de9cb091bd942b198336d360db61ebeb3014b",
+  "excluded": [
+    "build",
+    "source-review",
+    ".git",
+    "xcuserdata",
+    "generated extraction output trees",
+    "active handoff log"
+  ],
+  "archiveSHA256Companion": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build10-SHA256SUMS.txt",
+  "note": "ZIP checksums are outside the source ZIP to avoid a self-referential checksum."
+}

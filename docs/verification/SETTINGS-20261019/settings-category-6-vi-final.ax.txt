@@ -1,0 +1,51 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Lưu trữ & công cụ Cài đặt Thay đổi chỉ áp dụng khi bấm Lưu.
+		3 nút Description: Chung, ID: settings.category.0
+		4 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		5 nút Description: Giao diện, ID: settings.category.2
+		6 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		7 nút Description: Giải nén, ID: settings.category.4
+		8 nút Description: Báo cáo, ID: settings.category.5
+		9 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			12 text Giữ tệp tạm trong Bỏ qua tài liệu đang mở bằng ứng dụng khác.
+			13 nút bật lên Description: Giữ tệp tạm trong, Value: 7 ngày, ID: settings.tempDays
+			14 text Giới hạn tệp tạm
+			15 nút bật lên Description: Giới hạn tệp tạm, Value: 2 GB, ID: settings.tempBudget
+			16 text Giới hạn cache ảnh
+			17 nút bật lên Description: Giới hạn cache ảnh, Value: 512 MB, ID: settings.thumbBudget
+			18 tam giác hiển thị Description: Nâng cao, Value: on
+			19 text Tìm công cụ hỗ trợ Không tự tải hoặc cài thêm công cụ.
+			20 nút bật lên Description: Tìm công cụ hỗ trợ, Value: Tự động, ID: settings.toolSearch
+			21 text Chưa chọn thư mục công cụ
+				22 text Chưa chọn thư mục công cụ
+			23 nút Chọn thư mục công cụ…
+			24 text Công cụ hiện có lsar /opt/homebrew/bin/lsar unar /opt/homebrew/bin/unar 7zz /opt/homebrew/bin/7zz 7z Chưa tìm thấy
+			25 nút Dọn tệp tạm chưa dùng
+			26 nút Xóa cache ảnh
+			27 thanh cuộn (settable, float) 0
+				28 chỉ báo giá trị (settable, float) 0
+				29 nút mũi tên tăng dần
+				30 nút mũi tên giảm dần
+				31 nút trang tăng dần
+				32 nút trang giảm dần
+		33 liên kết Khôi phục mặc định…
+		34 nút Hủy
+		35 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	36 nút đóng
+	37 nút thu phóng (disabled)
+	38 text Cài đặt ZipBrowser
+39 menu bar
+	40 ZipBrowser
+	41 Tệp
+	42 Sửa
+	43 Xem
+	44 Điều hướng
+	45 Tệp nén
+	46 Cửa sổ
+	47 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

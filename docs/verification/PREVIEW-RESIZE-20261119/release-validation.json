@@ -1,0 +1,21 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "31",
+ "minimumSystemVersion": "26.0",
+ "change": "Allow dragging to resize the file preview pane (inspector column was pinned at 270 pt)",
+ "testCases": "453 PASS (settings 184, casework 115, compact-tabs 47, open 29, menu 27, unicode 24, direct-open 15, regression 12)",
+ "uiStructure": "PASS 60/60",
+ "localization": "PASS",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as installed build 30 (app: get-task-allow; extension: sandbox, user-selected r/w, absolute-path exception /)",
+ "resizeCheck": "PASS: installed build 31, preview column moved via Accessibility divider value 270 -> 470 -> 350 pt and stayed; build 30 and the unfixed build snapped back to 270. Reproduced root cause in a minimal SwiftUI app (onGeometryChange outside inspectorColumnWidth pins the column).",
+ "visualCheck": "PASS: window-only captures before and after widening in screens/",
+ "launchSmokeTest": "PASS: /Applications/VieZip.app build 31 launched with a synthetic archive, window shown, quit via Apple Event",
+ "notVerified": "A physical mouse drag and relaunch width restore (macOS NSSplitView autosave is written only by mouse drags)",
+ "previousBuild30": "moved to Trash with restore-map.json (~/.Trash/VieZip-build30-replaced-20261119-223057)",
+ "userPreferences": "Restored from build/pref-backup/before-build31-20261119-223057.plist (only keys changed by the smoke test); exports compared equal",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

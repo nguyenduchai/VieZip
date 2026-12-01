@@ -1,0 +1,525 @@
+{
+  "officialApp": "/Applications/ZipBrowser.app",
+  "version": "1.1",
+  "build": "10",
+  "keptPackages": [
+    "ZipBrowser-1.1-build10-SHA256SUMS.txt",
+    "ZipBrowser-1.1-build10-macOS.zip",
+    "ZipBrowser-1.1-build10-source.zip"
+  ],
+  "candidates": [
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.0-build2-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build3-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build4-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build4-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build4-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build5-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build5-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build5-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build6-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build6-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build6-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build7-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build7-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build7-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build8-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build8-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build8-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build9-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build9-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build9-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-DuyetNoiDung-source.zip",
+      "kind": "legacy-source-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-NghiepVu-source.zip",
+      "kind": "legacy-source-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-233745.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-234406.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-234625.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-234826.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-082506.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-170357.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-170850.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-171743.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-172731.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-173522.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-173856.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-174142.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-221337.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261020-225034.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261021-135548.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-before-fix-170214.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-previous-170601.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-previous-170736.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-previous-171707.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/refined-before",
+      "kind": "generated-old-source-snapshot",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Library/Developer/ZipBrowserBuilds",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Library/Developer/ZipBrowserCaseworkBuilds",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Library/Developer/ZipBrowserRefinedBuilds",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1
+    }
+  ],
+  "skippedUnknownRoots": [],
+  "status": "PASS",
+  "movedCount": 46,
+  "movedAppBundles": 22,
+  "trashFolder": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260",
+  "moved": [
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.0-build2-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/001-ZipBrowser-1.0-build2-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/002-ZipBrowser-1.1-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build3-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/003-ZipBrowser-1.1-build3-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build4-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/004-ZipBrowser-1.1-build4-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build4-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/005-ZipBrowser-1.1-build4-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build4-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/006-ZipBrowser-1.1-build4-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build5-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/007-ZipBrowser-1.1-build5-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build5-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/008-ZipBrowser-1.1-build5-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build5-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/009-ZipBrowser-1.1-build5-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build6-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/010-ZipBrowser-1.1-build6-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build6-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/011-ZipBrowser-1.1-build6-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build6-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/012-ZipBrowser-1.1-build6-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build7-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/013-ZipBrowser-1.1-build7-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build7-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/014-ZipBrowser-1.1-build7-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build7-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/015-ZipBrowser-1.1-build7-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build8-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/016-ZipBrowser-1.1-build8-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build8-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/017-ZipBrowser-1.1-build8-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build8-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/018-ZipBrowser-1.1-build8-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build9-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/019-ZipBrowser-1.1-build9-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build9-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/020-ZipBrowser-1.1-build9-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build9-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/021-ZipBrowser-1.1-build9-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-DuyetNoiDung-source.zip",
+      "kind": "legacy-source-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/022-ZipBrowser-DuyetNoiDung-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-NghiepVu-source.zip",
+      "kind": "legacy-source-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/023-ZipBrowser-NghiepVu-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-233745.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/024-ZipBrowser-compact-previous-20261018-233745.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-234406.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/025-ZipBrowser-compact-previous-20261018-234406.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-234625.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/026-ZipBrowser-compact-previous-20261018-234625.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261018-234826.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/027-ZipBrowser-compact-previous-20261018-234826.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-082506.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/028-ZipBrowser-compact-previous-20261019-082506.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-170357.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/029-ZipBrowser-compact-previous-20261019-170357.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-170850.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/030-ZipBrowser-compact-previous-20261019-170850.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-171743.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/031-ZipBrowser-compact-previous-20261019-171743.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-172731.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/032-ZipBrowser-compact-previous-20261019-172731.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-173522.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/033-ZipBrowser-compact-previous-20261019-173522.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-173856.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/034-ZipBrowser-compact-previous-20261019-173856.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-174142.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/035-ZipBrowser-compact-previous-20261019-174142.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261019-221337.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/036-ZipBrowser-compact-previous-20261019-221337.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261020-225034.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/037-ZipBrowser-compact-previous-20261020-225034.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-compact-previous-20261021-135548.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/038-ZipBrowser-compact-previous-20261021-135548.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-before-fix-170214.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/039-ZipBrowser-menu-test-before-fix-170214.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-previous-170601.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/040-ZipBrowser-menu-test-previous-170601.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-previous-170736.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/041-ZipBrowser-menu-test-previous-170736.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-menu-test-previous-171707.app",
+      "kind": "duplicate-or-previous-app",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/042-ZipBrowser-menu-test-previous-171707.app"
+    },
+    {
+      "source": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/refined-before",
+      "kind": "generated-old-source-snapshot",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/043-refined-before"
+    },
+    {
+      "source": "/Users/admin/Library/Developer/ZipBrowserBuilds",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/044-ZipBrowserBuilds"
+    },
+    {
+      "source": "/Users/admin/Library/Developer/ZipBrowserCaseworkBuilds",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/045-ZipBrowserCaseworkBuilds"
+    },
+    {
+      "source": "/Users/admin/Library/Developer/ZipBrowserRefinedBuilds",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261106-151940-f08260/046-ZipBrowserRefinedBuilds"
+    }
+  ]
+}

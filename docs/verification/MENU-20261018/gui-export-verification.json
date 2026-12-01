@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Selected Unicode file with parent directory",
+  "csvRows": 2,
+  "archiveSHA256": "PASS",
+  "outputSHA256": "PASS",
+  "unicodePathAndContent": "PASS",
+  "versionInReport": "1.1 (7)"
+}

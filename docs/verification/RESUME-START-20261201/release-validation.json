@@ -1,0 +1,23 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "33",
+ "minimumSystemVersion": "26.0",
+ "change": "Resume each archive at its last folder/file; ViePDF-style start screen with 'Tiếp tục duyệt' cards",
+ "testCases": "464 PASS (settings 190, casework 115, compact-tabs 47, open 29, menu 27, unicode 24, direct-open 20, regression 12)",
+ "uiStructure": "PASS 65/65",
+ "localization": "PASS",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as installed build 32 (app and Finder extension)",
+ "visualCheck": "PASS: window-only captures of the test build with a seeded position/thumbnail and of installed build 33 at launch; captures not stored because they show user file names",
+ "fixedDuringCheck": [
+  "First test launch showed the page scrolled under the toolbar once; added defaultScrollAnchor(.top)"
+ ],
+ "launchSmokeTest": "PASS: /Applications/VieZip.app build 33 launched to the new start screen, quit via Apple Event",
+ "notVerified": "Clicking a card, hover, drag-over highlight and thumbnail capture after a real preview were not exercised with a real mouse (resume logic covered by direct-open checks)",
+ "previousBuild32": "moved to Trash with restore-map.json (~/.Trash/VieZip-build32-replaced-20261201-141558)",
+ "userPreferences": "Exports before/after the visual check and smoke test compared equal (build/pref-backup/before-build33-*.plist)",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

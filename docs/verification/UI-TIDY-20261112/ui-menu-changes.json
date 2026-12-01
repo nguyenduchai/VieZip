@@ -1,0 +1,29 @@
+{
+  "removedDuplicates": [
+    "File > \"Mở tệp trong tab mới…\" (⌘T): identical to \"Mở tệp nén…\" (⌘O)",
+    "Window > \"Cài đặt ZipBrowser…\": duplicate of ZipBrowser > \"Cài đặt…\" (⌘,)",
+    "View > \"Tùy chọn hiển thị…\": shortcut into Settings",
+    "Sidebar section \"Tệp nén\" (Thông tin tệp nén, Nguồn chỉ đọc): info is in the inspector/menu, read-only is in the bottom bar",
+    "Inspector footer extract button: same as toolbar Extract and context menu",
+    "Tab overflow menu \"Đóng các tab khác\": moved to File (⌥⌘W)",
+    "Custom sidebar toggle in the trailing toolbar group: replaced by the system sidebar toggle",
+    "Unreachable InfoSheet"
+  ],
+  "moved": [
+    "Find (⌘F): View → Edit",
+    "Previous/Next Tab: Navigate → Window",
+    "Close Other Tabs: tab overflow → File (⌥⌘W)"
+  ],
+  "added": [
+    "View: Danh sách ⌘1, Cột ⌘2, Lưới ⌘3 with checkmarks",
+    "View: Cây thư mục ⌃⌘S"
+  ],
+  "collapseControls": {
+    "main": "system sidebar toggle at the top of the sidebar (hidden in Columns mode where the tree is unused); inspector toggle alone at the trailing end (⌥⌘P)",
+    "settings": "sidebar fixed at 220 pt, always visible, cannot be collapsed"
+  },
+  "naming": [
+    "Context menus unified across List/Columns/Gallery: Mở tệp|thư mục, Giải nén tệp|thư mục này…, Thông tin, Chia sẻ…",
+    "Path root label \"Tất cả nội dung\" (archive name is already the tab title)"
+  ]
+}

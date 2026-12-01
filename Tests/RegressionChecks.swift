@@ -11,7 +11,7 @@ struct RegressionChecks {
 
     static func main() async throws {
         let fm = FileManager.default
-        let base = fm.temporaryDirectory.appendingPathComponent("ZipBrowser-checks-\(UUID().uuidString)")
+        let base = fm.temporaryDirectory.appendingPathComponent("VieZip-checks-\(UUID().uuidString)")
         try fm.createDirectory(at: base, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: base) }
         let archiveURL = base.appendingPathComponent("fixture.zip")
@@ -36,7 +36,7 @@ struct RegressionChecks {
                      policy: ExtractionConflictPolicy = .ask) -> ExtractionOptions {
             ExtractionOptions(selectedPaths: selected, destination: base.appendingPathComponent(name),
                               createEnclosingFolder: false, conflictPolicy: policy,
-                              reveal: false, trashSource: true)
+                              reveal: false)
         }
         func run(_ options: ExtractionOptions, stop: Bool = false) async throws -> ExtractionResult {
             try await ExtractionService.run(reader: reader, archiveURL: archiveURL, allEntries: entries,
@@ -48,12 +48,12 @@ struct RegressionChecks {
         try require(fm.fileExists(atPath: selected.destination.appendingPathComponent("Tài liệu/Ghi chú.txt").path), "Folder selection lost descendants")
         try require(fm.fileExists(atPath: selected.destination.appendingPathComponent("Tài liệu/Trống").path), "Empty folder lost")
         try require(!fm.fileExists(atPath: selected.destination.appendingPathComponent("Ngoài.txt").path), "Partial extraction included other files")
-        try require(!selected.mayTrashSource, "Partial extraction may trash source")
+        try require(selected.report.outcome == "Hoàn tất", "Partial extraction report incorrect")
         try require(try Data(contentsOf: archiveURL) == before, "Source archive changed")
         print("PASS: folder selection, empty folder, source preserved")
 
         let full = try await run(options("all"))
-        try require(full.completed == entries.count && full.skipped == 0 && full.mayTrashSource, "Full extraction report inaccurate")
+        try require(full.completed == entries.count && full.skipped == 0 && fm.fileExists(atPath: archiveURL.path), "Full extraction report inaccurate")
         print("PASS: full extraction and completion eligibility")
 
         let oldFile = selected.destination.appendingPathComponent("Tài liệu/Ghi chú.txt")
@@ -72,7 +72,7 @@ struct RegressionChecks {
         print("PASS: keep both and Unicode filenames")
 
         let skipped = try await run(options("selected", policy: .skip))
-        try require(skipped.skipped > 0 && !skipped.mayTrashSource, "Skipped extraction may trash source")
+        try require(skipped.skipped > 0 && fm.fileExists(atPath: archiveURL.path), "Skipped extraction may trash source")
         try require(try String(contentsOf: oldFile, encoding: .utf8) == "Nội dung cũ", "Skip overwrote file")
         print("PASS: skip conflicts keeps originals")
 
@@ -90,7 +90,7 @@ struct RegressionChecks {
 
         do { _ = try await run(options("cancelled"), stop: true)
             throw CheckFailure.failed("Cancellation ignored")
-        } catch is CancellationError {}
+        } catch let failure as ExtractionFailure { try require(failure.isCancellation, "Expected cancelled failure") }
         try require(!fm.fileExists(atPath: base.appendingPathComponent("cancelled").path), "Cancelled job wrote destination")
         print("PASS: cancellation before writing")
 
@@ -99,7 +99,7 @@ struct RegressionChecks {
             _ = try await ExtractionService.run(reader: reader, archiveURL: archiveURL, allEntries: malicious,
                                                 options: options("unsafe"), cancelled: { false }, progress: { _,_ in })
             throw CheckFailure.failed("Unsafe path accepted")
-        } catch is ArchiveReaderError {}
+        } catch let failure as ExtractionFailure { try require(failure.underlying is ArchiveReaderError, "Expected reader failure") }
         try require(!fm.fileExists(atPath: base.appendingPathComponent("unsafe").path), "Unsafe plan wrote output")
         print("PASS: unsafe paths rejected before writing")
 
@@ -110,7 +110,7 @@ struct RegressionChecks {
         try fm.createSymbolicLink(at: symlinkDest.appendingPathComponent("Tài liệu"), withDestinationURL: outside)
         do { _ = try await run(options("symlink"))
             throw CheckFailure.failed("Destination symlink accepted")
-        } catch is ArchiveReaderError {}
+        } catch let failure as ExtractionFailure { try require(failure.underlying is ArchiveReaderError, "Expected reader failure") }
         try require(try fm.contentsOfDirectory(atPath: outside.path).isEmpty, "Wrote through symlink")
         print("PASS: destination symlinks rejected")
 
@@ -129,6 +129,17 @@ struct RegressionChecks {
             try require(tab.model.currentPath == "Tài liệu" && tab.canGoForward, "Back navigation failed")
             tab.goForward()
             try require(tab.model.currentPath == "Tài liệu/Trống", "Forward navigation failed")
+            // Chế độ Cột kiểu Finder: chọn thư mục mở cột con, chọn tệp thu cột về thư mục chứa nó.
+            let columns = ArchiveTab()
+            columns.selectInColumns(ArchiveEntry(path: "Tài liệu", isDirectory: true, size: 0, compressedSize: 0))
+            try require(columns.model.currentPath == "Tài liệu" && columns.columnPath == ["", "Tài liệu"]
+                        && columns.model.selection == ["Tài liệu"], "Column folder selection did not open its column")
+            columns.selectInColumns(ArchiveEntry(path: "Ngoài.txt", isDirectory: false, size: 1, compressedSize: 1))
+            try require(columns.model.currentPath == "" && columns.columnPath == [""]
+                        && columns.model.selection == ["Ngoài.txt"], "Column file selection did not collapse columns")
+            // Cây thư mục: trạng thái mở/đóng thuộc về tab và tự mở các nhánh cha của thư mục đang xem.
+            columns.revealInTree("Tài liệu/Trống/Sâu")
+            try require(columns.expandedFolders == ["Tài liệu", "Tài liệu/Trống"], "Tree did not reveal the current folder")
             let second = ArchiveTab()
             tab.model.searchText = "ghi chu"
             second.model.searchText = "ngoai"

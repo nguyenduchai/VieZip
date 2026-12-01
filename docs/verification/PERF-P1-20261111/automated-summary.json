@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "passCount": 439,
+  "failCount": 0,
+  "suites": {
+    "settings": 176,
+    "menu": 27,
+    "compact-tabs": 54,
+    "direct-open": 15,
+    "casework": 115,
+    "unicode": 24,
+    "open": 16,
+    "regression": 12
+  },
+  "note": "Suites compile core sources only; PreviewPane.swift and the build number changed after this run and are not compiled by these suites. Debug and Release builds of the final source succeeded."
+}

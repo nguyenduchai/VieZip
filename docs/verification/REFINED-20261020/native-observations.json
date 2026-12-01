@@ -1,0 +1,153 @@
+[
+  {
+    "case": "VI category 0",
+    "status": "PASS"
+  },
+  {
+    "case": "VI category 1",
+    "status": "PASS"
+  },
+  {
+    "case": "VI category 2",
+    "status": "PASS"
+  },
+  {
+    "case": "VI category 3",
+    "status": "PASS"
+  },
+  {
+    "case": "VI category 4",
+    "status": "PASS"
+  },
+  {
+    "case": "VI category 5",
+    "status": "PASS"
+  },
+  {
+    "case": "VI category 6",
+    "status": "PASS"
+  },
+  {
+    "case": "Initial advanced-control accessibility identifiers",
+    "status": "FAIL",
+    "detail": "A group identifier replaced child identifiers; remove the group identifier and recheck all 44 controls."
+  },
+  {
+    "case": "All 44 native controls individually accessible after fix",
+    "status": "PASS"
+  },
+  {
+    "case": "Settings search accepts Vietnamese without accents",
+    "status": "PASS"
+  },
+  {
+    "case": "Editing a new control marks a draft without saving",
+    "status": "PASS"
+  },
+  {
+    "case": "Cancel discards the new control draft",
+    "status": "PASS"
+  },
+  {
+    "case": "Language draft offers Save and Reopen",
+    "status": "PASS"
+  },
+  {
+    "case": "VI to EN relaunch updates native menus and browser",
+    "status": "PASS"
+  },
+  {
+    "case": "All 44 native controls accessible in English",
+    "status": "PASS"
+  },
+  {
+    "case": "English settings search finds the new close-tabs control",
+    "status": "PASS"
+  },
+  {
+    "case": "Opening a script shows the executable confirmation in English",
+    "status": "PASS"
+  },
+  {
+    "case": "Cancel script opening returns to browser without executing the fixture",
+    "status": "PASS"
+  },
+  {
+    "case": "Closing three other tabs shows confirmation",
+    "status": "PASS"
+  },
+  {
+    "case": "Cancel closing multiple tabs keeps all four tabs",
+    "status": "PASS"
+  },
+  {
+    "case": "Confirm closing other tabs leaves only the active archive",
+    "status": "PASS"
+  },
+  {
+    "case": "Large declared extraction size prompts before extraction",
+    "status": "PASS"
+  },
+  {
+    "case": "Normal extraction below the warning threshold completes",
+    "status": "PASS"
+  },
+  {
+    "case": "Direct opening is not capped by session restoration settings",
+    "status": "PASS"
+  },
+  {
+    "case": "Cancel quitting keeps all nine archive tabs",
+    "status": "PASS"
+  },
+  {
+    "case": "Native restore limit can be saved as five tabs",
+    "status": "PASS"
+  },
+  {
+    "case": "EN to VI relaunch preserves nine explicit tabs despite five-tab startup limit",
+    "status": "PASS"
+  },
+  {
+    "case": "Normal startup restores exactly five of nine saved archives",
+    "status": "PASS"
+  },
+  {
+    "case": "Completion notification option exposes explicit macOS permission action",
+    "status": "PASS"
+  },
+  {
+    "case": "Actual macOS completion banner delivery",
+    "status": "SKIP",
+    "detail": "macOS notification permission is not determined. Kept the existing OS permission state; foreground/background/off policies are covered by automated tests."
+  },
+  {
+    "case": "Final layout review found empty Advanced sections in Browsing, Appearance and Reports",
+    "status": "FAIL",
+    "detail": "Guard the disclosure by actual advanced fields; recheck both languages."
+  },
+  {
+    "case": "Final VI category 1 has no empty Advanced section",
+    "status": "PASS"
+  },
+  {
+    "case": "Final VI category 2 has no empty Advanced section",
+    "status": "PASS"
+  },
+  {
+    "case": "Final VI category 5 has no empty Advanced section",
+    "status": "PASS"
+  },
+  {
+    "case": "Final EN category 1 has no empty Advanced section",
+    "status": "PASS"
+  },
+  {
+    "case": "Final EN category 2 has no empty Advanced section",
+    "status": "PASS"
+  },
+  {
+    "case": "Final EN category 5 has no empty Advanced section",
+    "status": "PASS"
+  }
+]

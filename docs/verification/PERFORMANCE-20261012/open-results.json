@@ -1,0 +1,122 @@
+{
+  "cases" : [
+    {
+      "case" : "Prepared index retains Unicode and infers parents of nested empty directories",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Prepared visible\/full trees respect hidden ancestors and toggling",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Prepared search index finds decomposed Vietnamese names",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Reopen reuses complete prepared entries\/tree without changing behavior",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Symlink aliases use the same source fingerprint",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Same-size content change with restored mtime invalidates the cached listing",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Fingerprint mismatch prevents publishing a stale cache snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Refresh explicitly rebuilds the source snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Cancelled index preparation stops without publishing a snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Rapid open replacement keeps the latest requested archive",
+      "status" : "PASS"
+    },
+    {
+      "case" : "20,000-entry preparation keeps MainActor tick gap below 250 ms",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Prepared cache stays within the entry\/directory budget",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Five-archive cache evicts the least recently used snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Maximum ZIP comment and embedded false footer signature retain all entries",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Truncated ZIP footer\/comment is rejected rather than silently opened",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Central-directory catalog equals iterator listing on 64 ZIPs \/ 24525 entries (incl. ditto data descriptors)",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Offset lookup extracts exact bytes and rebuilds after the source is rewritten in place",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Precomputed selection stats equal expanded extraction plans (128 selections)",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Background name search matches synchronous filtering and column order",
+      "status" : "PASS"
+    },
+    {
+      "case" : "In-memory extraction equals on-disk bytes for ZIP, ZIP64, 7Z, TAR variants and RAR (28 files)",
+      "status" : "PASS"
+    },
+    {
+      "case" : "RAR open reuses the validation listing and matches a fresh lsar listing",
+      "status" : "PASS"
+    },
+    {
+      "case" : "File locator matches NFC\/NFD names per directory level; a miss in a 3,000-file cache takes 0.6 ms",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Text preview\/search decode UTF-8, UTF-16 BOM and Windows-1258; binary data is rejected",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Content search matches UTF-8 and Windows-1258 text and keeps the 3,000-file budget and folder scope",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Kind filter 'Folder' finds folders by name; other kinds keep returning files only; hidden folders stay hidden",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Folders stay before files for every sort column and direction",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Cancelling an open stops loading, publishes nothing late and returns an empty tab to the start screen",
+      "status" : "PASS"
+    },
+    {
+      "case" : "File and folder counts follow hidden-file, macOS-metadata and Office-temporary filters",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Opening, searching, refresh and caching preserve source archive bytes",
+      "status" : "PASS"
+    }
+  ],
+  "count" : 29,
+  "status" : "PASS"
+}

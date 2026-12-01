@@ -1,0 +1,12 @@
+a1 TGZ 150 anh: extractData tung o (cach cu: moi o doc tu dau) 824 ms
+a2 TGZ 150 anh: mot luot extractBatch (cach moi) 71 ms
+b1 ZIP 150 anh: giai nen ra dia (cach cu) 149 ms
+b2 ZIP 150 anh: doc vao RAM (cach moi) 32 ms
+   ghi dia cach cu: 33805 KB; cach moi: 0 KB
+c1 1500 anh thu nho, cach cu (TIFF->PNG, liet ke thu muc moi lan) 8401 ms
+c2 1500 anh thu nho, cach moi (JPEG truc tiep, don theo lo) 1040 ms
+   dung luong: cu 2093 KB, moi 5356 KB
+d1 quet 3000 tep khong khop, cach cu 1570 ms
+d2 quet 3000 tep khong khop, cach moi 1805 ms
+e  anh 8000x6000: giai ma goc 183 MB; ban 2048 diem anh 12 MB
+Apple M1 Pro

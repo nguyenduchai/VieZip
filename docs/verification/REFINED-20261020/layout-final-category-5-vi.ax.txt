@@ -1,0 +1,47 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Báo cáo Danh mục rõ nguồn, đúng tên và định dạng. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn
+			16 text Định dạng & phạm vi Định dạng mặc định
+			17 nút bật lên Description: Định dạng mặc định, Value: CSV, ID: settings.reportFormat
+			18 text Phạm vi danh mục
+			19 nút bật lên Description: Phạm vi danh mục, Value: Toàn bộ danh mục, ID: settings.reportScope
+			20 text Nhớ lựa chọn xuất gần nhất
+			21 nút chuyển đổi Description: Nhớ lựa chọn xuất gần nhất, Value: on, ID: settings.rememberExport
+			22 text Đối chiếu & ngày giờ Kèm SHA-256 tệp nguồn
+			23 nút chuyển đổi Description: Kèm SHA-256 tệp nguồn, Value: on, ID: settings.archiveHash
+			24 text Kèm SHA-256 tệp đã giải nén
+			25 nút chuyển đổi Description: Kèm SHA-256 tệp đã giải nén, Value: off, ID: settings.fileHashes
+			26 text Chỉ áp dụng cho báo cáo kết quả giải nén. Định dạng ngày giờ
+			27 nút bật lên Description: Định dạng ngày giờ, Value: ISO 8601, ID: settings.reportDates
+			28 text Báo cáo luôn dùng UTF-8, hỗ trợ tên tiếng Việt.
+		29 liên kết Khôi phục nhóm…
+		30 nút Hủy
+		31 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	32 nút đóng
+	33 nút thu phóng (disabled)
+	34 text Cài đặt ZipBrowser
+35 menu bar
+	36 ZipBrowser
+	37 Tệp
+	38 Sửa
+	39 Xem
+	40 Điều hướng
+	41 Tệp nén
+	42 Cửa sổ
+	43 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

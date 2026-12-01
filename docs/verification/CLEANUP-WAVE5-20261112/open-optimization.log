@@ -1,0 +1,55 @@
+ZipBrowser/ArchiveModel.swift:1224:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1215 |         }
+1216 |         preparingFileCount += 1
+1217 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1218 |             defer { self.preparingFileCount -= 1 }
+1219 |             do {
+     :
+1222 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1223 |                 TemporaryDocumentLease.protect(url, application:application)
+1224 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1225 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1226 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+Tests/OpenOptimizationChecks.swift:230:40: warning: instance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode
+228 |                        "compact-tabs-fixtures"] {
+229 |             guard let walker = fm.enumerator(at: build.appendingPathComponent(folder), includingPropertiesForKeys: nil) else { continue }
+230 |             for case let url as URL in walker where url.pathExtension.lowercased() == "zip" { zips.append(url) }
+    |                                        `- warning: instance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode
+231 |         }
+232 |         var comparedArchives = 0, comparedEntries = 0
+PASS: Prepared index retains Unicode and infers parents of nested empty directories
+PASS: Prepared visible/full trees respect hidden ancestors and toggling
+PASS: Prepared search index finds decomposed Vietnamese names
+PASS: Reopen reuses complete prepared entries/tree without changing behavior
+PASS: Symlink aliases use the same source fingerprint
+PASS: Same-size content change with restored mtime invalidates the cached listing
+PASS: Fingerprint mismatch prevents publishing a stale cache snapshot
+PASS: Refresh explicitly rebuilds the source snapshot
+PASS: Cancelled index preparation stops without publishing a snapshot
+PASS: Rapid open replacement keeps the latest requested archive
+PASS: 20,000-entry preparation keeps MainActor tick gap below 250 ms
+PASS: Prepared cache stays within the entry/directory budget
+PASS: Five-archive cache evicts the least recently used snapshot
+PASS: Maximum ZIP comment and embedded false footer signature retain all entries
+PASS: Truncated ZIP footer/comment is rejected rather than silently opened
+PASS: Central-directory catalog equals iterator listing on 64 ZIPs / 24525 entries (incl. ditto data descriptors)
+PASS: Offset lookup extracts exact bytes and rebuilds after the source is rewritten in place
+PASS: Precomputed selection stats equal expanded extraction plans (128 selections)
+PASS: Background name search matches synchronous filtering and column order
+PASS: In-memory extraction equals on-disk bytes for ZIP, ZIP64, 7Z, TAR variants and RAR (28 files)
+PASS: RAR open reuses the validation listing and matches a fresh lsar listing
+PASS: File locator matches NFC/NFD names per directory level; a miss in a 3,000-file cache takes 0.6 ms
+PASS: Text preview/search decode UTF-8, UTF-16 BOM and Windows-1258; binary data is rejected
+PASS: Content search matches UTF-8 and Windows-1258 text and keeps the 3,000-file budget and folder scope
+PASS: Kind filter 'Folder' finds folders by name; other kinds keep returning files only; hidden folders stay hidden
+PASS: Folders stay before files for every sort column and direction
+PASS: Cancelling an open stops loading, publishes nothing late and returns an empty tab to the start screen
+PASS: File and folder counts follow hidden-file, macOS-metadata and Office-temporary filters
+PASS: Opening, searching, refresh and caching preserve source archive bytes
+ALL 29 OPEN OPTIMIZATION CHECKS PASSED

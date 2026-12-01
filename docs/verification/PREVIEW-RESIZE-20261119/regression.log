@@ -1,0 +1,92 @@
+PASS W1 window shell (BrowserShell) exists
+PASS W2 \.toolbar\s*\{ only in the window shell (not rebuilt per tab)
+PASS W2 \.searchable\( only in the window shell (not rebuilt per tab)
+PASS W2 \.inspector\( only in the window shell (not rebuilt per tab)
+PASS W2 NavigationSplitView\( only in the window shell (not rebuilt per tab)
+PASS W3 per-tab view has no \.toolbar\s*\{
+PASS W3 per-tab view has no \.searchable\(
+PASS W3 per-tab view has no \.inspector\(
+PASS W3 per-tab view has no NavigationSplitView\(
+PASS W5 split view is the window root (nothing stacked above it; otherwise the first row is blurred)
+PASS W6 tab strip is a top safe-area bar of the content column, outside the per-tab identity
+PASS W7 floating bars use safeAreaBar, not safeAreaInset (the system then blurs only what scrolls under them)
+PASS W4 .id(tab.id) only on per-tab content (browser view, sidebar tree)
+PASS T1 no .primaryAction placement in ContentView.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in ContentView.swift (the system draws it under real bars)
+PASS F1 every .focusable() in ContentView.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in SettingsView.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in SettingsView.swift (the system draws it under real bars)
+PASS F1 every .focusable() in SettingsView.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in ColumnBrowserView.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in ColumnBrowserView.swift (the system draws it under real bars)
+PASS F1 every .focusable() in ColumnBrowserView.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in GalleryView.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in GalleryView.swift (the system draws it under real bars)
+PASS F1 every .focusable() in GalleryView.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in BrowserPanels.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in BrowserPanels.swift (the system draws it under real bars)
+PASS F1 every .focusable() in BrowserPanels.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in PreviewPane.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in PreviewPane.swift (the system draws it under real bars)
+PASS F1 every .focusable() in PreviewPane.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in CaseworkSheets.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in CaseworkSheets.swift (the system draws it under real bars)
+PASS F1 every .focusable() in CaseworkSheets.swift turns off the extra focus ring
+PASS T1 no .primaryAction placement in VieZipApp.swift (macOS puts it at the leading edge)
+PASS T2 no scroll edge effect override in VieZipApp.swift (the system draws it under real bars)
+PASS F1 every .focusable() in VieZipApp.swift turns off the extra focus ring
+PASS T3 main window has no custom sidebar toggle (one system toggle only)
+PASS T4 single preview toggle in the toolbar
+PASS T5 collapse buttons are plain buttons, not Toggles (no permanent "pressed" blue)
+PASS T6 the prominent Extract item has its own glass (no shared background: the blue spread to the preview toggle in build 29)
+PASS S1 Settings sidebar always visible (constant .all)
+PASS S2 Settings removes the collapse button on the sidebar column itself
+PASS S3 Settings sidebar has a fixed width
+PASS M1 no app-defined Settings item (the Settings scene already adds one)
+PASS W8 an open window is only brought forward, never re-presented with openWindow (window flashed white on each open in build 29)
+PASS M2 every menu command appears once
+PASS D1 no .system(size:) outside DesignTokens.swift
+PASS D2 list/column row heights come from UI.Row
+PASS D3 tab strip height comes from UI.Tabs
+PASS D4 sheets use the shared form/quick-look sizes
+PASS C1 List and Columns use EntryContextMenu
+PASS C2 Gallery uses EntryContextMenu
+PASS C3 Columns open on the system primary action, not a per-row double-tap gesture
+PASS C4 Gallery follows the table sort order
+PASS C5 bottom bar has no permanent read-only label (it lives in the format badge help)
+PASS C6 opening overlay offers Cancel
+PASS R1 column widths are not observed (drag does not rebuild the window)
+PASS R2 column ideal widths follow the last drag, not a value frozen at init
+PASS R3 width is measured before the column-width modifier (outside it pins the column)
+UI STRUCTURE: 60 PASS / 0 FAIL
+VieZip/ArchiveModel.swift:1224:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1215 |         }
+1216 |         preparingFileCount += 1
+1217 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1218 |             defer { self.preparingFileCount -= 1 }
+1219 |             do {
+     :
+1222 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1223 |                 TemporaryDocumentLease.protect(url, application:application)
+1224 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1225 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1226 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: folder selection, empty folder, source preserved
+PASS: full extraction and completion eligibility
+PASS: conflict prompt before writing
+PASS: keep both and Unicode filenames
+PASS: skip conflicts keeps originals
+PASS: replace existing file after extraction
+PASS: folder collision preserves subtree
+PASS: cancellation before writing
+PASS: unsafe paths rejected before writing
+PASS: destination symlinks rejected
+PASS: Unicode selection and compound archive suffix
+PASS: navigation, per-tab state, search scope
+ALL 12 REGRESSION CHECKS PASSED

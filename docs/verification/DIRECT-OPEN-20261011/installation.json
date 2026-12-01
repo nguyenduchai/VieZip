@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "4",
+  "path": "/Applications/ZipBrowser.app",
+  "backup": "/Users/admin/Library/Application Support/ZipBrowser/Backups/ZipBrowser-before-build4-20261011-133106.app",
+  "bundleBytesAndModes": "PASS",
+  "deepStrictSignature": "PASS",
+  "appBytes": 5051232,
+  "preferencesBackup": "local private backup created before UI tests",
+  "finalBuildSignature": "PASS",
+  "preferencesRestored": "PASS",
+  "restoreMethod": "Only four test-owned preference keys restored; other current settings preserved"
+}

@@ -1,0 +1,13 @@
+2 listEntries (central directory 1 luot) 486 ms
+3 normalize (khong sap xep) 21 ms
+4 prepareIndex (song song) 844 ms
+5 loc 'quyet' (nen, co mask) 82 ms
+   so ket qua: 27077
+5c sap xep theo ten (nen, mot lan) 170 ms
+6 selectionStats thu muc goc (tinh san) 0 ms
+6b doi chieu: expandedEntries 2943 ms
+   khop: true true true
+7 extract 1 tep (sau khi liet ke) 2 ms
+7b extract 1 tep, reader moi (mo tu cache: dung bang lan dau) 282 ms
+7c extract tep tiep theo, reader moi 2 ms
+Apple M1 Pro

@@ -1,0 +1,12 @@
+small.zip run 1: open 20ms cached 2ms main gap 10ms tree 0ms
+small.zip run 2: open 10ms cached 2ms main gap 10ms tree 0ms
+small.zip run 3: open 10ms cached 2ms main gap 10ms tree 0ms
+many-files.zip run 1: open 1110ms cached 2ms main gap 10ms tree 0ms
+many-files.zip run 2: open 1094ms cached 4ms main gap 10ms tree 0ms
+many-files.zip run 3: open 1090ms cached 2ms main gap 10ms tree 0ms
+many-folders.zip run 1: open 555ms cached 2ms main gap 10ms tree 0ms
+many-folders.zip run 2: open 551ms cached 2ms main gap 10ms tree 0ms
+many-folders.zip run 3: open 553ms cached 2ms main gap 10ms tree 0ms
+long-comment.zip run 1: open 17ms cached 2ms main gap 8ms tree 0ms
+long-comment.zip run 2: open 18ms cached 2ms main gap 10ms tree 0ms
+long-comment.zip run 3: open 10ms cached 2ms main gap 10ms tree 0ms

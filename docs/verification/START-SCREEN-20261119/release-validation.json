@@ -1,0 +1,25 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "32",
+ "minimumSystemVersion": "26.0",
+ "change": "Redesigned start screen (approved mockup https://claude.ai/artifact/HH6p3a3yG35CTsXP2AmsYW)",
+ "testCases": "457 PASS (settings 188, casework 115, compact-tabs 47, open 29, menu 27, unicode 24, direct-open 15, regression 12)",
+ "uiStructure": "PASS 64/64",
+ "localization": "PASS",
+ "installedEqualsReleaseBytesModesLinks": true,
+ "deepStrictSignature": "PASS",
+ "entitlements": "Same entitlements as installed build 31",
+ "visualCheck": "PASS: window-only captures of the test build (light/dark, recents/first run, 1100x610 and 800x600 windows) and of installed build 32 in screens/; sample archives only, no user file names",
+ "fixedDuringCheck": [
+  "Two-column threshold lowered to 500 pt height so the 1100x610 window on the current 1488x837 display gets two columns",
+  "LazyVStack dropped the first recent row once; replaced by VStack",
+  "Formats footer link wrapped; now moves under the chips when narrow"
+ ],
+ "launchSmokeTest": "PASS: /Applications/VieZip.app build 32 launched to the start screen, quit via Apple Event",
+ "notVerified": "Hover, click and drag-over highlight were not exercised with a real mouse; existing recent archives show no time until reopened (dates are recorded from build 32 on)",
+ "previousBuild31": "moved to Trash with restore-map.json (~/.Trash/VieZip-build31-replaced-20261119-230151)",
+ "userPreferences": "Restored from build/pref-backup/before-build32-20261119-230151.plist; exports compared equal",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}

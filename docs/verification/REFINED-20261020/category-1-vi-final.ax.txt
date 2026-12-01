@@ -1,0 +1,47 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Duyệt tệp & tab Điều hướng nhất quán, mở tệp an toàn hơn. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn
+			16 text Hành vi của tab Chuyển sang tab mới
+			17 nút chuyển đổi Description: Chuyển sang tab mới, Value: on, ID: settings.focusNew
+			18 text Tệp mở trực tiếp từ Finder luôn được đưa ra trước. Nhớ vị trí trong từng tab
+			19 nút chuyển đổi Description: Nhớ vị trí trong từng tab, Value: on, ID: settings.rememberFolder
+			20 text Giữ thư mục và vị trí cuộn khi chuyển tab. Vị trí tab mới
+			21 nút bật lên Description: Vị trí tab mới, Value: Cuối hàng tab, ID: settings.newTabPosition
+			22 text Hỏi khi đóng nhiều tab Mới
+			23 nút chuyển đổi Description: Hỏi khi đóng nhiều tab, Value: on, ID: settings.confirmCloseMany
+			24 text Xác nhận khi đóng từ 3 tab cùng lúc hoặc thoát ứng dụng. Mở tệp Hỏi trước khi mở tệp chạy Mới
+			25 nút chuyển đổi Description: Hỏi trước khi mở tệp chạy, Value: on, ID: settings.confirmExecutable
+			26 text Áp dụng cho ứng dụng và script trong tệp nén.
+			27 tam giác hiển thị Description: Nâng cao, Value: on
+			28 text Một lần: chọn · Bấm đúp / Return: mở tệp hoặc thư mục.
+		29 liên kết Khôi phục nhóm…
+		30 nút Hủy
+		31 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	32 nút đóng
+	33 nút thu phóng (disabled)
+	34 text Cài đặt ZipBrowser
+35 menu bar
+	36 ZipBrowser
+	37 Tệp
+	38 Sửa
+	39 Xem
+	40 Điều hướng
+	41 Tệp nén
+	42 Cửa sổ
+	43 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

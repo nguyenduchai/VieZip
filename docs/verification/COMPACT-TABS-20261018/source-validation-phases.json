@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "automaticRunSourcesUnchangedDuringRun": true,
+  "changedAfterAutomaticRun": [
+    "ZipBrowser/ContentView.swift"
+  ],
+  "standaloneCompiledInputsUnchanged": true,
+  "laterChanges": "All-tabs menu close-others action; welcome hides search; native delegate rejects late unavailable input. Final Release built and critical native flows rerun."
+}

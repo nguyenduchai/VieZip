@@ -1,0 +1,42 @@
+[
+  {
+    "case": "Settings VI initial layout",
+    "status": "FAIL",
+    "detail": "Search & Preview sidebar label clipped; will widen sidebar in debug pass."
+  },
+  {
+    "case": "VI settings category 0",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 1",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 2",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 3",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 4",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 5",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI Storage & Tools first run",
+    "status": "FAIL",
+    "detail": "Opening category crashed in ExternalTool.find → Process.waitUntilExit while SwiftUI was rendering. Original crash 2026-10-19-082147 retained separately."
+  }
+]

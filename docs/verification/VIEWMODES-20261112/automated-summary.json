@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "passCount": 439,
+  "failCount": 0,
+  "suites": {
+    "settings": 176,
+    "menu": 27,
+    "compact-tabs": 54,
+    "direct-open": 15,
+    "casework": 115,
+    "unicode": 24,
+    "open": 16,
+    "regression": 12
+  },
+  "localization": "PASS (l10n/localization-results.json, 234 compiler-discovered UI keys, none missing)",
+  "newCheck": "RegressionChecks: ArchiveTab.selectInColumns opens a selected folder column and collapses columns for a selected file",
+  "changes": [
+    "Columns: Finder-style single-click (folder opens its column, file collapses to its folder); highlights derived from shared selection",
+    "Columns fill the width evenly when few (480 pt cap removed); header 28 pt like the table header; root column titled \"Tất cả nội dung\"",
+    "System file-type icons in List, Columns, Gallery and the inspector (cached per extension)"
+  ],
+  "afterRun": "Only the build number changed after this run.",
+  "note": "Visual check not performed by Claude (computer-use access declined)."
+}

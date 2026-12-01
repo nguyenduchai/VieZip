@@ -1,0 +1,15 @@
+Tests/CompactTabsChecks.swift:45:17: error: cannot assign to property: 'isArchiveOpen' is a get-only property
+43 |         try check("Welcome cannot focus unavailable archive search",!workspace.requestSearchFocus() && workspace.searchFocusRequest == oldToken)
+44 |         let a = workspace.selectedTab!
+45 |         a.model.isArchiveOpen = true
+   |                 `- error: cannot assign to property: 'isArchiveOpen' is a get-only property
+46 |         a.openingURL = URL(fileURLWithPath:"/synthetic/Đề nghị.zip")
+47 |         try check("One archive has a visible tab",workspace.isTabBarVisible)
+
+Tests/CompactTabsChecks.swift:50:38: error: cannot assign to property: 'isArchiveOpen' is a get-only property
+48 |         try check("Find issues a fresh focus request",workspace.requestSearchFocus() && workspace.searchFocusRequest != oldToken)
+49 |         a.model.searchText = "de nghi"
+50 |         let b = ArchiveTab();b.model.isArchiveOpen = true;b.model.searchText = "bao cao"
+   |                                      `- error: cannot assign to property: 'isArchiveOpen' is a get-only property
+51 |         workspace.tabs.append(b);workspace.selectedID = b.id
+52 |         try check("Search query stays with its archive when switching tabs",a.model.searchText == "de nghi" && workspace.selectedTab?.model.searchText == "bao cao")

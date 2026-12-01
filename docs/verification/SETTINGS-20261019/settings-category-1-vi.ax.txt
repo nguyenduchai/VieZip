@@ -1,0 +1,41 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Duyệt tệp & tab Cài đặt Thay đổi chỉ áp dụng khi bấm Lưu.
+		3 nút Description: Chung, ID: settings.category.0
+		4 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		5 nút Description: Giao diện, ID: settings.category.2
+		6 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		7 nút Description: Giải nén, ID: settings.category.4
+		8 nút Description: Báo cáo, ID: settings.category.5
+		9 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 vùng cuộn
+			12 hình ảnh Description: Con Trỏ Hình Mũi Tên, ID: cursorarrow
+			13 text Bấm một lần Chọn và xem trước
+			14 hình ảnh Description: Mũi Tên Con Trỏ Với Chỉ Báo Bấm Hai Lần, ID: cursorarrow.click.2
+			15 text Bấm đúp Mở tệp bằng ứng dụng mặc định; vào thư mục
+			16 hình ảnh Description: Return, ID: return
+			17 text Phím Return Mở mục đang chọn Chuyển sang tab mới
+			18 nút chuyển đổi Description: Chuyển sang tab mới, Value: on, ID: settings.focusNew
+			19 text Tệp mở trực tiếp từ Finder luôn được đưa ra trước. Nhớ vị trí trong từng tab
+			20 nút chuyển đổi Description: Nhớ vị trí trong từng tab, Value: on, ID: settings.rememberFolder
+			21 text Giữ thư mục và vị trí cuộn khi chuyển tab. Vị trí tab mới
+			22 nút bật lên Description: Vị trí tab mới, Value: Cuối hàng tab, ID: settings.newTabPosition
+		23 liên kết Khôi phục mặc định…
+		24 nút Hủy
+		25 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	26 nút đóng
+	27 nút thu phóng (disabled)
+	28 text Cài đặt ZipBrowser
+29 menu bar
+	30 ZipBrowser
+	31 Tệp
+	32 Sửa
+	33 Xem
+	34 Điều hướng
+	35 Tệp nén
+	36 Cửa sổ
+	37 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

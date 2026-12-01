@@ -1,0 +1,73 @@
+ZipBrowser/ArchiveModel.swift:1107:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1098 |         }
+1099 |         preparingFileCount += 1
+1100 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1101 |             defer { self.preparingFileCount -= 1 }
+1102 |             do {
+     :
+1105 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1106 |                 TemporaryDocumentLease.protect(url, application:application)
+1107 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1108 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1109 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: Layout width 588, 1 tabs, selected 0: fits and selected visible
+PASS: Layout width 588, 4 tabs, selected 0: fits and selected visible
+PASS: Layout width 588, 4 tabs, selected 2: fits and selected visible
+PASS: Layout width 588, 4 tabs, selected 3: fits and selected visible
+PASS: Layout width 588, 12 tabs, selected 0: fits and selected visible
+PASS: Layout width 588, 12 tabs, selected 6: fits and selected visible
+PASS: Layout width 588, 12 tabs, selected 11: fits and selected visible
+PASS: Layout width 588, 120 tabs, selected 0: fits and selected visible
+PASS: Layout width 588, 120 tabs, selected 60: fits and selected visible
+PASS: Layout width 588, 120 tabs, selected 119: fits and selected visible
+PASS: Layout width 888, 1 tabs, selected 0: fits and selected visible
+PASS: Layout width 888, 4 tabs, selected 0: fits and selected visible
+PASS: Layout width 888, 4 tabs, selected 2: fits and selected visible
+PASS: Layout width 888, 4 tabs, selected 3: fits and selected visible
+PASS: Layout width 888, 12 tabs, selected 0: fits and selected visible
+PASS: Layout width 888, 12 tabs, selected 6: fits and selected visible
+PASS: Layout width 888, 12 tabs, selected 11: fits and selected visible
+PASS: Layout width 888, 120 tabs, selected 0: fits and selected visible
+PASS: Layout width 888, 120 tabs, selected 60: fits and selected visible
+PASS: Layout width 888, 120 tabs, selected 119: fits and selected visible
+PASS: Layout width 1128, 1 tabs, selected 0: fits and selected visible
+PASS: Layout width 1128, 4 tabs, selected 0: fits and selected visible
+PASS: Layout width 1128, 4 tabs, selected 2: fits and selected visible
+PASS: Layout width 1128, 4 tabs, selected 3: fits and selected visible
+PASS: Layout width 1128, 12 tabs, selected 0: fits and selected visible
+PASS: Layout width 1128, 12 tabs, selected 6: fits and selected visible
+PASS: Layout width 1128, 12 tabs, selected 11: fits and selected visible
+PASS: Layout width 1128, 120 tabs, selected 0: fits and selected visible
+PASS: Layout width 1128, 120 tabs, selected 60: fits and selected visible
+PASS: Layout width 1128, 120 tabs, selected 119: fits and selected visible
+PASS: Layout width 1488, 1 tabs, selected 0: fits and selected visible
+PASS: Layout width 1488, 4 tabs, selected 0: fits and selected visible
+PASS: Layout width 1488, 4 tabs, selected 2: fits and selected visible
+PASS: Layout width 1488, 4 tabs, selected 3: fits and selected visible
+PASS: Layout width 1488, 12 tabs, selected 0: fits and selected visible
+PASS: Layout width 1488, 12 tabs, selected 6: fits and selected visible
+PASS: Layout width 1488, 12 tabs, selected 11: fits and selected visible
+PASS: Layout width 1488, 120 tabs, selected 0: fits and selected visible
+PASS: Layout width 1488, 120 tabs, selected 60: fits and selected visible
+PASS: Layout width 1488, 120 tabs, selected 119: fits and selected visible
+PASS: Empty and zero-width layout has no indices or negative sizes
+PASS: Invalid selection clamps to available range
+PASS: Single title width is bounded without stretching short names
+PASS: Welcome cannot focus unavailable archive search
+PASS: One archive has a visible tab
+PASS: Find issues a fresh focus request
+PASS: Search query stays with its archive when switching tabs
+PASS: Clearing selected query preserves other tab query
+PASS: Modal dialog blocks search focus requests
+PASS: Busy archive blocks search focus requests
+PASS: Deferred tab snapshot retains identities and widths after live array shrinks
+PASS: Closing inactive tail tab keeps active UUID visible without stale positions
+PASS: Closing active tail selects surviving tab and rebuilds visible slots
+PASS: Closing other tabs leaves one stable slot
+ALL 54 COMPACT TAB CHECKS PASSED

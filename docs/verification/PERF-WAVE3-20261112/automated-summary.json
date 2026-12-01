@@ -1,0 +1,38 @@
+{
+ "status": "PASS",
+ "passCount": 452,
+ "failCount": 0,
+ "suites": {
+  "settings": 180,
+  "menu": 27,
+  "compact-tabs": 54,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 25,
+  "regression": 12
+ },
+ "uiStructure": "PASS 45/45 (ui-structure.log)",
+ "localization": "PASS (l10n/localization-results.json, 235 compiler-discovered UI keys, none missing)",
+ "newChecks": [
+  "In-memory extraction equals on-disk bytes for ZIP, ZIP64, 7Z, TAR (gz/bz2/xz) and RAR (28 files)",
+  "RAR open reuses the validation listing; equals a fresh lsar listing",
+  "File locator matches NFC/NFD per directory level; miss in a 3,000-file cache < 10 ms",
+  "Text decoding: UTF-8, UTF-16 BOM, Windows-1258; non-UTF-8 data with NUL rejected",
+  "Content search matches UTF-8 and Windows-1258 files; 3,000-file budget and folder scope unchanged",
+  "Thumbnail cache: JPEG for opaque, PNG for alpha; legacy PNG cache read; no access-date rewrite on recent reads; LRU touch after a day"
+ ],
+ "changes": [
+  "RAR: lsar listing from the open check is reused once (no second lsar run)",
+  "ArchiveFileLocator searches level by level instead of the whole cache tree",
+  "Thumbnail cache: batch eviction (64 stores / 16 MB), direct JPEG/PNG encoding, NSCache in RAM, no write on recent reads",
+  "Gallery thumbnails decoded from memory (no full-image disk write); TAR/7Z images of the folder extracted in one pass",
+  "Preview: images above 2048 px shown reduced with original logical size, full resolution loaded on zoom; PDF parsed once; Windows-1258 text",
+  "Drag to Finder: synchronous extraction only up to 2 MB, file promise above",
+  "Content search: candidate filtering after debounce and off the MainActor; sliding window of 8 files; shared text decoding"
+ ],
+ "benchmark": "benchmark-wave3.txt",
+ "runtimeSmokeTest": "Installed build 26 with default view Gallery: flat TGZ (150 images) extracted in one pass into the tab cache and 20 visible thumbnails stored as JPEG; flat ZIP produced 20 thumbnails with no tab cache directory (no disk extraction)",
+ "afterRun": "Only the build number changed after the test runs.",
+ "note": "Visual check not performed by Claude (computer-use access declined)."
+}

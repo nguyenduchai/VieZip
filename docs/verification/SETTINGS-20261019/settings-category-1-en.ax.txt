@@ -1,0 +1,41 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Settings Browsing & Tabs Changes take effect only when you save.
+		3 button Description: General, ID: settings.category.0
+		4 button Description: Browsing & Tabs, ID: settings.category.1
+		5 button Description: Appearance, ID: settings.category.2
+		6 button Description: Search & Preview, ID: settings.category.3
+		7 button Description: Extraction, ID: settings.category.4
+		8 button Description: Reports, ID: settings.category.5
+		9 button Description: Storage & Tools, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 scroll area
+			12 image Description: Cursor Arrow Pointer, ID: cursorarrow
+			13 text Single click Select and preview
+			14 image Description: Cursor Arrow With A Double-Click Indicator, ID: cursorarrow.click.2
+			15 text Double click Open files in the default app; enter folders
+			16 image Description: Return, ID: return
+			17 text Return key Open Selected Item Focus New Tabs
+			18 toggle button Description: Focus New Tabs, Value: on, ID: settings.focusNew
+			19 text Files opened directly from Finder always come to the front. Remember Each Tab's Location
+			20 toggle button Description: Remember Each Tab's Location, Value: on, ID: settings.rememberFolder
+			21 text Keep the folder and scroll position when switching tabs. New Tab Position
+			22 pop up button Description: New Tab Position, Value: At the End, ID: settings.newTabPosition
+		23 link Restore Defaults…
+		24 button Cancel
+		25 button (disabled) Description: Save Changes, ID: settings.save
+	26 close button
+	27 zoom button (disabled)
+	28 text ZipBrowser Settings
+29 menu bar
+	30 ZipBrowser
+	31 File
+	32 Edit
+	33 View
+	34 Go
+	35 Archive
+	36 Window
+	37 Help
+
+The focused UI element is 0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

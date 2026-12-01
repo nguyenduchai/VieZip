@@ -1,0 +1,59 @@
+{
+  "version": "1.1",
+  "build": "6",
+  "functionalStatus": "PASS",
+  "functionalCount": 9,
+  "cases": [
+    {
+      "id": "GUI-restore",
+      "name": "Phiên hiện có mở lại với tên thư mục Unicode đúng",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-20000",
+      "name": "ZIP 20.000 tệp/200 thư mục mở đầy đủ ở tab riêng",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-list",
+      "name": "Danh sách/cây của ZIP 20.000 tệp hiển thị tên Unicode đúng",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-search",
+      "name": "Tìm tai lieu 19999 trả đúng một tên tiếng Việt",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-preview",
+      "name": "Xem trước tệp 19999 hiển thị đúng tên và payload tổng hợp",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-4000",
+      "name": "ZIP 4.000 thư mục/4.000 tệp mở ở tab khác",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-4000-list",
+      "name": "Danh sách 4.000 thư mục hiển thị đúng qua screenshot, chuyển sang tab khác thành công",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-tab-state",
+      "name": "Chuyển về tab trước giữ tìm kiếm, lựa chọn và xem trước",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-cleanup",
+      "name": "Đóng phiên thử và khôi phục các tùy chọn phiên đã thay đổi bởi test",
+      "status": "PASS"
+    }
+  ],
+  "additionalProbe": {
+    "name": "Full accessibility-tree retrieval for 4,000-folder list",
+    "status": "PARTIAL",
+    "detail": "cua_repl getAXState timed out; screenshot confirmed rendered list and a subsequent tab switch succeeded. Not interpreted as an app-open timing."
+  },
+  "method": "Native macOS accessibility, screenshot and actual tab interaction through cua_repl. No private document content previewed or private screenshot bundled."
+}

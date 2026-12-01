@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "passCount": 439,
+  "failCount": 0,
+  "suites": {
+    "settings": 176,
+    "menu": 27,
+    "compact-tabs": 54,
+    "direct-open": 15,
+    "casework": 115,
+    "unicode": 24,
+    "open": 16,
+    "regression": 12
+  },
+  "localization": "PASS (l10n/localization-results.json, 233 compiler-discovered UI keys, none missing)",
+  "note": "Full run after the UI/menu tidy-up; only the build number changed afterwards. Visual check not performed by Claude (computer-use access declined)."
+}

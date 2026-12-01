@@ -1,0 +1,17 @@
+{
+  "automaticPASS": 209,
+  "automaticFAIL": 0,
+  "nativePASS": 26,
+  "nativeFAIL": 0,
+  "SKIP": [
+    {
+      "case": "Unicode thực tế archive 1",
+      "reason": "Nguồn không còn ở đường dẫn metadata đã lưu"
+    },
+    {
+      "case": "Unicode thực tế archive 2",
+      "reason": "Nguồn không còn ở đường dẫn metadata đã lưu"
+    }
+  ],
+  "sourceFingerprintVerification": "PASS"
+}

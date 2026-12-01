@@ -3,3 +3,5 @@ source-review/
 build/
 *.xcuserstate
 xcuserdata/
+__pycache__/
+*.py[cod]

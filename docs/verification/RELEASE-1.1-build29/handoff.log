@@ -1,0 +1,5 @@
+PASS app ZIP CRC, bundle bytes/modes and restored signature
+PASS source ZIP CRC and 746 files byte-for-byte
+PASS one official release; obsolete artifacts moved to Trash: 5
+431e9f4ba36b6719282fc22b801d0f869bfd0c87e102d0a0d11c5cc84a1acde1  VieZip-1.1-build29-macOS.zip
+6391b6bc6d7794132b0657e1dec864383d464fa7384317def474718b77ea2517  VieZip-1.1-build29-source.zip

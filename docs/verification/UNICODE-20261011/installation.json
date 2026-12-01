@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "5",
+  "path": "/Applications/ZipBrowser.app",
+  "backup": "/Users/admin/Library/Application Support/ZipBrowser/Backups/ZipBrowser-before-build5-20261011-185349.app",
+  "bundleBytesAndModes": "PASS",
+  "deepStrictSignature": "PASS",
+  "appBytes": 5051024,
+  "preferencesBackup": "private local backup created before UI tests"
+}

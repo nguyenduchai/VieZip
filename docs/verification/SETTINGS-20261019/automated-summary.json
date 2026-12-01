@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "passCount": 390,
+  "failCount": 0,
+  "casesBySuite": {
+    "casework": 115,
+    "compact-tabs": 54,
+    "direct-open": 15,
+    "menu": 27,
+    "open": 16,
+    "settings": 127,
+    "unicode": 24,
+    "regression": 12
+  },
+  "logs": "*-release.log; compiled against final source",
+  "freshFixtureSettingsRerun": {
+    "passCount": 127,
+    "countedAgain": false
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "officialApp": "/Applications/ZipBrowser.app",
+  "version": "1.1",
+  "build": "12",
+  "keptPackages": [
+    "ZipBrowser-1.1-build12-SHA256SUMS.txt",
+    "ZipBrowser-1.1-build12-macOS.zip",
+    "ZipBrowser-1.1-build12-source.zip"
+  ],
+  "candidates": [
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build11-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build11-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build11-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/DerivedData",
+      "kind": "dedicated-derived-data",
+      "appBundles": 2
+    }
+  ],
+  "skippedUnknownRoots": [],
+  "status": "PASS",
+  "movedCount": 4,
+  "movedAppBundles": 2,
+  "trashFolder": "/Users/admin/.Trash/ZipBrowser-old-releases-20261111-134757-634161",
+  "moved": [
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build11-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261111-134757-634161/001-ZipBrowser-1.1-build11-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build11-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261111-134757-634161/002-ZipBrowser-1.1-build11-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build11-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261111-134757-634161/003-ZipBrowser-1.1-build11-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/DerivedData",
+      "kind": "dedicated-derived-data",
+      "appBundles": 2,
+      "destination": "/Users/admin/.Trash/ZipBrowser-old-releases-20261111-134757-634161/004-DerivedData"
+    }
+  ]
+}

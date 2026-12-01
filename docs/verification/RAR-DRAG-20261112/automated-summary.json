@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "passCount": 439,
+  "failCount": 0,
+  "suites": {
+    "settings": 176,
+    "menu": 27,
+    "compact-tabs": 54,
+    "direct-open": 15,
+    "casework": 115,
+    "unicode": 24,
+    "open": 16,
+    "regression": 12
+  },
+  "note": "Full run after the RAR batch and drag changes; only the build number changed afterwards."
+}

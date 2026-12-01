@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "3",
+  "installed": "/Applications/ZipBrowser.app",
+  "backup": "/Users/admin/Library/Application Support/ZipBrowser/Backups/ZipBrowser-before-build3-20261010-131718.app",
+  "previousVersion": "1.0",
+  "previousBuild": "2",
+  "previousBytes": 4570432,
+  "installedBytes": 5053424,
+  "bundleMatchesRelease": true,
+  "signature": "ad hoc local; deep strict PASS",
+  "userPreferencesRestoredBeforeFinalSmoke": true,
+  "userPreferencesRestoredAfterFinalSmoke": true
+}

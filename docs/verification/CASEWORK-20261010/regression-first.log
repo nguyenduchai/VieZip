@@ -1,0 +1,23 @@
+ZipBrowser/CaseworkServices.swift:221:33: error: ambiguous use of 'addEntry(with:type:uncompressedSize:modificationDate:permissions:compressionMethod:bufferSize:progress:provider:)'
+219 |                 let values = try url.resourceValues(forKeys: [.isDirectoryKey, .contentModificationDateKey, .fileSizeKey])
+220 |                 if values.isDirectory == true {
+221 |                     try archive.addEntry(with: path, type: .directory, uncompressedSize: 0,
+    |                                 `- error: ambiguous use of 'addEntry(with:type:uncompressedSize:modificationDate:permissions:compressionMethod:bufferSize:progress:provider:)'
+222 |                                          modificationDate: values.contentModificationDate ?? Date(), provider: { _, _ in Data() })
+223 |                 } else {
+
+ZipBrowser/ZipFoundation/Archive+Writing.swift:119:17: note: found this candidate 
+117 |     ///   - provider: A closure that accepts a position and a chunk size. Returns a `Data` chunk.
+118 |     /// - Throws: An error if the source data is invalid or the receiver is not writable.
+119 |     public func addEntry(with path: String, type: Entry.EntryType, uncompressedSize: Int64,
+    |                 `- note: found this candidate 
+120 |                          modificationDate: Date = Date(), permissions: UInt16? = nil,
+121 |                          compressionMethod: CompressionMethod = .none, bufferSize: Int = defaultWriteChunkSize,
+
+ZipBrowser/ZipFoundation/Archive+WritingDeprecated.swift:34:10: note: found this candidate 
+32 |     @available(*, deprecated,
+33 |                 message: "Please use `Int64` for `uncompressedSize` and provider `position`. `Int` for `bufferSize`.")
+34 |     func addEntry(with path: String, type: Entry.EntryType, uncompressedSize: UInt32,
+   |          `- note: found this candidate 
+35 |                   modificationDate: Date = Date(), permissions: UInt16? = nil,
+36 |                   compressionMethod: CompressionMethod = .none, bufferSize: Int = defaultWriteChunkSize,

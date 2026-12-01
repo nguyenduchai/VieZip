@@ -1,0 +1,35 @@
+ZipBrowser/ArchiveModel.swift:864:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+855 |         }
+856 |         preparingFileCount += 1
+857 |         Task { @MainActor in
+    |              |- note: 'self' implicitly strongly captured here
+    |              `- note: add 'self' as a capture list item to silence
+858 |             defer { self.preparingFileCount -= 1 }
+859 |             do {
+    :
+862 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+863 |                 TemporaryDocumentLease.protect(url, application:application)
+864 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+    |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                                                   `- note: explicitly assign the capture list item to silence
+865 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+866 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: Prepared index retains Unicode and infers parents of nested empty directories
+PASS: Prepared visible/full trees respect hidden ancestors and toggling
+PASS: Prepared search index finds decomposed Vietnamese names
+PASS: Reopen reuses complete prepared entries/tree without changing behavior
+PASS: Symlink aliases use the same source fingerprint
+PASS: Same-size content change with restored mtime invalidates the cached listing
+PASS: Fingerprint mismatch prevents publishing a stale cache snapshot
+PASS: Refresh explicitly rebuilds the source snapshot
+PASS: Cancelled index preparation stops without publishing a snapshot
+PASS: Rapid open replacement keeps the latest requested archive
+PASS: 20,000-entry preparation keeps MainActor tick gap below 250 ms
+PASS: Prepared cache stays within the entry/directory budget
+PASS: Five-archive cache evicts the least recently used snapshot
+PASS: Maximum ZIP comment and embedded false footer signature retain all entries
+PASS: Truncated ZIP footer/comment is rejected rather than silently opened
+PASS: Opening, searching, refresh and caching preserve source archive bytes
+ALL 16 OPEN OPTIMIZATION CHECKS PASSED

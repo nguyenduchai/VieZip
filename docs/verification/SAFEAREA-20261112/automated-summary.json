@@ -1,0 +1,33 @@
+{
+ "status": "PASS",
+ "passCount": 439,
+ "failCount": 0,
+ "suites": {
+  "settings": 176,
+  "menu": 27,
+  "compact-tabs": 54,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 16,
+  "regression": 12
+ },
+ "uiStructure": "PASS 45/45 (scripts/check-ui-structure.py, ui-structure.log); self-test re-introduced 9 past defects in a scratch copy and all 9 were caught",
+ "localization": "PASS (l10n/localization-results.json, 234 compiler-discovered UI keys, none missing)",
+ "newChecks": [
+  "W5 split view is the window root",
+  "W6 tab strip is a top safeAreaBar of the content column",
+  "W7 bars use safeAreaBar, not safeAreaInset",
+  "T5 collapse buttons are plain Buttons, not Toggles",
+  "F1 every .focusable() disables the focus ring",
+  "T2 widened: no scrollEdgeEffectStyle override anywhere"
+ ],
+ "changes": [
+  "Tab strip moved from above the split view into the detail column as .safeAreaBar(edge: .top) so the first row is no longer inset/blurred",
+  "Bottom path bar and Settings version label use safeAreaBar",
+  "Preview control changed from Toggle to a plain Button with accessibilityValue (Shown/Hidden)",
+  "focusEffectDisabled after focusable on column list and results table"
+ ],
+ "afterRun": "Only the build number changed after this run.",
+ "note": "Visual check not performed by Claude (computer-use access declined)."
+}

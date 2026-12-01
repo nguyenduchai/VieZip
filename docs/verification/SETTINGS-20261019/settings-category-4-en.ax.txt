@@ -1,0 +1,41 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Settings Extraction Changes take effect only when you save.
+		3 button Description: General, ID: settings.category.0
+		4 button Description: Browsing & Tabs, ID: settings.category.1
+		5 button Description: Appearance, ID: settings.category.2
+		6 button Description: Search & Preview, ID: settings.category.3
+		7 button Description: Extraction, ID: settings.category.4
+		8 button Description: Reports, ID: settings.category.5
+		9 button Description: Storage & Tools, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 scroll area
+			12 text Default Destination
+			13 pop up button Description: Default Destination, Value: Ask Every Time, ID: settings.destination
+			14 text Create Enclosing Folder
+			15 toggle button Description: Create Enclosing Folder, Value: on, ID: settings.enclosing
+			16 text Name Conflicts
+			17 pop up button Description: Name Conflicts, Value: Ask Before Replacing, ID: settings.conflict
+			18 text Reveal Results in Finder
+			19 toggle button Description: Reveal Results in Finder, Value: on, ID: settings.reveal
+			20 text Reveal results in Finder when finished. Preserve Modification Dates
+			21 toggle button Description: Preserve Modification Dates, Value: on, ID: settings.preserveDates
+			22 text When the archive format supplies dates. The source archive is always preserved. Size and CRC are checked when supported by the format.
+		23 link Restore Defaults…
+		24 button Cancel
+		25 button (disabled) Description: Save Changes, ID: settings.save
+	26 close button
+	27 zoom button (disabled)
+	28 text ZipBrowser Settings
+29 menu bar
+	30 ZipBrowser
+	31 File
+	32 Edit
+	33 View
+	34 Go
+	35 Archive
+	36 Window
+	37 Help
+
+The focused UI element is 0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

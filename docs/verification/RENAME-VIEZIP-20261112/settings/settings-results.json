@@ -1,0 +1,738 @@
+[
+  {
+    "case" : "All 44 approved controls have unique stable identifiers",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Exactly six new options are distinguished in the settings schema",
+    "status" : "PASS"
+  },
+  {
+    "case" : "All seven categories contain real persisted controls",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Editing and cancelling a draft writes no preferences",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Reset current category preserves language and unrelated draft values",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Reset all returns a clean complete draft",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen language=system",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen language=vi",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen language=en",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen restore=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen restore=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen restoreLimit=5",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen restoreLimit=10",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen restoreLimit=20",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen startup=last",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen startup=picker",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen recents=5",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen recents=10",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen recents=20",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen recents=30",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen recordRecent=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen recordRecent=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen focusNew=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen focusNew=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen rememberFolder=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen rememberFolder=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen newTabPosition=end",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen newTabPosition=after",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen confirmCloseMany=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen confirmCloseMany=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen confirmExecutable=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen confirmExecutable=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen theme=system",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen theme=light",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen theme=dark",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen view=Danh sách",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen view=Cột",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen view=Lưới",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen density=comfortable",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen density=compact",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen font=12",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen font=13",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen font=14",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen font=15",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen hidden=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen hidden=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen hideMac=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen hideMac=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen hideOffice=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen hideOffice=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen accent=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen accent=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen searchScope=archive",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen searchScope=folder",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen content=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen content=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen preview=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen preview=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen wrap=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen wrap=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen maxText=1",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen maxText=2",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen maxText=5",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen maxText=10",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen previewFont=12",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen previewFont=13",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen previewFont=14",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen previewFont=16",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen thumb=small",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen thumb=medium",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen thumb=large",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen imageBG=auto",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen imageBG=white",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen imageBG=black",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen destination=ask",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen destination=beside",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen destination=last",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen enclosing=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen enclosing=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen conflict=ask",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen conflict=keepBoth",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen conflict=skip",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reveal=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reveal=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen preserveDates=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen preserveDates=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen largeExtract=1",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen largeExtract=5",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen largeExtract=10",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen largeExtract=off",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen notifyDone=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen notifyDone=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reportFormat=csv",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reportFormat=txt",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reportScope=all",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reportScope=selected",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen archiveHash=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen archiveHash=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen fileHashes=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen fileHashes=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reportDates=iso",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen reportDates=locale",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen rememberExport=true",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen rememberExport=false",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen tempDays=1",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen tempDays=3",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen tempDays=7",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen tempBudget=1",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen tempBudget=2",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen tempBudget=4",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen thumbBudget=128",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen thumbBudget=256",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen thumbBudget=512",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen toolSearch=auto",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Persist and reopen toolSearch=custom",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Disabling history keeps old entries and records no new path",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Enabled history deduplicates and respects the saved count",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Malformed values cannot escape approved bounds",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Legacy destination, view and preview font migrate without losing meaning",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Explicit report defaults replace stale remembered choices",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Fixture opens with all raw entries retained",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Default filters hide macOS and Office entries from browsing",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Show hidden alone does not override metadata hiding",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Independent display filters reveal retained originals",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Accent-insensitive filename search finds Vietnamese",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Accent-sensitive filename search rejects unaccented query",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Accent-sensitive search still accepts the correct Unicode",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Single selection keeps current folder and enables Open",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Folder opening and Back retain navigation history",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Restore applies the cap after rejecting missing directories and duplicate archives",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Restore cap remains idempotent",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Finder explicit opening bypasses the restoration cap",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Disabled session restore still opens no saved archives",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Restored or explicit archive batch finishes reading all tabs",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Restored or explicit archive batch finishes reading all tabs",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Cancel closing multiple tabs leaves every tab and saved session unchanged",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Confirm closing other tabs preserves the requested active tab",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Closing fewer than three tabs does not prompt",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Disabling multiple-tab confirmation bypasses only that prompt",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Quit confirmation threshold includes three tabs but excludes two",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Cancelling executable opening refuses launch",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Explicit approval permits the guarded opening",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Normal Unicode documents open without executable prompts",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Executable detection includes script-without-extension without a known suffix",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Executable detection includes native-binary without a known suffix",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Executable detection includes windows.bin without a known suffix",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Executable detection includes linux.bin without a known suffix",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Executable prompt preference can be disabled without affecting document opens",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Large extraction warning uses a strict decimal GB threshold",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Directory metadata does not inflate extraction estimates",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Overflow in declared archive sizes saturates safely",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Disabled large extraction warning ignores even large declared sizes",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Saved 5 GB threshold differs from 1 GB",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Selected extraction estimates only the expanded selection",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Completion notifications are gated while the app is active",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Completion notifications are enabled for background completion",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Disabling notifications suppresses foreground and background delivery",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Settings search matches Vietnamese without accents",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Settings search accepts English labels in Vietnamese UI",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Settings search rejects missing terms and supports combined keywords",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Preserve date uses archive metadata",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Disabling preserve dates assigns extraction time",
+    "status" : "PASS"
+  },
+  {
+    "case" : "ISO report dates are explicit and UTF-8 safe",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Locale date option changes rendered timestamps",
+    "status" : "PASS"
+  },
+  {
+    "case" : "A live document lease protects its cache tree",
+    "status" : "PASS"
+  },
+  {
+    "case" : "A dead process cannot retain an expired cache lease",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Cleanup keeps live documents and unrelated files",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Cleanup removes only expired app-owned files",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Cleanup also removes expired files left by the ZipBrowser name",
+    "status" : "PASS"
+  },
+  {
+    "case" : "A live ZipBrowser-era lease still protects its cache",
+    "status" : "PASS"
+  },
+  {
+    "case" : "ZipBrowser settings migrate without overwriting VieZip values",
+    "status" : "PASS"
+  },
+  {
+    "case" : "ZipBrowser settings migrate only once",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Thumbnail budget evicts least-recently-used files first",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Opaque thumbnails are stored as JPEG and transparent ones as PNG",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Thumbnails cached as PNG by earlier builds are read from disk at their stored size",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Recent thumbnail reads do not rewrite the access date",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Thumbnails unused for over a day are touched for LRU eviction",
+    "status" : "PASS"
+  },
+  {
+    "case" : "New tabs honor background focus and insertion position",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Opening an existing tab still focuses it",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Finder opening takes focus even when new tabs normally stay in background",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Office lock filenames are valid literal archive paths",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Home-style paths remain rejected",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Extract All keeps hidden macOS and Office bytes despite browser filters",
+    "status" : "PASS"
+  },
+  {
+    "case" : "Read, search and extraction preserve exact source bytes",
+    "status" : "PASS"
+  }
+]

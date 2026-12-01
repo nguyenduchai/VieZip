@@ -1,0 +1,114 @@
+{
+  "cases" : [
+    {
+      "case" : "Empty workspace hides tab strip and uses app title",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Empty workspace enables Open and Create",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Empty workspace disables archive-only commands",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Open request accepted without a visible tab strip",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Repeated shortcut cannot queue a second dialog",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Request delivered exactly once to selected tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Presented dialog disables every menu action and tab close",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Loading file uses filename title and hides single tab",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Loading disables archive actions but permits another Open",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Loaded archive enables core tools and extract all",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Selection extraction disabled before selection",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Stale selection cannot enable extraction",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Valid Unicode selection enables extraction",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Result export disabled until extraction has a report",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Result export enabled for completed report",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Columns hides redundant sidebar command",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Search in columns makes sidebar available",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Two archives show tab strip and neutral window title",
+      "status" : "PASS"
+    },
+    {
+      "case" : "New tab has independent selection and operation report",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Selected tab accepts command",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Wrong tab cannot take command",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Tab switch cancels stale queued command",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Returning tab retains view, selection and report",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Busy state is revalidated when command is consumed",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Closing command owner clears pending action and hides tab strip",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Last file close returns to clean welcome workspace",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Menu operations preserve source bytes",
+      "status" : "PASS"
+    }
+  ],
+  "count" : 27,
+  "status" : "PASS"
+}

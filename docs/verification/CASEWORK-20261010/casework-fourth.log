@@ -1,0 +1,101 @@
+PASS H01: SHA-256 known abc vector
+PASS H02: SHA-256 empty file vector
+PASS H03: Hash compare uppercase and outer whitespace
+PASS H04: Hash mismatch
+PASS H05: Reject invalid hash 1
+PASS H06: Reject invalid hash 2
+PASS H07: Reject invalid hash 3
+PASS H08: Reject invalid hash 4
+PASS H09: Missing hash input
+PASS H10: Reject directory hash
+PASS H11: Reject symlink hash
+PASS H12: Cancel streaming SHA-256
+PASS H13: Large SHA-256 agrees with system shasum
+PASS V-stored.zip: Native integrity test stored.zip
+PASS V-deflate.zip: Native integrity test deflate.zip
+PASS V-empty.zip: Native integrity test empty.zip
+PASS V-zip64-entry.zip: Native integrity test zip64-entry.zip
+PASS V-zip64-stored.zip: Native integrity test zip64-stored.zip
+PASS V-corrupt.zip: Reject corrupted or invalid archive corrupt.zip
+PASS V-truncated.zip: Reject corrupted or invalid archive truncated.zip
+PASS V-not-archive.zip: Reject corrupted or invalid archive not-archive.zip
+PASS V-cancel: Cancel native integrity stream
+PASS E-stored.zip: Full extraction bytes, Unicode, metadata, empty directory and retention stored.zip
+PASS E-deflate.zip: Full extraction bytes, Unicode, metadata, empty directory and retention deflate.zip
+PASS E-payload.tar: Full extraction bytes, Unicode, metadata, empty directory and retention payload.tar
+PASS E-payload.tgz: Full extraction bytes, Unicode, metadata, empty directory and retention payload.tgz
+PASS E-payload.tar.bz2: Full extraction bytes, Unicode, metadata, empty directory and retention payload.tar.bz2
+PASS E-payload.tar.xz: Full extraction bytes, Unicode, metadata, empty directory and retention payload.tar.xz
+PASS E-payload.7z: Full extraction bytes, Unicode, metadata, empty directory and retention payload.7z
+PASS P-"../escape": Reject unsafe path "../escape"
+PASS P-"/absolute": Reject unsafe path "/absolute"
+PASS P-"a/../escape": Reject unsafe path "a/../escape"
+PASS P-"a/./b": Reject unsafe path "a/./b"
+PASS P-"a//b": Reject unsafe path "a//b"
+PASS P-"~home": Reject unsafe path "~home"
+PASS P-"a\0b": Reject unsafe path "a\0b"
+PASS P-"": Reject unsafe path ""
+PASS E-reject-traversal.zip: Reject unsafe or ambiguous source before writing traversal.zip
+PASS E-reject-absolute.zip: Reject unsafe or ambiguous source before writing absolute.zip
+PASS E-reject-symlink.zip: Reject unsafe or ambiguous source before writing symlink.zip
+PASS E-reject-unsafe.tar: Reject unsafe or ambiguous source before writing unsafe.tar
+PASS E-reject-link.tar: Reject unsafe or ambiguous source before writing link.tar
+PASS E-reject-duplicate.zip: Reject unsafe or ambiguous source before writing duplicate.zip
+PASS E-crc-replace: Corrupt entry cannot replace existing destination
+PASS E-large-cancel: Cancel during large entry; no partial file committed
+PASS E-space-injected: Injected disk-full error preserves source and records failure
+PASS E-source-target: Extraction cannot replace source archive
+PASS E-finder: Finder quick extraction keeps hidden/metadata files
+PASS E-partial-report: Failure after completed items preserves accurate report
+PASS A-list-aes.zip: Encrypted ZIP listing includes all files without decrypting aes.zip
+PASS A-extract-aes.zip: Correct password, Unicode and literal wildcard names aes.zip
+PASS A-wrong-aes.zip: Wrong password preserves existing output aes.zip
+PASS A-empty-aes.zip: Missing password fails promptly aes.zip
+PASS A-test-aes.zip: Encrypted archive integrity test aes.zip
+PASS A-test-wrong-aes.zip: Integrity rejects wrong password aes.zip
+PASS A-list-legacy.zip: Encrypted ZIP listing includes all files without decrypting legacy.zip
+PASS A-extract-legacy.zip: Correct password, Unicode and literal wildcard names legacy.zip
+PASS A-wrong-legacy.zip: Wrong password preserves existing output legacy.zip
+PASS A-empty-legacy.zip: Missing password fails promptly legacy.zip
+PASS A-test-legacy.zip: Encrypted archive integrity test legacy.zip
+PASS A-test-wrong-legacy.zip: Integrity rejects wrong password legacy.zip
+PASS A-list-zip64-aes.zip: Encrypted ZIP listing includes all files without decrypting zip64-aes.zip
+PASS A-extract-zip64-aes.zip: Correct password, Unicode and literal wildcard names zip64-aes.zip
+PASS A-wrong-zip64-aes.zip: Wrong password preserves existing output zip64-aes.zip
+PASS A-empty-zip64-aes.zip: Missing password fails promptly zip64-aes.zip
+PASS A-test-zip64-aes.zip: Encrypted archive integrity test zip64-aes.zip
+PASS A-test-wrong-zip64-aes.zip: Integrity rejects wrong password zip64-aes.zip
+PASS R-test_read_format_rar5_multiple_files.rar: RAR5 normal/solid extraction and independent hash test_read_format_rar5_multiple_files.rar
+PASS R-test_read_format_rar5_multiple_files_solid.rar: RAR5 normal/solid extraction and independent hash test_read_format_rar5_multiple_files_solid.rar
+PASS L-payload.tar: Metadata listing creates no extracted cache payload.tar
+PASS L-payload.7z: Metadata listing creates no extracted cache payload.7z
+PASS L-invalid: Invalid TAR rejected without cache
+PASS C-plain: Create new plain ZIP, verify and compare all inputs
+PASS C-aes: Create new AES-256 ZIP, verify and compare all inputs
+PASS C-existing: Creation never overwrites existing ZIP
+PASS C-source: Creation cannot overwrite input archive
+PASS C-protected: Creation cannot target an opened source archive
+PASS C-inside: Reject output inside selected source folder
+PASS C-duplicate: Reject ambiguous source root names instead of silently skipping
+PASS C-missing: Missing creation input fails without publishing output
+PASS C-link: Reject symlink input
+PASS C-empty: Reject empty input selection
+PASS C-password-"": Reject invalid AES password
+PASS C-password-"line\nbreak": Reject invalid AES password
+PASS C-password-"nul\0byte": Reject invalid AES password
+PASS C-cancel: Cancelled creation leaves no published ZIP or staging
+PASS C-inflight-cancel: Cancel streaming compression
+PASS M-csv: CSV quotes Vietnamese commas quotes and embedded newlines
+PASS M-txt: TXT report includes paths outcomes timezone and version
+PASS M-output-hashes: Output hashes match independently expected bytes
+PASS M-kept-names: Report records original path and renamed destination
+PASS M-skipped: Report records skipped files without claiming full success
+PASS M-protect: Report export cannot overwrite archive source
+PASS M-existing: Report export never overwrites existing document
+PASS M-no-secret: Report contains no password field or fixture password
+PASS M-cancel-hashes: Report hashing cancellation is propagated
+PASS T-child-cancel: Cancellation terminates child process promptly
+PASS T-no-deadlock: External command output larger than pipe buffer
+PASS U-vietnamese: Vietnamese name search folding includes Đ and decomposed accents
+PASS U-source-retained: All received fixture archives still match baseline payload hashes
+RESULT: 100 PASS / 0 FAIL / 100 CASES

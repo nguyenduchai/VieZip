@@ -1,0 +1,27 @@
+{
+  "columns": {
+    "before": 0.3896931094383324,
+    "after": 0.3896931094383324,
+    "status": "PASS"
+  },
+  "list": {
+    "before": [
+      "thanh cuộn (settable, float) 0",
+      "thanh cuộn (settable, float) 0.402393844400114"
+    ],
+    "after": [
+      "thanh cuộn (settable, float) 0",
+      "thanh cuộn (settable, float) 0.402393844400114"
+    ],
+    "status": "PASS"
+  },
+  "gallery": {
+    "before": [
+      "thanh cuộn (settable, float) 0.1631050017327019"
+    ],
+    "after": [
+      "thanh cuộn (settable, float) 0.1631050017327019"
+    ],
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "catalogKeysPerLanguage": 534,
+  "compilerDiscoveredKeys": 240,
+  "missingVietnameseUIKeys": [],
+  "interpolationContracts": "PASS",
+  "errors": [],
+  "scope": "Compiler-extracted UI strings and catalog contracts; native screenshots separately verify rendered language."
+}

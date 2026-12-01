@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "5",
+  "method": "Native macOS accessibility and screenshot verification through cua_repl",
+  "count": 7,
+  "cases": [
+    {
+      "id": "GUI-actual",
+      "name": "ZIP được báo lỗi: tên thư mục và tên tệp bên trong hiển thị đúng ở Cột và thanh đường dẫn",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-columns",
+      "name": "ZIP thử NFD thiếu cờ UTF-8: tên tiếng Việt hiển thị đúng ở Cột và thanh đường dẫn",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-list",
+      "name": "Danh sách và cây thư mục giữ đúng tên Unicode của ZIP thử",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-grid",
+      "name": "Lưới giữ đúng tên Unicode của ZIP thử",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-search",
+      "name": "Tìm quyet dinh kiem tra trả đúng một tệp Quyết định kiểm tra.txt",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-preview",
+      "name": "Chọn tệp có tên NFD: tiêu đề đúng và nội dung Unicode fixture payload hiển thị",
+      "status": "PASS"
+    },
+    {
+      "id": "GUI-cleanup",
+      "name": "Đóng phiên thử và khôi phục danh sách tab, tệp gần đây cùng trạng thái hộp mở tệp",
+      "status": "PASS"
+    }
+  ],
+  "note": "Actual document contents were not previewed; synthetic text used for preview. No screenshot containing private case filenames is bundled."
+}

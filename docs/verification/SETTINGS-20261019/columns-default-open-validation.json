@@ -1,0 +1,10 @@
+[
+  {
+    "status": "PASS",
+    "case": "Final Columns double-click opens an unselected file using default application",
+    "target": "Hello.txt",
+    "receiverPID": 82996,
+    "receiverProcess": "/Applications/Sublime Text.app/Contents/MacOS/sublime_text",
+    "cachedFileSHA256": "141b5aebddac5f754b60cb9576a5de4e9ba01b62cd70d75538168dc364e380cf"
+  }
+]

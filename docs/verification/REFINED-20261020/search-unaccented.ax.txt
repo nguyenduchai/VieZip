@@ -1,0 +1,37 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Tìm trong cài đặt Tìm theo tên chức năng bằng Việt hoặc Anh. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Value: giai nen lon, Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Xóa tìm kiếm, ID: xmark.circle.fill
+		7 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		8 nút Description: Giao diện, ID: settings.category.2
+		9 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		10 text Tác vụ
+		11 nút Description: Giải nén, ID: settings.category.4
+		12 nút Description: Báo cáo, ID: settings.category.5
+		13 text Hệ thống
+		14 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		15 text 1.1 · Build 10
+		16 vùng cuộn
+			17 text 1 tùy chọn phù hợp
+			18 nút Description: Cảnh báo giải nén lớn, Giải nén, Mới, ID: settings.result.largeExtract
+		19 liên kết (disabled) Khôi phục nhóm…
+		20 nút Hủy
+		21 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	22 nút đóng
+	23 nút thu phóng (disabled)
+	24 text Cài đặt ZipBrowser
+25 menu bar
+	26 ZipBrowser
+	27 Tệp
+	28 Sửa
+	29 Xem
+	30 Điều hướng
+	31 Tệp nén
+	32 Cửa sổ
+	33 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Value: giai nen lon, Placeholder: Tìm trong cài đặt…, ID: settings.search

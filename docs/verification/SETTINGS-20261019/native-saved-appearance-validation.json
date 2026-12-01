@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "savedAppearance": {
+    "theme": "dark",
+    "density": "compact",
+    "font": 14.0
+  },
+  "inputMethod": "Changed through native Settings and Save during QA"
+}

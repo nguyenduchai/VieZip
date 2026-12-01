@@ -1,0 +1,51 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Settings Storage & Tools Changes take effect only when you save.
+		3 button Description: General, ID: settings.category.0
+		4 button Description: Browsing & Tabs, ID: settings.category.1
+		5 button Description: Appearance, ID: settings.category.2
+		6 button Description: Search & Preview, ID: settings.category.3
+		7 button Description: Extraction, ID: settings.category.4
+		8 button Description: Reports, ID: settings.category.5
+		9 button Description: Storage & Tools, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 scroll area Secondary Actions: Scroll Up, Scroll Down
+			12 text Keep Temporary Files For Skip documents still open in another application.
+			13 pop up button Description: Keep Temporary Files For, Value: 7 Days, ID: settings.tempDays
+			14 text Temporary Files Limit
+			15 pop up button Description: Temporary Files Limit, Value: 2 GB, ID: settings.tempBudget
+			16 text Thumbnail Cache Limit
+			17 pop up button Description: Thumbnail Cache Limit, Value: 512 MB, ID: settings.thumbBudget
+			18 disclosure triangle Description: Advanced, Value: on
+			19 text External Tool Discovery Tools are never downloaded or installed automatically.
+			20 pop up button Description: External Tool Discovery, Value: Automatic, ID: settings.toolSearch
+			21 text No tools folder selected
+				22 text No tools folder selected
+			23 button Choose Tools Folder…
+			24 text Available Tools lsar /opt/homebrew/bin/lsar unar /opt/homebrew/bin/unar 7zz /opt/homebrew/bin/7zz 7z Not found
+			25 button Clean Unused Temporary Files
+			26 button Clear Thumbnail Cache
+			27 scroll bar (settable, float) 0
+				28 value indicator (settable, float) 0
+				29 increment arrow button
+				30 decrement arrow button
+				31 increment page button
+				32 decrement page button
+		33 link Restore Defaults…
+		34 button Cancel
+		35 button (disabled) Description: Save Changes, ID: settings.save
+	36 close button
+	37 zoom button (disabled)
+	38 text ZipBrowser Settings
+39 menu bar
+	40 ZipBrowser
+	41 File
+	42 Edit
+	43 View
+	44 Go
+	45 Archive
+	46 Window
+	47 Help
+
+The focused UI element is 0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

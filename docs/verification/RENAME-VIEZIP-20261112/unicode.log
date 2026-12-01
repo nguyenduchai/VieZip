@@ -1,0 +1,44 @@
+Prepared 22 controlled ZIP encoding fixtures
+VieZip/ArchiveModel.swift:1224:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1215 |         }
+1216 |         preparingFileCount += 1
+1217 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1218 |             defer { self.preparingFileCount -= 1 }
+1219 |             do {
+     :
+1222 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1223 |                 TemporaryDocumentLease.protect(url, application:application)
+1224 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1225 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1226 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: central-invalid-local-valid.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: cp437.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-empty-name.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-invalid-utf8.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-short.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-truncated.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-wrong-crc.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-wrong-version.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: extra-zero-length.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: macos-vietnamese.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: malformed-before-valid.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: mixed-encodings.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: unicode-extra-both.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: unicode-extra-central.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: unicode-extra-local.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: utf8-NFC-flagged.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: utf8-NFC-unflagged.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: utf8-NFD-flagged.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: utf8-NFD-unflagged.zip: exact names, lookup, selected/full extraction, bytes and unchanged source
+PASS: Encryption metadata scan uses the same UTF-8, CP437 and Unicode-extra decoder
+PASS: Unicode Path extra field cannot bypass path traversal protection
+PASS: Explicit invalid UTF-8 is rejected without silently omitting a name
+PASS: Vietnamese search without accents matches decomposed names
+PASS: CSV and TXT exports retain the corrected Vietnamese names
+ALL 24 UNICODE CHECKS PASSED

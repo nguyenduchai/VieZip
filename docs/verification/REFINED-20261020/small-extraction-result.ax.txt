@@ -1,0 +1,19 @@
+Window: "Unknown", App: ZipBrowser.
+0 sheet Description: alert, Secondary Actions: Raise
+	1 text Extraction Result Completed: 85 items extracted; 0 skipped.
+
+Destination: /Users/admin/Library/Application Support/ZipBrowser/QAFixtures/refined-20261020/QA-4-Hồ-sơ
+
+The source file is preserved. Use Archive → Export Extraction Result to save a report.
+	2 button Description: OK, ID: action-button-1
+3 menu bar
+	4 ZipBrowser
+	5 File
+	6 Edit
+	7 View
+	8 Go
+	9 Archive
+	10 Window
+	11 Help
+
+The focused UI element is 0 sheet Description: alert, Secondary Actions: Raise

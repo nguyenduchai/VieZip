@@ -1,0 +1,37 @@
+[
+  {
+    "suite": "compact-tabs",
+    "status": "FAIL",
+    "exitCode": 1
+  },
+  {
+    "suite": "menu",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "suite": "regression",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "suite": "direct-open",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "suite": "casework",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "suite": "unicode",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "suite": "performance",
+    "status": "PASS",
+    "exitCode": 0
+  }
+]

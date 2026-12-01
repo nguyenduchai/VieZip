@@ -1,0 +1,66 @@
+ZipBrowser/ArchiveModel.swift:1224:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1215 |         }
+1216 |         preparingFileCount += 1
+1217 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1218 |             defer { self.preparingFileCount -= 1 }
+1219 |             do {
+     :
+1222 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1223 |                 TemporaryDocumentLease.protect(url, application:application)
+1224 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1225 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1226 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: Tab strip width 0, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 0, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 0, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 0, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 0, 120 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 300, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 300, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 300, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 300, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 300, 120 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 720, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 720, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 720, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 720, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 720, 120 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 888, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 888, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 888, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 888, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 888, 120 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1240, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1240, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1240, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1240, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1240, 120 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1488, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1488, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1488, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1488, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 1488, 120 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 2400, 1 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 2400, 2 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 2400, 4 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 2400, 12 tabs: widths bounded, overflow only when needed
+PASS: Tab strip width 2400, 120 tabs: widths bounded, overflow only when needed
+PASS: One tab is capped at the maximum width; many tabs scroll at the minimum width
+PASS: Invalid width or count never yields negative or non-finite sizes
+PASS: Welcome cannot focus unavailable archive search
+PASS: One archive has a visible tab
+PASS: Find issues a fresh focus request
+PASS: Search query stays with its archive when switching tabs
+PASS: Clearing selected query preserves other tab query
+PASS: Modal dialog blocks search focus requests
+PASS: Busy archive blocks search focus requests
+PASS: Closing an inactive tab keeps the active tab selected
+PASS: Closing the active last tab selects the surviving neighbour
+PASS: Closing other tabs leaves exactly the kept tab
+ALL 47 COMPACT TAB CHECKS PASSED

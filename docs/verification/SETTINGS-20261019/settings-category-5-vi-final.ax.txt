@@ -1,0 +1,43 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Báo cáo Cài đặt Thay đổi chỉ áp dụng khi bấm Lưu.
+		3 nút Description: Chung, ID: settings.category.0
+		4 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		5 nút Description: Giao diện, ID: settings.category.2
+		6 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		7 nút Description: Giải nén, ID: settings.category.4
+		8 nút Description: Báo cáo, ID: settings.category.5
+		9 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 vùng cuộn
+			12 text Định dạng mặc định
+			13 nút bật lên Description: Định dạng mặc định, Value: CSV, ID: settings.reportFormat
+			14 text Phạm vi danh mục
+			15 nút bật lên Description: Phạm vi danh mục, Value: Toàn bộ danh mục, ID: settings.reportScope
+			16 text Kèm SHA-256 tệp nguồn
+			17 nút chuyển đổi Description: Kèm SHA-256 tệp nguồn, Value: on, ID: settings.archiveHash
+			18 text Kèm SHA-256 tệp đã giải nén
+			19 nút chuyển đổi Description: Kèm SHA-256 tệp đã giải nén, Value: off, ID: settings.fileHashes
+			20 text Chỉ áp dụng cho báo cáo kết quả giải nén. Định dạng ngày giờ
+			21 nút bật lên Description: Định dạng ngày giờ, Value: ISO 8601, ID: settings.reportDates
+			22 text Nhớ lựa chọn xuất gần nhất
+			23 nút chuyển đổi Description: Nhớ lựa chọn xuất gần nhất, Value: on, ID: settings.rememberExport
+			24 text Báo cáo luôn dùng UTF-8, hỗ trợ tên tiếng Việt.
+		25 liên kết Khôi phục mặc định…
+		26 nút Hủy
+		27 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	28 nút đóng
+	29 nút thu phóng (disabled)
+	30 text Cài đặt ZipBrowser
+31 menu bar
+	32 ZipBrowser
+	33 Tệp
+	34 Sửa
+	35 Xem
+	36 Điều hướng
+	37 Tệp nén
+	38 Cửa sổ
+	39 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

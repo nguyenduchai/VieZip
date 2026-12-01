@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "31",
+  "appPackage": "/Users/admin/Documents/Phan_Mem/VieZip/build/VieZip-1.1-build31-macOS.zip",
+  "sourcePackage": "/Users/admin/Documents/Phan_Mem/VieZip/build/VieZip-1.1-build31-source.zip",
+  "appArchitecture": "arm64",
+  "appCRC": "PASS",
+  "appRestoredBundleBytesAndModes": "PASS",
+  "appRestoredDeepStrictSignature": "PASS",
+  "sourceCRC": "PASS",
+  "sourceFileBytes": "PASS",
+  "sourceFilesExcludingThisRecord": 780,
+  "sourceFileManifestSHA256": "c6d92d49a51e831146f3ceaf43e5ba4ec98f78677485a9095a2455641c56144e",
+  "excluded": [
+    "build",
+    "source-review",
+    ".git",
+    "xcuserdata",
+    "generated extraction output trees",
+    "active handoff log"
+  ],
+  "archiveSHA256Companion": "/Users/admin/Documents/Phan_Mem/VieZip/build/VieZip-1.1-build31-SHA256SUMS.txt",
+  "runtimeVerificationEvidence": "/Users/admin/Documents/Phan_Mem/VieZip/docs/verification/PREVIEW-RESIZE-20261119",
+  "singleOfficialRelease": true,
+  "obsoleteArtifactsMovedToTrash": 4,
+  "cleanupMovedThisRun": 0,
+  "cleanupReceipt": "/Users/admin/Documents/Phan_Mem/VieZip/docs/verification/RELEASE-1.1-build31/cleanup-results.json",
+  "note": "ZIP checksums are outside the source ZIP to avoid a self-referential checksum."
+}

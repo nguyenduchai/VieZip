@@ -1,0 +1,14 @@
+1 encryptedPaths (CD scan thu cong) 3 ms
+2 listEntries (ZIPFoundation, doc local header) 1348 ms
+3 normalize (map+filter+sort localized) 1702 ms
+3b chi map+filter, khong sort 11 ms
+4 prepareIndex 1261 ms
+5 tim 'quyet' (filter, nhu visibleEntries, chua sort) 228 ms
+   so ket qua: 27077
+5b sort lai ket qua theo path (du thua) 24 ms
+5c sort theo ten (displayedEntries khi tim) 788 ms
+6 expandedEntries toan bo (inspector chon nhieu/thu muc goc) 2888 ms
+7 extract 1 tep (xem truoc 1 muc) 445 ms
+7b   trong do: Archive(url:) + subscript tuyen tinh 427 ms
+8 ArchiveFileLocator.existing (miss, cache 3000 tep) 31 ms
+Apple M1 Pro

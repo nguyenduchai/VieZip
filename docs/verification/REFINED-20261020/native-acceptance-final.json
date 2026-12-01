@@ -1,0 +1,118 @@
+{
+  "scope": "Final acceptance grouped by user flow; historical failures retained separately",
+  "unresolvedFailures": 0,
+  "resolvedHistoricalFailures": 2,
+  "passGroups": 10,
+  "skipGroups": 2,
+  "partialGroups": 1,
+  "checks": [
+    {
+      "case": "Bilingual settings and all 44 individual controls",
+      "status": "PASS",
+      "evidence": [
+        "category-0-vi-final.ax.txt",
+        "category-6-vi-final.ax.txt",
+        "category-0-en.ax.txt",
+        "category-6-en.ax.txt"
+      ]
+    },
+    {
+      "case": "Settings search and draft cancellation",
+      "status": "PASS",
+      "evidence": [
+        "search-unaccented.ax.txt",
+        "search-english.ax.txt",
+        "native-observations.json"
+      ]
+    },
+    {
+      "case": "Executable confirmation and cancellation",
+      "status": "PASS",
+      "evidence": [
+        "executable-confirmation-en.ax.txt",
+        "native-observations.json"
+      ]
+    },
+    {
+      "case": "Multiple-tab close and quit confirmation",
+      "status": "PASS",
+      "evidence": [
+        "close-three-tabs-confirmation.ax.txt",
+        "quit-many-confirmation.ax.txt",
+        "native-observations.json"
+      ]
+    },
+    {
+      "case": "Large extraction warning before writing",
+      "status": "PASS",
+      "evidence": [
+        "large-extraction-confirmation.ax.txt",
+        "native-filesystem-validation.json"
+      ]
+    },
+    {
+      "case": "Native small extraction and exact source/output bytes",
+      "status": "PASS",
+      "evidence": [
+        "small-extraction-result.ax.txt",
+        "native-filesystem-validation.json"
+      ]
+    },
+    {
+      "case": "Startup cap and language relaunch preserve intended tab counts",
+      "status": "PASS",
+      "evidence": [
+        "startup-restore-five-tabs.ax.txt",
+        "language-relaunch-nine-tabs.ax.txt"
+      ]
+    },
+    {
+      "case": "Disabled history and original preference restoration",
+      "status": "PASS",
+      "evidence": [
+        "native-filesystem-validation.json",
+        "preferences-restoration.json"
+      ]
+    },
+    {
+      "case": "Notification setting and explicit permission action",
+      "status": "PASS",
+      "evidence": [
+        "notification-permission-state.ax.txt"
+      ]
+    },
+    {
+      "case": "Actual macOS notification banner delivery",
+      "status": "SKIP",
+      "evidence": [
+        "notification-permission-state.ax.txt"
+      ]
+    },
+    {
+      "case": "Fresh Finder extension activation and Services UI",
+      "status": "SKIP",
+      "evidence": [
+        "build-accessibility-fix.log"
+      ]
+    },
+    {
+      "case": "Manual UI coverage of every configuration combination",
+      "status": "PARTIAL",
+      "evidence": [
+        "settings-results.json"
+      ]
+    },
+    {
+      "case": "No empty Advanced sections in VI/EN",
+      "status": "PASS",
+      "evidence": [
+        "layout-final-category-1-vi.ax.txt",
+        "layout-final-category-2-vi.ax.txt",
+        "layout-final-category-5-vi.ax.txt",
+        "layout-final-category-1-en.ax.txt",
+        "layout-final-category-2-en.ax.txt",
+        "layout-final-category-5-en.ax.txt"
+      ]
+    }
+  ]
+}

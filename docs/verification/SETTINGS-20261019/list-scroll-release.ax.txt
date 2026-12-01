@@ -1,0 +1,388 @@
+Window: "ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 nút Description: Quay Lại, Help: Thư mục trước, ID: chevron.left
+		3 nút (disabled) Description: Chuyển Tiếp, Help: Thư mục tiếp theo, ID: chevron.right
+		4 nút Description: Bản Lưu Trữ, Help: Về thư mục gốc, ID: archivebox
+		5 text Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Value: Tất cả nội dung
+		6 hình ảnh Description: Chuyển Tiếp, ID: chevron.right
+		7 liên kết Danh sách dài
+		8 vùng cuộn
+			9 danh sách Cây thư mục trong tệp nén
+				10 row (selectable) Trong tệp nén
+				11 row (selectable) Tất cả nội dung
+				12 row (selected) Danh sách dài
+				13 row (selectable, collapsed) Description: Hồ sơ, Secondary Actions: Expand
+					14 tam giác hiển thị 0
+				15 row (selectable) Tệp nén
+				16 row (selectable) Thông tin tệp nén
+				17 row (selectable) Nguồn chỉ đọc
+		18 vùng cuộn Secondary Actions: Scroll Left, Scroll Right, Scroll Up, Scroll Down
+			19 đường viền
+				20 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 000.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				21 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 001.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				22 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 002.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				23 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 003.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				24 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 004.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				25 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 005.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				26 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 006.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				27 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 007.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				28 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 008.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				29 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 009.txt
+Văn bản
+6 byte
+8:18 19/10/2026
+				30 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 010.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				31 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 011.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				32 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 012.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				33 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 013.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				34 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 014.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				35 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 015.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				36 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 016.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				37 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 017.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				38 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 018.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				39 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 019.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				40 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 020.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				41 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 021.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				42 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 022.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				43 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 023.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				44 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 024.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				45 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 025.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				46 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 026.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				47 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 027.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				48 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 028.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				49 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 029.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				50 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 030.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				51 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 031.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				52 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 032.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				53 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 033.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				54 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 034.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				55 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 035.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				56 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 036.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				57 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 037.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				58 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 038.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				59 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 039.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				60 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 040.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				61 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 041.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				62 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 042.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				63 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 043.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				64 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 044.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				65 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 045.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				66 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 046.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				67 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 047.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				68 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 048.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				69 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 049.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				70 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 050.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				71 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 051.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				72 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 052.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				73 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 053.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				74 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 054.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				75 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 055.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				76 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 056.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				77 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 057.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				78 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 058.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				79 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 059.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				80 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 060.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				81 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 061.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				82 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 062.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				83 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 063.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				84 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 064.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				85 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 065.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				86 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 066.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				87 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 067.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				88 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 068.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				89 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 069.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				90 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 070.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				91 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 071.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				92 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 072.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				93 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 073.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				94 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 074.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				95 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 075.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				96 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 076.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				97 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 077.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				98 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 078.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				99 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 079.txt
+Văn bản
+7 byte
+8:18 19/10/2026
+				100 container
+					101 nút sắp xếp Tên
+					102 nút sắp xếp Loại
+					103 nút sắp xếp Dung lượng
+					104 nút sắp xếp Ngày sửa
+			105 thanh cuộn (settable, float) 0
+				106 chỉ báo giá trị (settable, float) 0
+				107 nút mũi tên tăng dần
+				108 nút mũi tên giảm dần
+				109 nút trang tăng dần
+				110 nút trang giảm dần
+			111 thanh cuộn (settable, float) 0.402393844400114
+				112 chỉ báo giá trị (settable, float) 0.402393844400114
+				113 nút mũi tên tăng dần
+				114 nút mũi tên giảm dần
+				115 nút trang tăng dần
+				116 nút trang giảm dần
+		117 container Xem trước và thông tin
+			118 Nội dung vùng bên phải
+				119 nút radio Description: Xem trước, Value: 1
+				120 nút radio Description: Thông tin, Value: 0
+			121 text Không có gì để xem trước Chọn một file trong danh sách
+		122 text ZIP Chỉ đọc • 4 thư mục • 84 tệp Tổng: 2 KB
+	123 thanh công cụ
+		124 container Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Secondary Actions: Xóa khỏi thanh công cụ
+			125 container
+				126 nút (selected) Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+				127 nút Description: Đóng tab Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: xmark
+			128 container
+				129 nút Second-tab-English-test.zip
+				130 nút Description: Đóng tab Second-tab-English-test.zip, Help: Second-tab-English-test.zip, ID: xmark
+			131 nút Description: Mở tab mới, Help: Mở tệp nén trong tab mới (⌘T), ID: plus
+			132 nút menu Tất cả 2 tab, Description: đi xuống, Help: Danh sách đầy đủ 2 tab
+			133 trường văn bản tìm kiếm (settable) Description: Tìm trong tab hiện tại, Help: Tìm trong tab hiện tại (⌘F), Placeholder: Tìm trong tệp nén, ID: archive-search
+				134 nút Tìm kiếm
+	135 nút đóng
+	136 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	137 nút thu nhỏ
+138 menu bar
+	139 ZipBrowser
+	140 Tệp
+	141 Sửa
+	142 Xem
+	143 Điều hướng
+	144 Tệp nén
+	145 Cửa sổ
+	146 Trợ giúp

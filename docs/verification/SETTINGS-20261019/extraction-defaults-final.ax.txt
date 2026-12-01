@@ -1,0 +1,26 @@
+Window: "", App: ZipBrowser.
+0 tờ Secondary Actions: Raise
+	1 container
+		2 text Giải nén Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+		3 vùng cuộn
+			4 container
+				5 nút bật lên Phạm vi, Value: Toàn bộ tệp nén
+				6 text 87 tệp • 4 thư mục Thư mục đích /Users/admin/Library/Application Support/ZipBrowser/QAFixtures/settings-20261019
+				7 nút Chọn thư mục đích
+				8 công tắc Tạo thư mục bao ngoài, Value: on
+				9 nút bật lên Khi trùng tên, Value: Hỏi trước khi thay thế
+				10 công tắc Mở thư mục kết quả, Value: off
+				11 text Luôn giữ nguyên tệp nén nguồn. Giải nén toàn bộ giữ cả mục ẩn và metadata macOS.
+		12 nút Hủy
+		13 nút Giải nén
+14 menu bar
+	15 ZipBrowser
+	16 Tệp
+	17 Sửa
+	18 Xem
+	19 Điều hướng
+	20 Tệp nén
+	21 Cửa sổ
+	22 Trợ giúp
+
+The focused UI element is 0 tờ Secondary Actions: Raise

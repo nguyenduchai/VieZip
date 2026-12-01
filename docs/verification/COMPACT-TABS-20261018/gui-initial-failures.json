@@ -1,0 +1,35 @@
+{
+  "status": "FAIL before fixes",
+  "cases": [
+    {
+      "case": "CmdF in SwiftUI toolbar TextField",
+      "result": "Did not focus the field",
+      "fix": "Use native NSSearchField and explicit key-window first responder request"
+    },
+    {
+      "case": "Close inactive tab 10 with 12 tabs at minimum width",
+      "result": "EXC_BREAKPOINT / Index out of range in CompactBrowserBar body, ContentView.swift line 80",
+      "fix": "Snapshot tab objects and widths with stable UUIDs before ForEach; do not index the live array in deferred view closures"
+    },
+    {
+      "case": "Single short title",
+      "result": "Unnecessary middle truncation",
+      "fix": "Measure medium-weight text and include full icon/button/padding budget"
+    },
+    {
+      "case": "Accessibility labels across multiple tabs",
+      "result": "Toolbar inherited first tab label",
+      "fix": "Contain each tab accessibility element independently"
+    },
+    {
+      "case": "Return to welcome after last close",
+      "result": "A recreated search field briefly accepted input before disabled update",
+      "fix": "Hide archive search on welcome, initialize enabled state in makeNSView, reject late delegate events when archive unavailable"
+    },
+    {
+      "case": "Close others from tab context menu in NSToolbar",
+      "result": "AppKit toolbar context menu intercepted the click",
+      "fix": "Expose Close other tabs at the end of the all-tabs menu"
+    }
+  ]
+}

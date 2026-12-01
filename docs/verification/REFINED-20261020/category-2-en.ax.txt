@@ -1,0 +1,50 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Appearance Readable content and balanced window density. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Placeholder: Search settings…, ID: settings.search
+		6 button Description: Browsing & Tabs, ID: settings.category.1
+		7 button Description: Appearance, ID: settings.category.2
+		8 button Description: Search & Preview, ID: settings.category.3
+		9 text Tasks
+		10 button Description: Extraction, ID: settings.category.4
+		11 button Description: Reports, ID: settings.category.5
+		12 text System
+		13 button Description: Storage & Tools, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 scroll area
+			16 text Layout & Text Appearance
+			17 pop up button Description: Appearance, Value: System, ID: settings.theme
+			18 text Initial View Mode Applies to new tabs.
+			19 pop up button Description: Initial View Mode, Value: List, ID: settings.view
+			20 text Row Density
+			21 pop up button Description: Row Density, Value: Comfortable, ID: settings.density
+			22 text List Font Size
+			23 pop up button Description: List Font Size, Value: 13 pt, ID: settings.font
+			24 text Visible content Show Hidden Files
+			25 toggle button Description: Show Hidden Files, Value: off, ID: settings.hidden
+			26 text Names beginning with a dot. Hide macOS Metadata
+			27 toggle button Description: Hide macOS Metadata, Value: on, ID: settings.hideMac
+			28 text Hide __MACOSX and .DS_Store while browsing; Extract All still includes them. Hide Office Temporary Files
+			29 toggle button Description: Hide Office Temporary Files, Value: on, ID: settings.hideOffice
+			30 text Hide names beginning with ~$ while browsing.
+			31 disclosure triangle Description: Advanced, Value: on
+		32 link Reset Category…
+		33 button Cancel
+		34 button (disabled) Description: Save Changes, ID: settings.save
+	35 close button
+	36 zoom button (disabled)
+	37 text ZipBrowser Settings
+38 menu bar
+	39 ZipBrowser
+	40 File
+	41 Edit
+	42 View
+	43 Go
+	44 Archive
+	45 Window
+	46 Help
+
+The focused UI element is 5 text field (settable) Placeholder: Search settings…, ID: settings.search

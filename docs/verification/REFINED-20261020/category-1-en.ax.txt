@@ -1,0 +1,47 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Browsing & Tabs Consistent navigation and file opening. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Placeholder: Search settings…, ID: settings.search
+		6 button Description: Browsing & Tabs, ID: settings.category.1
+		7 button Description: Appearance, ID: settings.category.2
+		8 button Description: Search & Preview, ID: settings.category.3
+		9 text Tasks
+		10 button Description: Extraction, ID: settings.category.4
+		11 button Description: Reports, ID: settings.category.5
+		12 text System
+		13 button Description: Storage & Tools, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 scroll area
+			16 text Tab behavior Focus New Tabs
+			17 toggle button Description: Focus New Tabs, Value: on, ID: settings.focusNew
+			18 text Files opened directly from Finder always come to the front. Remember Each Tab's Location
+			19 toggle button Description: Remember Each Tab's Location, Value: on, ID: settings.rememberFolder
+			20 text Keep the folder and scroll position when switching tabs. New Tab Position
+			21 pop up button Description: New Tab Position, Value: At the End, ID: settings.newTabPosition
+			22 text Confirm closing multiple tabs New
+			23 toggle button Description: Confirm closing multiple tabs, Value: on, ID: settings.confirmCloseMany
+			24 text Ask before closing 3 or more tabs together or quitting the app. Opening files Confirm executable files New
+			25 toggle button Description: Confirm executable files, Value: on, ID: settings.confirmExecutable
+			26 text For applications and scripts inside archives.
+			27 disclosure triangle Description: Advanced, Value: on
+			28 text Single click: select · Double click / Return: open file or folder.
+		29 link Reset Category…
+		30 button Cancel
+		31 button (disabled) Description: Save Changes, ID: settings.save
+	32 close button
+	33 zoom button (disabled)
+	34 text ZipBrowser Settings
+35 menu bar
+	36 ZipBrowser
+	37 File
+	38 Edit
+	39 View
+	40 Go
+	41 Archive
+	42 Window
+	43 Help
+
+The focused UI element is 5 text field (settable) Placeholder: Search settings…, ID: settings.search

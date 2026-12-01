@@ -1,0 +1,33 @@
+{
+ "status": "PASS",
+ "passCount": 464,
+ "failCount": 0,
+ "suites": {
+  "settings": 190,
+  "menu": 27,
+  "compact-tabs": 47,
+  "direct-open": 20,
+  "casework": 115,
+  "unicode": 24,
+  "open": 29,
+  "regression": 12
+ },
+ "uiStructure": "PASS 65/65 (ui-structure.log)",
+ "localization": "PASS (l10n.log, 12 new keys in vi/en)",
+ "newChecks": [
+  "Reopening an archive returns to the saved folder and selected file",
+  "Open at top level ignores the saved position",
+  "A saved folder that no longer exists falls back to the top level",
+  "Resume and history preferences are respected",
+  "Removing an archive from recents forgets its position",
+  "H2 start screen scrolls and lays out cards in an even, non-lazy grid",
+  "H4 a card reopens at the saved position and offers opening from the root",
+  "H5 the toolbar search filters the start screen"
+ ],
+ "changes": [
+  "Each archive remembers its last folder and selected file (archiveResumeStates) and reopens there; new setting 'Mở lại đúng chỗ đã xem' (on by default, needs history recording)",
+  "Thumbnail of the last previewed file is cached in ~/Library/Caches/com.example.VieZip.Resume for the start-screen card",
+  "Start screen redesigned after ViePDF: header with Create ZIP / Open buttons, 'Tiếp tục duyệt' card grid (thumbnail, name, format · size · relative time, saved position), toolbar search filters cards, checkbox to reopen the previous session at launch",
+  "Card context menu: Open, Open at Top Level, Show in Finder, Remove from list"
+ ]
+}

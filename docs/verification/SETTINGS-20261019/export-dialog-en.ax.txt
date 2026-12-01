@@ -1,0 +1,24 @@
+Window: "", App: ZipBrowser.
+0 sheet Secondary Actions: Raise
+	1 container
+		2 text Export Catalog / Operation Result
+		3 pop up button Scope, Value: Entire Catalog
+		4 Format
+			5 radio button Description: CSV UTF-8, Value: 1
+			6 radio button Description: TXT UTF-8, Value: 0
+		7 checkbox Description: Calculate source archive SHA-256 on export, Value: 1
+		8 checkbox (disabled) Description: Calculate SHA-256 of extracted files, Value: 0
+		9 text The catalog includes hidden items. Dates come from archive metadata. Reports are saved separately with a new name.
+		10 button Close
+		11 button Export…
+12 menu bar
+	13 ZipBrowser
+	14 File
+	15 Edit
+	16 View
+	17 Go
+	18 Archive
+	19 Window
+	20 Help
+
+The focused UI element is 0 sheet Secondary Actions: Raise

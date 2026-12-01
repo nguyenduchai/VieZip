@@ -1,0 +1,34 @@
+ZipBrowser/ArchiveModel.swift:1183:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1174 |         }
+1175 |         preparingFileCount += 1
+1176 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+1177 |             defer { self.preparingFileCount -= 1 }
+1178 |             do {
+     :
+1181 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+1182 |                 TemporaryDocumentLease.protect(url, application:application)
+1183 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+     |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                                                                   `- note: explicitly assign the capture list item to silence
+1184 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+1185 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: Cold open before UI selects the requested file, overriding old session
+PASS: Second file opens immediately in another tab while first file loads
+PASS: Repeated file during loading selects its existing tab
+PASS: Each tab reads the exact requested archive contents
+PASS: Reopening an existing file preserves its search, view and selection
+PASS: Symlink path selects the existing source tab
+PASS: Multiple-file request creates ordered unique tabs and selects last new file
+PASS: Unsupported file, remote URL and directory do not replace the current tab
+PASS: Mixed request opens the supported archive
+PASS: Missing file reports error in its own named tab and preserves other tabs
+PASS: Corrupt archive remains separate when a valid archive is opened next
+PASS: Closed file can be reopened in a fresh tab
+PASS: Normal launch restores valid files once; subsequent Finder file gets another tab
+PASS: Restore preference does not block direct file opening
+PASS: All opened source archives remain byte-for-byte unchanged
+ALL 15 DIRECT OPEN CHECKS PASSED

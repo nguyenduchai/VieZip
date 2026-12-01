@@ -1,0 +1,122 @@
+[
+  {
+    "id": "G01",
+    "name": "Mở ZIP fixture; bốn lệnh chính và trạng thái chỉ đọc",
+    "status": "PASS",
+    "detail": "Mở/Tạo ZIP/Kiểm tra/Giải nén; không có lệnh sửa archive."
+  },
+  {
+    "id": "G02",
+    "name": "Cột, Danh sách và Lưới",
+    "status": "PASS",
+    "detail": "Quan sát cây, bảng, inspector và lưới sau khi xóa truy vấn."
+  },
+  {
+    "id": "G03",
+    "name": "Mở nhiều tab và chuyển về tab fixture",
+    "status": "PASS",
+    "detail": "ZIP tạo mới mở thành tab riêng; chuyển lại stored.zip thành công."
+  },
+  {
+    "id": "G04",
+    "name": "Tìm tên tiếng Việt không dấu",
+    "status": "PASS",
+    "detail": "ghi chu trả về Hồ sơ/Ghi chú.txt."
+  },
+  {
+    "id": "G05",
+    "name": "Xem trước văn bản và metadata",
+    "status": "PASS",
+    "detail": "Nội dung tiếng Việt đúng; CRC32/đường dẫn/ngày giờ hiển thị."
+  },
+  {
+    "id": "G06",
+    "name": "Phím Space xem nhanh",
+    "status": "PASS",
+    "detail": "Sheet xem nhanh hiển thị nội dung đúng và đóng được."
+  },
+  {
+    "id": "G07",
+    "name": "Kiểm tra toàn vẹn ZIP thường",
+    "status": "PASS",
+    "detail": "PASS 6 tệp, đọc toàn bộ và kiểm tra CRC32/dung lượng."
+  },
+  {
+    "id": "G08",
+    "name": "SHA-256 nguồn",
+    "status": "PASS",
+    "detail": "Hash giao diện khớp shasum độc lập: bc1e12da2c24ecb89bd53ac75f26b152364e6c108276c1a6d4c438f728fca443."
+  },
+  {
+    "id": "G09",
+    "name": "Đối chiếu KHỚP/KHÔNG KHỚP/hash không hợp lệ",
+    "status": "PASS",
+    "detail": "Chấp nhận hash chữ hoa; thông báo không khớp và 64 ký tự đúng. Tiền tố lỗi hash được sửa và kiểm lại trên bản đã cài."
+  },
+  {
+    "id": "G10",
+    "name": "Xuất CSV toàn bộ, có hash nguồn",
+    "status": "PASS",
+    "detail": "7 mục gốc; cả .ẩn.txt, AppleDouble và tên chứa xuống dòng; Python csv đọc lại đúng."
+  },
+  {
+    "id": "G11",
+    "name": "Xuất TXT UTF-8",
+    "status": "PASS",
+    "detail": "Đủ phiên bản, múi giờ, tên và hash nguồn; kiểm độc lập."
+  },
+  {
+    "id": "G12",
+    "name": "Giải nén toàn bộ từ giao diện",
+    "status": "PASS",
+    "detail": "9 mục gồm 2 thư mục cha bổ sung; 0 bỏ qua; byte và thư mục rỗng được Python zipfile đối chiếu."
+  },
+  {
+    "id": "G13",
+    "name": "Xuất kết quả giải nén gần nhất với hash đầu ra",
+    "status": "PASS",
+    "detail": "9 dòng, 6 hash tệp khớp dữ liệu đọc lại độc lập."
+  },
+  {
+    "id": "G14",
+    "name": "Xác nhận mật khẩu khi tạo AES",
+    "status": "PASS",
+    "detail": "Thiếu/không khớp thì nút tạo vô hiệu; hai mật khẩu đúng bật nút."
+  },
+  {
+    "id": "G15",
+    "name": "Tạo ZIP AES-256 qua giao diện",
+    "status": "PASS",
+    "detail": "Mở lại thành tab; 7-Zip t và x độc lập PASS, multiset hash đầu ra khớp và tên ZIP thô được đối chiếu."
+  },
+  {
+    "id": "G16",
+    "name": "Mật khẩu ZIP AES thiếu/sai/đúng",
+    "status": "PASS",
+    "detail": "Thiếu yêu cầu nhập, sai báo thử lại; đúng kiểm tra PASS 6 tệp. Sau nhập mật khẩu bấm lại Kiểm tra theo luồng hiện tại."
+  },
+  {
+    "id": "G17",
+    "name": "Cài đặt giữ nguồn và công cụ",
+    "status": "PASS",
+    "detail": "Trang Giải nén không có tùy chọn xóa nguồn/số luồng; Định dạng báo lsar/unar/7zz."
+  },
+  {
+    "id": "G18",
+    "name": "Bản cài /Applications khởi động và hash",
+    "status": "PASS",
+    "detail": "Mở fixture trên bản 1.1 build 3 đã cài; hash đúng và thông báo lỗi đúng ngữ cảnh."
+  },
+  {
+    "id": "G19",
+    "name": "Menu Finder Sync trực tiếp",
+    "status": "SKIP",
+    "detail": "Extension 1.1 được pluginkit đăng ký và bật; thao tác UI bị công cụ dừng do Finder thay đổi bởi người dùng. Chưa có bằng chứng thực thi menu."
+  },
+  {
+    "id": "G20",
+    "name": "Menu Finder Service trực tiếp",
+    "status": "SKIP",
+    "detail": "QuickExtractor backend PASS và cùng ExtractionService; chưa hoàn tất thực thi từ menu Finder trên bản cài."
+  }
+]

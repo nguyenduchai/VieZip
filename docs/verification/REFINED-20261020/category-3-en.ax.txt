@@ -1,0 +1,59 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Search & Preview Find Vietnamese names and preview documents. Everyday
+		3 button Description: General, ID: settings.category.0
+		4 image Description: Search, ID: magnifyingglass
+		5 text field (settable) Placeholder: Search settings…, ID: settings.search
+		6 button Description: Browsing & Tabs, ID: settings.category.1
+		7 button Description: Appearance, ID: settings.category.2
+		8 button Description: Search & Preview, ID: settings.category.3
+		9 text Tasks
+		10 button Description: Extraction, ID: settings.category.4
+		11 button Description: Reports, ID: settings.category.5
+		12 text System
+		13 button Description: Storage & Tools, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 scroll area Secondary Actions: Scroll Up, Scroll Down
+			16 text Tìm kiếm Ignore Accents When Searching
+			17 toggle button Description: Ignore Accents When Searching, Value: on, ID: settings.accent
+			18 text For example, ho so also finds hồ sơ. Default Search Scope
+			19 pop up button Description: Default Search Scope, Value: Entire Archive, ID: settings.searchScope
+			20 text Search File Contents
+			21 toggle button Description: Search File Contents, Value: on, ID: settings.content
+			22 text Scan supported text files; large files may take longer. Preview Show Preview Pane
+			23 toggle button Description: Show Preview Pane, Value: on, ID: settings.preview
+			24 text Wrap Text
+			25 toggle button Description: Wrap Text, Value: off, ID: settings.wrap
+			26 text Text Preview Limit Larger files use Quick Look.
+			27 pop up button Description: Text Preview Limit, Value: 2 MB, ID: settings.maxText
+			28 disclosure triangle Description: Advanced, Value: on
+			29 text Advanced display Preview Font Size
+			30 pop up button Description: Preview Font Size, Value: 12 pt, ID: settings.previewFont
+			31 text Thumbnail Size
+			32 pop up button Description: Thumbnail Size, Value: Medium, ID: settings.thumb
+			33 text Image Background
+			34 pop up button Description: Image Background, Value: Automatic, ID: settings.imageBG
+			35 scroll bar (settable, float) 0
+				36 value indicator (settable, float) 0
+				37 increment arrow button
+				38 decrement arrow button
+				39 increment page button
+				40 decrement page button
+		41 link Reset Category…
+		42 button Cancel
+		43 button (disabled) Description: Save Changes, ID: settings.save
+	44 close button
+	45 zoom button (disabled)
+	46 text ZipBrowser Settings
+47 menu bar
+	48 ZipBrowser
+	49 File
+	50 Edit
+	51 View
+	52 Go
+	53 Archive
+	54 Window
+	55 Help
+
+The focused UI element is 5 text field (settable) Placeholder: Search settings…, ID: settings.search

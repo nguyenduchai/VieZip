@@ -1,0 +1,7 @@
+{
+  "coreSourceUnchangedDuringTests": true,
+  "postFreezeUIOnlyFixes": [
+    "Remove inherited group accessibility identifier; Release rebuilt and all 44 controls rechecked in VI/EN",
+    "Hide empty Advanced disclosure in Browsing, Appearance and Reports; final Release rebuilt and those categories rechecked in VI/EN"
+  ]
+}

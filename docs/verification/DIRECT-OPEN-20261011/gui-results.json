@@ -1,0 +1,52 @@
+{
+  "version": "1.1",
+  "build": "4",
+  "method": "Native CUA observations on final installed bundle; synthetic fixtures only",
+  "pass": 6,
+  "skip": 1,
+  "fail": 0,
+  "cases": [
+    {
+      "id": "G01",
+      "case": "Cold Finder double click",
+      "status": "PASS",
+      "observation": "One A tab; contents Chỉ thuộc A.txt; old session not restored"
+    },
+    {
+      "id": "G02",
+      "case": "Warm Finder double click",
+      "status": "PASS",
+      "observation": "A/B separate tabs; selected B; contents Chỉ thuộc B.txt"
+    },
+    {
+      "id": "G03",
+      "case": "Repeated file",
+      "status": "PASS",
+      "observation": "Tab count stays at four after repeated A/B requests"
+    },
+    {
+      "id": "G04",
+      "case": "Independent search state",
+      "status": "PASS",
+      "observation": "Search thuộc A retained in A and absent from B"
+    },
+    {
+      "id": "G05",
+      "case": "Multiple Finder files",
+      "status": "PASS",
+      "observation": "C and 20,000-entry archive selected together; two new tabs, total four"
+    },
+    {
+      "id": "G06",
+      "case": "Reopen after window close",
+      "status": "PASS",
+      "observation": "Same process PID 70500 before/after closing; Finder C reopens window with A/B/C tabs"
+    },
+    {
+      "id": "G07",
+      "case": "Corrupt archive alert via Finder",
+      "status": "SKIP",
+      "observation": "Finder actions interrupted by other use; secondary Open-panel attempt left Open disabled for the deliberately invalid ZIP; no native error alert observed. Core error handling passed."
+    }
+  ]
+}

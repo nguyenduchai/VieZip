@@ -1,0 +1,134 @@
+Window: "ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 nút Description: Quay Lại, Help: Thư mục trước, ID: chevron.left
+		3 nút (disabled) Description: Chuyển Tiếp, Help: Thư mục tiếp theo, ID: chevron.right
+		4 nút Description: Bản Lưu Trữ, Help: Về thư mục gốc, ID: archivebox
+		5 text Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Value: Tất cả nội dung
+		6 hình ảnh Description: Chuyển Tiếp, ID: chevron.right
+		7 liên kết Danh sách dài
+		8 vùng cuộn
+			9 hình ảnh Description: Bản Lưu Trữ, ID: archivebox
+			10 text Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip 3
+			11 hình ảnh Description: Di Chuyển, ID: folder
+			12 text Danh sách dài 80
+			13 vùng cuộn
+				14 danh sách
+					15 row (selected) Value: Danh sách dài, Description: Di Chuyển
+Chuyển Tiếp
+					16 row (selectable) Value: Hồ sơ, Description: Di Chuyển
+Chuyển Tiếp
+					17 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Hello.txt
+			18 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+				19 danh sách
+					20 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 000.txt
+					21 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 001.txt
+					22 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 002.txt
+					23 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 003.txt
+					24 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 004.txt
+					25 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 005.txt
+					26 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 006.txt
+					27 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 007.txt
+					28 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 008.txt
+					29 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 009.txt
+					30 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 010.txt
+					31 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 011.txt
+					32 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 012.txt
+					33 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 013.txt
+					34 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 014.txt
+					35 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 015.txt
+					36 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 016.txt
+					37 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 017.txt
+					38 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 018.txt
+					39 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 019.txt
+					40 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 020.txt
+					41 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 021.txt
+					42 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 022.txt
+					43 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 023.txt
+					44 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 024.txt
+					45 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 025.txt
+					46 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 026.txt
+					47 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 027.txt
+					48 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 028.txt
+					49 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 029.txt
+					50 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 030.txt
+					51 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 031.txt
+					52 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 032.txt
+					53 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 033.txt
+					54 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 034.txt
+					55 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 035.txt
+					56 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 036.txt
+					57 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 037.txt
+					58 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 038.txt
+					59 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 039.txt
+					60 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 040.txt
+					61 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 041.txt
+					62 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 042.txt
+					63 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 043.txt
+					64 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 044.txt
+					65 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 045.txt
+					66 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 046.txt
+					67 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 047.txt
+					68 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 048.txt
+					69 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 049.txt
+					70 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 050.txt
+					71 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 051.txt
+					72 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 052.txt
+					73 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 053.txt
+					74 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 054.txt
+					75 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 055.txt
+					76 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 056.txt
+					77 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 057.txt
+					78 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 058.txt
+					79 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 059.txt
+					80 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 060.txt
+					81 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 061.txt
+					82 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 062.txt
+					83 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 063.txt
+					84 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 064.txt
+					85 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 065.txt
+					86 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 066.txt
+					87 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 067.txt
+					88 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 068.txt
+					89 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 069.txt
+					90 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 070.txt
+					91 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 071.txt
+					92 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 072.txt
+					93 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 073.txt
+					94 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 074.txt
+					95 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 075.txt
+					96 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 076.txt
+					97 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 077.txt
+					98 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 078.txt
+					99 row (selectable) Description: Tài Liệu Văn Bản Thuần Túy, Value: Mục 079.txt
+				100 thanh cuộn (settable, float) 0
+					101 chỉ báo giá trị (settable, float) 0
+					102 nút mũi tên tăng dần
+					103 nút mũi tên giảm dần
+					104 nút trang tăng dần
+					105 nút trang giảm dần
+		106 text ZIP Chỉ đọc • 4 thư mục • 84 tệp Tổng: 2 KB
+	107 thanh công cụ
+		108 container Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Secondary Actions: Xóa khỏi thanh công cụ
+			109 container
+				110 nút (selected) Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+				111 nút Description: Đóng tab Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: xmark
+			112 container
+				113 nút Second-tab-English-test.zip
+				114 nút Description: Đóng tab Second-tab-English-test.zip, Help: Second-tab-English-test.zip, ID: xmark
+			115 nút Description: Mở tab mới, Help: Mở tệp nén trong tab mới (⌘T), ID: plus
+			116 nút menu Tất cả 2 tab, Description: đi xuống, Help: Danh sách đầy đủ 2 tab
+			117 trường văn bản tìm kiếm (settable) Description: Tìm trong tab hiện tại, Help: Tìm trong tab hiện tại (⌘F), Placeholder: Tìm trong tệp nén, ID: archive-search
+				118 nút Tìm kiếm
+	119 nút đóng
+	120 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	121 nút thu nhỏ
+122 menu bar
+	123 ZipBrowser
+	124 Tệp
+	125 Sửa
+	126 Xem
+	127 Điều hướng
+	128 Tệp nén
+	129 Cửa sổ
+	130 Trợ giúp

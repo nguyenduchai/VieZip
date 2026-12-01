@@ -1,0 +1,15 @@
+Window: "Unknown", App: ZipBrowser.
+0 tờ Description: cảnh báo, Secondary Actions: Raise
+	1 text Đã xảy ra lỗi Giải nén thất bại: Đường dẫn không an toàn trong tệp nén: ~$Office.docx
+	2 nút Description: OK, ID: action-button-1
+3 menu bar
+	4 ZipBrowser
+	5 Tệp
+	6 Sửa
+	7 Xem
+	8 Điều hướng
+	9 Tệp nén
+	10 Cửa sổ
+	11 Trợ giúp
+
+The focused UI element is 0 tờ Description: cảnh báo, Secondary Actions: Raise

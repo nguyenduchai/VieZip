@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "count": 5,
+  "sha256BeforeAndAfter": {
+    "Hồ sơ B.zip": "86a2c3d208c62f2aaf1faeb3517e84aa005db67b68f491d373592014c4692204",
+    "Hỏng.zip": "a3989126344744ef800dbc88bf7e744853f3f2eac75c9ab3301f4e845ef22078",
+    "Hồ sơ C.zip": "88d687d7dfd736f9cdee9d25c17783d86e0e37a012aeea968bf2a1b25ae47a2b",
+    "Hồ sơ A.zip": "65861351608bda35fedd3d2ff2586a1ffa3ed2b23e975a8460ca91ddb60026ef",
+    "Nhiều mục.zip": "4ba111f7b3b05f6a2be37d0553ddd0e9f56cb53e02cef349e210abf46c7abbe4"
+  }
+}

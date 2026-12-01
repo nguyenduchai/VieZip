@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "10",
+  "sourceFiles": 48,
+  "sourceSnapshotMatches": true,
+  "installedEqualsReleaseBytesModesLinks": true,
+  "deepStrictSignature": "PASS",
+  "previousBuild9Retained": true,
+  "previousBundleBytes": 5963984,
+  "newBundleBytes": 6303684,
+  "architecture": "arm64",
+  "signing": "local ad-hoc; not notarized"
+}

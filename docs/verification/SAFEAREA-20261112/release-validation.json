@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "24",
+  "minimumSystemVersion": "26.0",
+  "change": "Tab strip moved into the content column as a top safeAreaBar (split view is the window root), bottom bars use safeAreaBar, preview control is a plain Button, focus ring disabled on focusable list/table",
+  "testCases": "439 PASS (settings 176, casework 115, compact-tabs 54, menu 27, unicode 24, open 16, direct-open 15, regression 12)",
+  "uiStructure": "PASS 45/45; self-test caught 9/9 reintroduced defects",
+  "localization": "PASS",
+  "installedEqualsReleaseBytesModesLinks": true,
+  "deepStrictSignature": "PASS",
+  "previousBuild23": "moved to Trash with restore-map.json after build 24 passed checks",
+  "launchSmokeTest": "PASS: launched from /Applications with synthetic fixture, quit via Apple Event, no crash report",
+  "userPreferences": "Restored and verified equal (session, recents, layout widths)",
+  "visualCheck": "NOT PERFORMED by Claude: computer-use access declined",
+  "architecture": "arm64",
+  "signing": "local ad-hoc; not notarized"
+}

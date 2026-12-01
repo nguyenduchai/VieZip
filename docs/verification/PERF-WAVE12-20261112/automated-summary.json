@@ -1,0 +1,37 @@
+{
+ "status": "PASS",
+ "passCount": 443,
+ "failCount": 0,
+ "suites": {
+  "settings": 176,
+  "menu": 27,
+  "compact-tabs": 54,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 20,
+  "regression": 12
+ },
+ "uiStructure": "PASS 45/45 (ui-structure.log)",
+ "localization": "PASS (l10n/localization-results.json, 235 compiler-discovered UI keys, none missing)",
+ "newChecks": [
+  "Central-directory catalog equals legacy iterator listing on 64 ZIPs / 24,525 entries, incl. macOS ditto data descriptors",
+  "Offset lookup extracts exact bytes and rebuilds after in-place rewrite of the source",
+  "Precomputed selection stats equal ExtractionPlan.expandedEntries (128 selections)",
+  "Background name search equals synchronous filtering and column order"
+ ],
+ "changes": [
+  "ZIP listing reads the central directory once (pread), remembers per-entry offsets; preview/extract look entries up directly",
+  "Encryption scan cached per file fingerprint; DOS date conversion memoized",
+  "normalize no longer sorts the whole catalog; folding runs in parallel; fewer string hashes while indexing",
+  "Per-directory descendant stats in the index; Inspector, extraction sheet and progress total read them",
+  "Name search debounced (120 ms), filtered and sorted off the MainActor via visibility bitmask and aligned folded paths",
+  "Duplicate onChange for content search removed; catalog export sorted in background"
+ ],
+ "benchmark100k": {
+  "before": "benchmark-before-100k.txt",
+  "after": "benchmark-after-100k.txt"
+ },
+ "afterRun": "Only the build number changed after the test runs.",
+ "note": "Visual check not performed by Claude (computer-use access declined)."
+}

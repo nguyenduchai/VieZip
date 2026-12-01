@@ -1,0 +1,4 @@
+PASS app ZIP CRC, bundle bytes/modes and restored signature
+PASS source ZIP CRC and 342 files byte-for-byte
+f372da1ac440777f527cb867d6c62fee5512766dd85221515719895fbac4f4aa  ZipBrowser-1.1-build9-macOS.zip
+86b14da2b89845b5db15f97b07274a9f1d1722f9b3382264371edcc5b9bc2284  ZipBrowser-1.1-build9-source.zip

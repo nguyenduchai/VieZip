@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "archives": [
+    {
+      "archive": 1,
+      "entries": 24,
+      "originalNames": "PASS",
+      "sourceSHA256Unchanged": "PASS"
+    },
+    {
+      "archive": 2,
+      "entries": 76,
+      "originalNames": "PASS",
+      "sourceSHA256Unchanged": "PASS"
+    }
+  ],
+  "note": "Source paths, real document names and document contents are omitted."
+}

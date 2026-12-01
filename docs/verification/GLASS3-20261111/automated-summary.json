@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "passCount": 439,
+  "failCount": 0,
+  "suites": {
+    "settings": 176,
+    "menu": 27,
+    "compact-tabs": 54,
+    "direct-open": 15,
+    "casework": 115,
+    "unicode": 24,
+    "open": 16,
+    "regression": 12
+  },
+  "basis": "Full suite run recorded in docs/verification/GLASS1-20261111. Since then only ContentView.swift, SettingsView.swift, Info.plist, the project file and the new AppIcon.icon changed; no suite compiles them. Regression suite re-run here (regression.log) PASS.",
+  "localization": "PASS (l10n/localization-results.json, 244 compiler-discovered UI keys, none missing)",
+  "appIcon": "AppIcon.icon compiled by actool to Assets.car + AppIcon.icns; rendered preview app-icon-256.png",
+  "note": "Visual check of the app UI not performed by Claude: computer-use access declined."
+}

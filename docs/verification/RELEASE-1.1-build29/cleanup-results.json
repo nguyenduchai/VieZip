@@ -1,0 +1,74 @@
+{
+  "officialApp": "/Applications/VieZip.app",
+  "version": "1.1",
+  "build": "29",
+  "keptPackages": [
+    "VieZip-1.1-build29-SHA256SUMS.txt",
+    "VieZip-1.1-build29-macOS.zip",
+    "VieZip-1.1-build29-source.zip"
+  ],
+  "candidates": [
+    {
+      "source": "/Applications/ZipBrowser.app",
+      "kind": "previous-app-name-zipbrowser",
+      "appBundles": 1
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/ZipBrowser-1.1-build28-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/ZipBrowser-1.1-build28-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/ZipBrowser-1.1-build28-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/DerivedData",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1
+    }
+  ],
+  "skippedUnknownRoots": [],
+  "status": "PASS",
+  "movedCount": 5,
+  "movedAppBundles": 2,
+  "trashFolder": "/Users/admin/.Trash/VieZip-old-releases-20261112-212925-a332e7",
+  "moved": [
+    {
+      "source": "/Applications/ZipBrowser.app",
+      "kind": "previous-app-name-zipbrowser",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/VieZip-old-releases-20261112-212925-a332e7/001-ZipBrowser.app"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/ZipBrowser-1.1-build28-SHA256SUMS.txt",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/VieZip-old-releases-20261112-212925-a332e7/002-ZipBrowser-1.1-build28-SHA256SUMS.txt"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/ZipBrowser-1.1-build28-macOS.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/VieZip-old-releases-20261112-212925-a332e7/003-ZipBrowser-1.1-build28-macOS.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/ZipBrowser-1.1-build28-source.zip",
+      "kind": "previous-package",
+      "appBundles": 0,
+      "destination": "/Users/admin/.Trash/VieZip-old-releases-20261112-212925-a332e7/004-ZipBrowser-1.1-build28-source.zip"
+    },
+    {
+      "source": "/Users/admin/Documents/Phan_Mem/VieZip/build/DerivedData",
+      "kind": "dedicated-derived-data",
+      "appBundles": 1,
+      "destination": "/Users/admin/.Trash/VieZip-old-releases-20261112-212925-a332e7/005-DerivedData"
+    }
+  ]
+}

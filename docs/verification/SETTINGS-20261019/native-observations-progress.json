@@ -1,0 +1,256 @@
+[
+  {
+    "case": "Settings VI initial layout",
+    "status": "FAIL",
+    "detail": "Search & Preview sidebar label clipped; will widen sidebar in debug pass."
+  },
+  {
+    "case": "VI settings category 0",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 1",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 2",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 3",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 4",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI settings category 5",
+    "status": "PASS",
+    "detail": "Category and controls accessible; advanced options expanded where applicable."
+  },
+  {
+    "case": "VI Storage & Tools first run",
+    "status": "FAIL",
+    "detail": "Opening category crashed in ExternalTool.find → Process.waitUntilExit while SwiftUI was rendering. Original crash 2026-10-19-082147 retained separately."
+  },
+  {
+    "case": "VI category 0 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 1 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 2 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 3 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 4 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 5 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "VI category 6 after debug",
+    "status": "PASS",
+    "detail": "Window remains alive; controls present including advanced group."
+  },
+  {
+    "case": "Cancel discards settings draft",
+    "status": "PASS"
+  },
+  {
+    "case": "List single-click folder selects without entering",
+    "status": "PASS"
+  },
+  {
+    "case": "List double-click folder with real pointer",
+    "status": "PASS",
+    "detail": "Entered Hồ sơ; breadcrumb and children changed. AX row action alone was not a physical double click."
+  },
+  {
+    "case": "List single-click file previews Unicode content",
+    "status": "PASS"
+  },
+  {
+    "case": "Default application receives Unicode temporary copy",
+    "status": "PASS",
+    "detail": "Observed own cached document in Sublime Text; source archive not opened for writing."
+  },
+  {
+    "case": "List real double-click opens file",
+    "status": "PASS"
+  },
+  {
+    "case": "Columns single-click folder only selects",
+    "status": "PASS"
+  },
+  {
+    "case": "Columns double-click folder enters",
+    "status": "FAIL"
+  },
+  {
+    "case": "Columns Return opens selected folder",
+    "status": "PASS"
+  },
+  {
+    "case": "Gallery single-click folder selects without opening",
+    "status": "PASS"
+  },
+  {
+    "case": "Gallery double-click folder enters",
+    "status": "PASS"
+  },
+  {
+    "case": "Gallery double-click opens file",
+    "status": "PASS"
+  },
+  {
+    "case": "Language change labels Save & Reopen",
+    "status": "FAIL"
+  },
+  {
+    "case": "Switch VI to EN reopens app and preserves open archive with restore-session disabled",
+    "status": "PASS",
+    "detail": "Native File/Edit/View/Go/Archive/Window/Help and browser are English; source filename remains Unicode."
+  },
+  {
+    "case": "EN settings category 0",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 1",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 2",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 3",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 4",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 5",
+    "status": "PASS"
+  },
+  {
+    "case": "EN settings category 6",
+    "status": "PASS"
+  },
+  {
+    "case": "Restore defaults affects draft and current category",
+    "status": "PASS"
+  },
+  {
+    "case": "Cancelling reset keeps English saved preferences",
+    "status": "PASS"
+  },
+  {
+    "case": "Final Columns single-click selects only",
+    "status": "PASS"
+  },
+  {
+    "case": "Final Columns double-click folder",
+    "status": "FAIL"
+  },
+  {
+    "case": "Final Archive menu grouped by Extraction, Verification, Reports",
+    "status": "PASS"
+  },
+  {
+    "case": "EN report dialog consumes CSV and source SHA-256 defaults",
+    "status": "PASS"
+  },
+  {
+    "case": "Columns double-click fixed with simultaneous row gesture",
+    "status": "PASS",
+    "detail": "Actual pointer double click entered folder on the corrected installed build."
+  },
+  {
+    "case": "Open Recent creates independent second tab",
+    "status": "PASS"
+  },
+  {
+    "case": "Integrated search finds Vietnamese names without accents",
+    "status": "PASS"
+  },
+  {
+    "case": "Switching tabs retains folder, view and separate search text",
+    "status": "PASS"
+  },
+  {
+    "case": "Focused Save & Reopen label after confirming menu selection",
+    "status": "PASS",
+    "detail": "Popup choice explicitly committed before verifying the draft."
+  },
+  {
+    "case": "EN to VI relaunch preserves two open archives",
+    "status": "PASS",
+    "detail": "Native menu and browser returned to Vietnamese; both archive tabs reopened even with session restore disabled."
+  },
+  {
+    "case": "Final stable Columns double-click folder",
+    "status": "PASS"
+  },
+  {
+    "case": "Final stable Columns double-click unselected file",
+    "status": "PASS",
+    "detail": "NSWorkspace callback assigned cached Hello.txt to the default application; validation JSON records byte hash and receiver."
+  },
+  {
+    "case": "List scroll position and folder survive tab switch",
+    "status": "PASS",
+    "before": [
+      0,
+      0.529037092544024
+    ],
+    "after": [
+      0,
+      0.5227359572029041
+    ]
+  },
+  {
+    "case": "Gallery scroll position survives tab switch",
+    "status": "PASS",
+    "before": [
+      0.1631050017327019
+    ],
+    "after": [
+      0.1631050017327019
+    ]
+  },
+  {
+    "case": "Extraction dialog consumes saved destination/enclosing/reveal defaults",
+    "status": "PASS",
+    "detail": "QA defaults prepared in the app preference domain; native sheet displays beside-archive folder, enclosing on, reveal off."
+  },
+  {
+    "case": "Extract All first native run with Office root lock file",
+    "status": "FAIL",
+    "detail": "Legacy path guard rejected ~$Office.docx; fix and regression test are in progress."
+  }
+]

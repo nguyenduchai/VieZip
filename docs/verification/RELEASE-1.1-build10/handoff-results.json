@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "10",
+  "appPackage": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build10-macOS.zip",
+  "sourcePackage": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build10-source.zip",
+  "appArchitecture": "arm64",
+  "appCRC": "PASS",
+  "appRestoredBundleBytesAndModes": "PASS",
+  "appRestoredDeepStrictSignature": "PASS",
+  "sourceCRC": "PASS",
+  "sourceFileBytes": "PASS",
+  "sourceFilesExcludingThisRecord": 433,
+  "sourceFileManifestSHA256": "2b05aab67bc79b18024aeb5e45164f8d49d01f139805b32eea55da5a5c5488c9",
+  "excluded": [
+    "build",
+    "source-review",
+    ".git",
+    "xcuserdata",
+    "generated extraction output trees",
+    "active handoff log"
+  ],
+  "archiveSHA256Companion": "/Users/admin/Documents/ChatGPT/ZipBrowser/build/ZipBrowser-1.1-build10-SHA256SUMS.txt",
+  "runtimeVerificationEvidence": "/Users/admin/Documents/ChatGPT/ZipBrowser/docs/verification/REFINED-20261020",
+  "singleOfficialRelease": true,
+  "obsoleteArtifactsMovedToTrash": 46,
+  "cleanupMovedThisRun": 0,
+  "cleanupReceipt": "/Users/admin/Documents/ChatGPT/ZipBrowser/docs/verification/RELEASE-1.1-build10/cleanup-results.json",
+  "note": "ZIP checksums are outside the source ZIP to avoid a self-referential checksum."
+}

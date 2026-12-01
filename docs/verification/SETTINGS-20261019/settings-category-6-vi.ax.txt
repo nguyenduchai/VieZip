@@ -1,0 +1,32 @@
+Window: "ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 hình ảnh
+		3 text Mở tệp nén để bắt đầu Duyệt nội dung, xem trước và giải nén các mục cần dùng.
+		4 nút Mở tệp nén…
+		5 nút Tạo ZIP mới…
+		6 text Mở gần đây
+		7 liên kết Xóa hết
+		8 hình ảnh Description: Tệp Lưu Trữ Tài Liệu Được Nén, ID: doc.zipper
+		9 liên kết Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+		10 nút Description: Đóng, Help: Xóa khỏi danh sách
+		11 hình ảnh Description: Tệp Lưu Trữ Tài Liệu Được Nén, ID: doc.zipper
+		12 liên kết Second-tab-English-test.zip
+		13 nút Description: Đóng, Help: Xóa khỏi danh sách
+		14 text …hoặc kéo thả file vào cửa sổ Sẵn sàng
+	15 thanh công cụ
+		16 text ZipBrowser
+	17 nút đóng
+	18 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	19 nút thu nhỏ
+20 menu bar
+	21 ZipBrowser
+	22 Tệp
+	23 Sửa
+	24 Xem
+	25 Điều hướng
+	26 Tệp nén
+	27 Cửa sổ
+	28 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường ZipBrowser, ID: archive-browser, Secondary Actions: Raise

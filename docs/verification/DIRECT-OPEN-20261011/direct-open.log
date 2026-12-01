@@ -1,0 +1,16 @@
+PASS: Cold open before UI selects the requested file, overriding old session
+PASS: Second file opens immediately in another tab while first file loads
+PASS: Repeated file during loading selects its existing tab
+PASS: Each tab reads the exact requested archive contents
+PASS: Reopening an existing file preserves its search, view and selection
+PASS: Symlink path selects the existing source tab
+PASS: Multiple-file request creates ordered unique tabs and selects last new file
+PASS: Unsupported file, remote URL and directory do not replace the current tab
+PASS: Mixed request opens the supported archive
+PASS: Missing file reports error in its own named tab and preserves other tabs
+PASS: Corrupt archive remains separate when a valid archive is opened next
+PASS: Closed file can be reopened in a fresh tab
+PASS: Normal launch restores valid files once; subsequent Finder file gets another tab
+PASS: Restore preference does not block direct file opening
+PASS: All opened source archives remain byte-for-byte unchanged
+ALL 15 DIRECT OPEN CHECKS PASSED

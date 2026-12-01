@@ -1,0 +1,34 @@
+{
+ "status": "PASS",
+ "passCount": 453,
+ "failCount": 0,
+ "suites": {
+  "settings": 184,
+  "menu": 27,
+  "compact-tabs": 47,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 29,
+  "regression": 12
+ },
+ "uiStructure": "PASS 57/57 (ui-structure.log)",
+ "localization": "PASS (l10n.log)",
+ "newChecks": [
+  "T6 prominent Extract toolbar item has its own glass (sharedBackgroundVisibility hidden)",
+  "W8 an open browser window is only brought forward, never re-presented with openWindow"
+ ],
+ "changes": [
+  "Extract toolbar item no longer shares a glass background with the preview toggle; the blue tint no longer spreads to the preview toggle (stuck when opening at launch, flicker when the system regrouped)",
+  "Removed the second ToolbarSpacer that the system ignored",
+  "AppDelegate.presentBrowser: visible or miniaturized window is only brought forward; openWindow only when the window is closed",
+  "Browser window animationBehavior = .none so the system re-presentation on each Finder/Open With open no longer shrinks/blanks the window"
+ ],
+ "sourceFilesChangedSinceBuild29": [
+  "VieZip.xcodeproj/project.pbxproj",
+  "VieZip/ContentView.swift",
+  "VieZip/VieZipApp.swift",
+  "scripts/check-ui-structure.py"
+ ],
+ "note": "Window-only screenshots (screencapture -l) of the running test build were taken by Claude for three opening scenarios."
+}

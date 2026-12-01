@@ -1,0 +1,36 @@
+{
+ "status": "PASS",
+ "passCount": 455,
+ "failCount": 0,
+ "suites": {
+  "settings": 180,
+  "menu": 27,
+  "compact-tabs": 54,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 28,
+  "regression": 12
+ },
+ "uiStructure": "PASS 55/55 (ui-structure.log); self-test re-introduced 5 layout defects (D1, D4, C3, C4, C5) in scratch copies and all were caught",
+ "localization": "PASS (l10n/localization-results.json, 223 compiler-discovered UI keys, none missing); 6 new L10n keys added to vi/en catalogs",
+ "newChecks": [
+  "UI rules D1-D4 (tokens: fonts, row heights, tab strip, sheet sizes) and C1-C6 (shared context menu, primary action in Columns, Gallery sort order, no permanent read-only label, cancellable open)",
+  "Folder kind finds folders (real and inferred) by their own name; hidden folders stay hidden",
+  "Folders stay first for every sort column and direction",
+  "Cancelling an open publishes nothing late and returns an empty first tab to the start screen"
+ ],
+ "changes": [
+  "DesignTokens.swift: spacing, radius, row heights, tab strip, bar, sheet sizes and fixed fonts; Settings keeps its reviewed sizes via named tokens",
+  "Tab row 48 -> 40 pt (capsule 32, items 26)",
+  "Bottom bar: path keeps priority, one status zone (progress > selection > count, preparing spinner), read-only info moved into the format badge help",
+  "Search row: scope segmented first, one Filters menu with count, removable filter chips, truncation warning on its own line; Folder kind",
+  "Columns: width fits each column, stretch capped at 1.5x; double click via system primary action",
+  "One EntryContextMenu for List, Columns and Gallery (Open, Open With, Quick Look, Extract, Info, Share, Copy Path; multi-selection); Gallery follows table sort; folders first",
+  "Preview: zoom/font controls float at the card's bottom-right; Cancel while extracting files > 8 MB; opening overlay shows the name with Cancel",
+  "Empty states use ContentUnavailableView; sheets use 560 / 720x560; welcome recents use the observed list"
+ ],
+ "runtimeSmokeTest": "Installed build 27: archives opened in Columns, Gallery and List; Gallery relaunch produced 28 JPEG thumbnails; quit via Apple Event; no crash report",
+ "afterRun": "Only the build number changed after the test runs.",
+ "note": "Visual check not performed by Claude (computer-use access declined). Layout changes need review from screenshots."
+}

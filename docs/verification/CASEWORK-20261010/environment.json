@@ -1,0 +1,18 @@
+{
+  "testingPeriod": "2026-10-10 to 2026-10-11",
+  "architecture": "arm64",
+  "macOS": "27.0.1",
+  "macOSBuild": "26A434",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "7zip": "7-Zip (z) 26.03 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03",
+  "unar": "v1.10.7",
+  "toolLocations": {
+    "7zz": "/opt/homebrew/bin/7zz",
+    "lsar": "/opt/homebrew/bin/lsar",
+    "unar": "/opt/homebrew/bin/unar"
+  },
+  "sourceBaseline": "2b6efca",
+  "workingBranch": "codex/content-browser",
+  "signedRelease": "1.1 (3), ad hoc local",
+  "fixtureData": "synthetic and pinned upstream libarchive test data; no user case documents"
+}

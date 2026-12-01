@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "comparison": "build 5 source before change versus build 6 source after change, both swiftc -O on same machine",
+  "scope": "Core metadata listing, index readiness and folder tree; excludes process launch and UI rendering. Cold means application memory cache invalidated, not OS disk cache.",
+  "statistics": "Median of three runs per fixture/version; timer polls at 8 ms for first open and 1 ms for cached open. Sub-millisecond results are not interpreted as exact UI speed.",
+  "fixtures": [
+    {
+      "fixture": "long-comment.zip",
+      "entries": 100,
+      "runsPerVersion": 3,
+      "openColdMS": {
+        "before": 21.79,
+        "after": 17.298,
+        "reductionPercent": 20.61
+      },
+      "openCachedMS": {
+        "before": 9.879,
+        "after": 2.089,
+        "reductionPercent": 78.85
+      },
+      "mainActorMaxTickGapMS": {
+        "before": 11.633,
+        "after": 10.075,
+        "reductionPercent": 13.39
+      },
+      "folderTreeMS": {
+        "before": 0.125,
+        "after": 0.0,
+        "reductionPercent": 99.92
+      },
+      "listingMS": {
+        "before": 10.787,
+        "after": 3.577,
+        "reductionPercent": 66.84
+      }
+    },
+    {
+      "fixture": "many-files.zip",
+      "entries": 20000,
+      "runsPerVersion": 3,
+      "openColdMS": {
+        "before": 1205.144,
+        "after": 1094.691,
+        "reductionPercent": 9.17
+      },
+      "openCachedMS": {
+        "before": 609.307,
+        "after": 2.117,
+        "reductionPercent": 99.65
+      },
+      "mainActorMaxTickGapMS": {
+        "before": 568.843,
+        "after": 10.162,
+        "reductionPercent": 98.21
+      },
+      "folderTreeMS": {
+        "before": 18.97,
+        "after": 0.0,
+        "reductionPercent": 100.0
+      },
+      "listingMS": {
+        "before": 485.256,
+        "after": 357.937,
+        "reductionPercent": 26.24
+      }
+    },
+    {
+      "fixture": "many-folders.zip",
+      "entries": 4000,
+      "runsPerVersion": 3,
+      "openColdMS": {
+        "before": 6503.693,
+        "after": 553.171,
+        "reductionPercent": 91.49
+      },
+      "openCachedMS": {
+        "before": 6125.421,
+        "after": 2.096,
+        "reductionPercent": 99.97
+      },
+      "mainActorMaxTickGapMS": {
+        "before": 6395.283,
+        "after": 10.127,
+        "reductionPercent": 99.84
+      },
+      "folderTreeMS": {
+        "before": 5962.749,
+        "after": 0.0,
+        "reductionPercent": 100.0
+      },
+      "listingMS": {
+        "before": 98.74,
+        "after": 74.672,
+        "reductionPercent": 24.37
+      }
+    },
+    {
+      "fixture": "small.zip",
+      "entries": 100,
+      "runsPerVersion": 3,
+      "openColdMS": {
+        "before": 10.093,
+        "after": 10.109,
+        "reductionPercent": -0.16
+      },
+      "openCachedMS": {
+        "before": 3.748,
+        "after": 2.113,
+        "reductionPercent": 43.61
+      },
+      "mainActorMaxTickGapMS": {
+        "before": 10.077,
+        "after": 10.092,
+        "reductionPercent": -0.15
+      },
+      "folderTreeMS": {
+        "before": 0.149,
+        "after": 0.0,
+        "reductionPercent": 99.92
+      },
+      "listingMS": {
+        "before": 3.417,
+        "after": 3.03,
+        "reductionPercent": 11.35
+      }
+    }
+  ],
+  "fixtureSHA256": {
+    "small.zip": "80f8c64c1e4e2656e2c2166ac55ef3071aee95e69ad85098701b7dead3018e67",
+    "many-files.zip": "1232b8a27b849be0c4438fb0d2b67b3335f7b42de5db075ae23c63e184fd4650",
+    "many-folders.zip": "ca08817437525a5dcf70f5f635401d210fbecfd0db8c63a03c4c3d52ff65a422",
+    "long-comment.zip": "fd0f267cdbcbb19512acc1043f73544a310188731911d80f75a9c34c0bb48ed5"
+  },
+  "benchmarkBinarySHA256": {
+    "before": "f498c36bb7052b758380476aef6f2055c170d49b522ce99776f176dff117b1d0",
+    "after": "5a56e5b87e82967f04dc7a0c73ff8d273b2ed6fada600734521cc3dbe4629138"
+  }
+}

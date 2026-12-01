@@ -1,0 +1,25 @@
+Filtering the log data using "subsystem == "com.example.ZipBrowser" AND category == "Scroll""
+Timestamp               Ty Process[PID:TID]
+2026-10-19 17:42:03.664 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=688.500000
+2026-10-19 17:42:04.907 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=columns savedY=-1.000000 height=705.500000
+2026-10-19 17:42:04.907 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=-1.000000 height=673.000000
+2026-10-19 17:42:06.245 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=-1.000000 height=673.000000
+2026-10-19 17:42:10.161 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=688.500000
+2026-10-19 17:42:10.860 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=columns savedY=-1.000000 height=705.500000
+2026-10-19 17:42:10.861 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=-1.000000 height=673.000000
+2026-10-19 17:42:10.861 Db ZipBrowser[88938:ad761] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=0.000000 height=673.000000
+2026-10-19 22:13:50.234 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=688.500000
+2026-10-19 22:13:57.246 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=columns savedY=-1.000000 height=705.500000
+2026-10-19 22:13:57.246 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=-1.000000 height=673.000000
+2026-10-19 22:14:02.620 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=-1.000000 height=673.000000
+2026-10-19 22:14:18.985 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=688.500000
+2026-10-19 22:14:24.666 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=columns savedY=-1.000000 height=705.500000
+2026-10-19 22:14:24.667 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=-1.000000 height=673.000000
+2026-10-19 22:14:24.667 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=column-list savedY=673.000000 height=673.000000
+2026-10-19 22:14:36.700 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=705.500000
+2026-10-19 22:14:52.756 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=688.500000
+2026-10-19 22:14:53.467 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=678.000000 height=705.500000
+2026-10-19 22:15:04.188 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=gallery savedY=-1.000000 height=705.500000
+2026-10-19 22:15:12.446 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=list savedY=-1.000000 height=688.500000
+2026-10-19 22:15:13.156 Db ZipBrowser[33147:fd1f6] [com.example.ZipBrowser:Scroll] Connect kind=gallery savedY=706.000000 height=705.500000
+

@@ -1,0 +1,41 @@
+{
+  "zipOpen": {
+    "fixture": "build/open-fixtures (synthetic)",
+    "unit": "ms",
+    "note": "list+normalize and prepareIndex, swiftc -O, single run",
+    "many-files.zip (20,000 files)": {
+      "before": {
+        "normalizeIncludingList": 502,
+        "prepareIndex": 629,
+        "encryptionScan": 39
+      },
+      "after": {
+        "normalizeIncludingList": 462,
+        "prepareIndex": 303,
+        "encryptionScan": 2
+      }
+    },
+    "many-folders.zip (4,000 folders)": {
+      "before": {
+        "normalizeIncludingList": 79,
+        "prepareIndex": 446,
+        "encryptionScan": 7
+      },
+      "after": {
+        "normalizeIncludingList": 65,
+        "prepareIndex": 215,
+        "encryptionScan": 0
+      }
+    }
+  },
+  "zipDateParity": {
+    "zipFiles": 43,
+    "entriesCompared": 24481,
+    "differencesFromLibarchive": 0,
+    "note": "Includes Info-ZIP UT fields with odd seconds and 7-Zip NTFS fields; macOS libarchive ignores NTFS, so the parser does too."
+  },
+  "foldEquivalence": {
+    "samples": 40016,
+    "mismatchesAgainstPreviousImplementation": 0
+  }
+}

@@ -1,0 +1,13 @@
+Created 4 open-time fixtures
+small.zip run 1: open 10ms cached 3ms main gap 10ms tree 0ms
+small.zip run 2: open 10ms cached 3ms main gap 10ms tree 0ms
+small.zip run 3: open 8ms cached 3ms main gap 8ms tree 0ms
+many-files.zip run 1: open 1206ms cached 609ms main gap 582ms tree 18ms
+many-files.zip run 2: open 1205ms cached 610ms main gap 568ms tree 18ms
+many-files.zip run 3: open 1199ms cached 607ms main gap 554ms tree 18ms
+many-folders.zip run 1: open 6542ms cached 6125ms main gap 6434ms tree 5928ms
+many-folders.zip run 2: open 6151ms cached 6369ms main gap 6042ms tree 6058ms
+many-folders.zip run 3: open 6503ms cached 6113ms main gap 6395ms tree 5962ms
+long-comment.zip run 1: open 21ms cached 9ms main gap 11ms tree 0ms
+long-comment.zip run 2: open 22ms cached 10ms main gap 12ms tree 0ms
+long-comment.zip run 3: open 21ms cached 9ms main gap 11ms tree 0ms

@@ -1,0 +1,61 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Chung Ngôn ngữ, khởi động và lịch sử mở tệp. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			16 text Ngôn ngữ ứng dụng
+			17 hình ảnh Description: Địa Cầu, ID: globe
+			18 text Ngôn ngữ Áp dụng cho giao diện, menu và hộp thoại sau khi mở lại.
+			19 nút bật lên Description: Ngôn ngữ, Value: Tiếng Việt, ID: settings.language
+			20 text Khi mở ứng dụng Khôi phục các tab
+			21 nút chuyển đổi Description: Khôi phục các tab, Value: off, ID: settings.restore
+			22 text Mở lại tệp nén của phiên trước. Khi không có phiên cũ
+			23 nút bật lên Description: Khi không có phiên cũ, Value: Màn hình bắt đầu, ID: settings.startup
+			24 text Tệp gần đây Ghi lịch sử mở tệp Mới
+			25 nút chuyển đổi Description: Ghi lịch sử mở tệp, Value: off, ID: settings.recordRecent
+			26 text Tắt để không ghi thêm đường dẫn vào lịch sử. Số tệp gần đây
+			27 nút bật lên (disabled) Description: Số tệp gần đây, Value: 10, ID: settings.recents
+			28 text Value: Khi mở ứng dụng Số tab khôi phục tối đa Mới Tránh mở quá nhiều hồ sơ khi khởi động., ID: settings.advanced
+			29 nút bật lên (disabled) Description: Số tab khôi phục tối đa, Value: 10 tab, ID: settings.advanced
+			30 text Value: Ứng dụng mở mặc định Chỉ thay đổi những định dạng bạn chọn khi bấm Đặt mặc định., ID: settings.advanced
+			31 hộp kiểm Description: ZIP, Value: 1, ID: settings.advanced
+			32 hộp kiểm Description: RAR, Value: 0, ID: settings.advanced
+			33 hộp kiểm Description: 7Z, Value: 0, ID: settings.advanced
+			34 hộp kiểm Description: TAR, Value: 0, ID: settings.advanced
+			35 tam giác hiển thị Description: Nâng cao, Value: on, ID: settings.advanced
+			36 nút Description: Đặt mặc định…, ID: settings.advanced
+			37 thanh cuộn (settable, float) 0
+				38 chỉ báo giá trị (settable, float) 0
+				39 nút mũi tên tăng dần
+				40 nút mũi tên giảm dần
+				41 nút trang tăng dần
+				42 nút trang giảm dần
+		43 liên kết Khôi phục nhóm…
+		44 nút Hủy
+		45 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	46 nút đóng
+	47 nút thu phóng (disabled)
+	48 text Cài đặt ZipBrowser
+49 menu bar
+	50 ZipBrowser
+	51 Tệp
+	52 Sửa
+	53 Xem
+	54 Điều hướng
+	55 Tệp nén
+	56 Cửa sổ
+	57 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

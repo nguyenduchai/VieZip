@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "12",
+  "appPackage": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build12-macOS.zip",
+  "sourcePackage": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build12-source.zip",
+  "appArchitecture": "arm64",
+  "appCRC": "PASS",
+  "appRestoredBundleBytesAndModes": "PASS",
+  "appRestoredDeepStrictSignature": "PASS",
+  "sourceCRC": "PASS",
+  "sourceFileBytes": "PASS",
+  "sourceFilesExcludingThisRecord": 471,
+  "sourceFileManifestSHA256": "6b8b06415f60a5e4e2a22e8af22fb5bea2ab3b8db59ff687b24aefe4776b5a7b",
+  "excluded": [
+    "build",
+    "source-review",
+    ".git",
+    "xcuserdata",
+    "generated extraction output trees",
+    "active handoff log"
+  ],
+  "archiveSHA256Companion": "/Users/admin/Documents/Phan_Mem/ZipBrowser/build/ZipBrowser-1.1-build12-SHA256SUMS.txt",
+  "runtimeVerificationEvidence": "/Users/admin/Documents/Phan_Mem/ZipBrowser/docs/verification/PERF-P1-20261111",
+  "singleOfficialRelease": true,
+  "obsoleteArtifactsMovedToTrash": 4,
+  "cleanupMovedThisRun": 4,
+  "cleanupReceipt": "/Users/admin/Documents/Phan_Mem/ZipBrowser/docs/verification/RELEASE-1.1-build12/cleanup-results.json",
+  "note": "ZIP checksums are outside the source ZIP to avoid a self-referential checksum."
+}

@@ -1,0 +1,45 @@
+{
+ "status": "PASS",
+ "passCount": 453,
+ "failCount": 0,
+ "suites": {
+  "settings": 184,
+  "menu": 27,
+  "compact-tabs": 47,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 29,
+  "regression": 12
+ },
+ "uiStructure": "PASS 60/60 (ui-structure.log)",
+ "localization": "PASS (l10n.log)",
+ "newChecks": [
+  "R1 column widths are not observed (drag does not rebuild the window)",
+  "R2 column ideal widths follow the last drag, not a value frozen at init",
+  "R3 width is measured before the column-width modifier (outside it pins the column)"
+ ],
+ "changes": [
+  "Preview (inspector) column is user-resizable again: .onGeometryChange moved before .inspectorColumnWidth / .navigationSplitViewColumnWidth (outside it pinned the column at its ideal width)",
+  "Ideal widths read the last dragged width; Workspace.sidebarWidth/previewWidth are @ObservationIgnored",
+  "Preview column maximum raised from 560 to 760 pt",
+  "release_maintenance.py also moves Xcode default DerivedData (VieZip-*/ZipBrowser-*) owned by this project or empty",
+  "check.sh removes its temporary regression build on exit",
+  "All scripts/test-*.sh remove their temporary test builds on exit (TMPDIR viezip-*-build, build/open-checks)"
+ ],
+ "sourceFilesChangedSinceBuild30": [
+  "VieZip.xcodeproj/project.pbxproj",
+  "VieZip/ContentView.swift",
+  "VieZip/Workspace.swift",
+  "scripts/check-ui-structure.py",
+  "scripts/check.sh",
+  "scripts/release_maintenance.py",
+  "scripts/test-casework.sh",
+  "scripts/test-compact-tabs.sh",
+  "scripts/test-direct-open.sh",
+  "scripts/test-menu.sh",
+  "scripts/test-open-optimization.sh",
+  "scripts/test-settings.sh",
+  "scripts/test-unicode.sh"
+ ]
+}

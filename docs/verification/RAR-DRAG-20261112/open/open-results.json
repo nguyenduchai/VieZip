@@ -1,0 +1,70 @@
+{
+  "cases" : [
+    {
+      "case" : "Prepared index retains Unicode and infers parents of nested empty directories",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Prepared visible\/full trees respect hidden ancestors and toggling",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Prepared search index finds decomposed Vietnamese names",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Reopen reuses complete prepared entries\/tree without changing behavior",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Symlink aliases use the same source fingerprint",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Same-size content change with restored mtime invalidates the cached listing",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Fingerprint mismatch prevents publishing a stale cache snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Refresh explicitly rebuilds the source snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Cancelled index preparation stops without publishing a snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Rapid open replacement keeps the latest requested archive",
+      "status" : "PASS"
+    },
+    {
+      "case" : "20,000-entry preparation keeps MainActor tick gap below 250 ms",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Prepared cache stays within the entry\/directory budget",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Five-archive cache evicts the least recently used snapshot",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Maximum ZIP comment and embedded false footer signature retain all entries",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Truncated ZIP footer\/comment is rejected rather than silently opened",
+      "status" : "PASS"
+    },
+    {
+      "case" : "Opening, searching, refresh and caching preserve source archive bytes",
+      "status" : "PASS"
+    }
+  ],
+  "count" : 16,
+  "status" : "PASS"
+}

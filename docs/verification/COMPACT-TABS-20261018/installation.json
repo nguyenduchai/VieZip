@@ -1,0 +1,11 @@
+{
+  "previousBuild": "7",
+  "previousAppBackup": "/Users/admin/Library/Application Support/ZipBrowser/Backups/ZipBrowser-before-build8-20261018-233433.app",
+  "status": "PASS",
+  "version": "1.1",
+  "build": "8",
+  "installedApp": "/Applications/ZipBrowser.app",
+  "releaseBytesModesSymlinks": "PASS",
+  "deepStrictSignature": "PASS",
+  "updatedAt": "20261018-234826"
+}

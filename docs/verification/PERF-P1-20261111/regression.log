@@ -1,0 +1,31 @@
+ZipBrowser/ArchiveModel.swift:851:83: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+842 |         }
+843 |         preparingFileCount += 1
+844 |         Task { @MainActor in
+    |              |- note: 'self' implicitly strongly captured here
+    |              `- note: add 'self' as a capture list item to silence
+845 |             defer { self.preparingFileCount -= 1 }
+846 |             do {
+    :
+849 |                 guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+850 |                 TemporaryDocumentLease.protect(url, application:application)
+851 |                 let reportOpenError:@MainActor @Sendable (String)->Void = { [weak self] message in self?.errorMessage=message }
+    |                                                                                   |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                                                   `- note: explicitly assign the capture list item to silence
+852 |                 NSWorkspace.shared.open([url],withApplicationAt:application,configuration:NSWorkspace.OpenConfiguration()) { running, error in
+853 |                     if error == nil { TemporaryDocumentLease.update(url,running:running) }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+PASS: folder selection, empty folder, source preserved
+PASS: full extraction and completion eligibility
+PASS: conflict prompt before writing
+PASS: keep both and Unicode filenames
+PASS: skip conflicts keeps originals
+PASS: replace existing file after extraction
+PASS: folder collision preserves subtree
+PASS: cancellation before writing
+PASS: unsafe paths rejected before writing
+PASS: destination symlinks rejected
+PASS: Unicode selection and compound archive suffix
+PASS: navigation, per-tab state, search scope
+ALL 12 REGRESSION CHECKS PASSED

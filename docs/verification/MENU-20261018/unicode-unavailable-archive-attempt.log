@@ -1,0 +1,2 @@
+Prepared 22 controlled ZIP encoding fixtures
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: main.ArchiveReaderError.openFailed("The operation couldn’t be completed. No such file or directory")

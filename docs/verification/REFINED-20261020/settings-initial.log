@@ -1,0 +1,24 @@
+ZipBrowser/ArchiveModel.swift:690:39: error: call to main actor-isolated static method 'approveOpening(_:preferences:confirmation:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+681 | 
+682 |     /// Mở file bằng app mặc định của macOS. Double-click thư mục = điều hướng vào.
+683 |     func openEntry(_ entry: ArchiveEntry) {
+    |          `- note: add '@MainActor' to make instance method 'openEntry' part of global actor 'MainActor'
+684 |         if entry.isDirectory {
+685 |             navigate(to: entry.path)
+    :
+688 |         do {
+689 |             let url = try extractedURL(for: entry)
+690 |             guard BrowserActionPolicy.approveOpening(url) else { return }
+    |                                       `- error: call to main actor-isolated static method 'approveOpening(_:preferences:confirmation:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+691 |             guard let application=NSWorkspace.shared.urlForApplication(toOpen:url) else { throw CocoaError(.fileReadUnsupportedScheme) }
+692 |             TemporaryDocumentLease.protect(url, application:application)
+
+ZipBrowser/BrowserPreferences.swift:181:28: note: calls to static method 'approveOpening(_:preferences:confirmation:)' from outside of its actor context are implicitly asynchronous
+179 |         return [[0xfe,0xed,0xfa,0xce],[0xce,0xfa,0xed,0xfe],[0xfe,0xed,0xfa,0xcf],[0xcf,0xfa,0xed,0xfe],[0xca,0xfe,0xba,0xbe],[0xbe,0xba,0xfe,0xca]].contains(bytes)
+180 |     }
+181 |     @MainActor static func approveOpening(_ url:URL,preferences:BrowserPreferences = .current,confirmation:((URL)->Bool)? = nil)->Bool {
+    |                            `- note: calls to static method 'approveOpening(_:preferences:confirmation:)' from outside of its actor context are implicitly asynchronous
+182 |         guard preferences.bool("confirmExecutable"),isExecutableOrScript(url) else { return true }
+183 |         if let confirmation { return confirmation(url) }
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>

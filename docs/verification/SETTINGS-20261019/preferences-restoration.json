@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "domain": "com.example.ZipBrowser",
+  "originalPreferenceValuesRestoredExactly": true,
+  "originalKeyCount": 36,
+  "removedOnlyQACreatedPreferenceKeys": 4,
+  "privateBackupPath": "/Users/admin/Library/Application Support/ZipBrowser/TestBackups/settings-20261019/preferences-before-ui.plist",
+  "appStoppedBeforeRestore": true,
+  "fileAssociationsChangedByQA": false
+}

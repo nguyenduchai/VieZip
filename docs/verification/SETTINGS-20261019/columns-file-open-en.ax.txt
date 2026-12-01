@@ -1,0 +1,63 @@
+Window: "Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip", App: ZipBrowser.
+0 standard window Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: archive-browser, Secondary Actions: Raise
+	1 container
+		2 button Description: Back, Help: Previous Folder, ID: chevron.left
+		3 button (disabled) Description: Forward, Help: Next Folder, ID: chevron.right
+		4 button Description: Archive, Help: Go to Root Folder, ID: archivebox
+		5 text Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Value: All Contents
+		6 image Description: Forward, ID: chevron.right
+		7 link Hồ sơ
+		8 scroll area Secondary Actions: Scroll Left, Scroll Right
+			9 image Description: Archive, ID: archivebox
+			10 text Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip 3
+			11 image Description: Move, ID: folder
+			12 text Hồ sơ 2
+			13 scroll area
+				14 list
+					15 row (selectable) Value: Danh sách dài, Description: Move
+Forward
+					16 row (selected) Value: Hồ sơ, Description: Move
+Forward
+					17 row (selectable) Description: Plain Text Document, Value: Hello.txt
+			18 scroll area
+				19 list
+					20 row (selectable) Value: Thư mục con, Description: Move
+Forward
+					21 row (selected) Description: Plain Text Document, Value: Tài liệu.txt
+			22 image Description: Plain Text Document, ID: doc.text.fill
+			23 text Tài liệu.txt Text  •  67 bytes  •  19 Oct 2026 at 08:18
+			24 button Description: Decrease Text Size, Help: Smaller Text
+			25 text 12pt
+			26 button Description: Increase Text Size, Help: Larger Text
+			27 scroll area
+				28 text ZipBrowser QA only. Văn bản tiếng Việt.
+Accent test hồ sơ
+					29 text ZipBrowser QA only. Văn bản tiếng Việt.
+Accent test hồ sơ
+			30 scroll bar (settable, float) 1
+				31 value indicator (settable, float) 1
+				32 increment arrow button
+				33 decrement arrow button
+				34 increment page button
+				35 decrement page button
+		36 text ZIP Read only • 4 folders • 84 files • Selected 1: 67 bytes Total: 2 KB
+	37 toolbar
+		38 container Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Secondary Actions: Remove from toolbar
+			39 container
+				40 button (selected) Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip
+				41 button Description: Close tab Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, Help: Ho-so-thu-nghiem-tieng-Viet-rat-dai-2026.zip, ID: xmark
+			42 button Description: Open New Tab, Help: Open Archive in a New Tab (⌘T), ID: plus
+			43 search text field (settable) Description: Search current tab, Help: Search Current Tab (⌘F), Placeholder: Search archive, ID: archive-search
+				44 button Search
+	45 close button
+	46 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	47 minimize button
+48 menu bar
+	49 ZipBrowser
+	50 File
+	51 Edit
+	52 View
+	53 Go
+	54 Archive
+	55 Window
+	56 Help

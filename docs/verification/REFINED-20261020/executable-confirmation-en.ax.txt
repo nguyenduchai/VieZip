@@ -1,0 +1,17 @@
+Window: "", App: ZipBrowser.
+0 dialog Description: alert, Secondary Actions: Raise
+	1 image ZipBrowser alert
+	2 text Open a file that can run code? “Review.command” is an application, script, or executable. Continue only if you trust its source.
+	3 button Continue opening, ID: action-button-2
+	4 button Cancel, ID: action-button-1
+5 menu bar
+	6 ZipBrowser
+	7 File
+	8 Edit
+	9 View
+	10 Go
+	11 Archive
+	12 Window
+	13 Help
+
+The focused UI element is 0 dialog Description: alert, Secondary Actions: Raise

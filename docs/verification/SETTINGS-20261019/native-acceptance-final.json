@@ -1,0 +1,174 @@
+{
+  "scope": "Final native acceptance by user flow; historical failures remain in native-observations-final.json",
+  "passGroups": 16,
+  "skipGroups": 2,
+  "partialGroups": 1,
+  "unresolvedFailures": 0,
+  "checks": [
+    {
+      "case": "Settings categories in Vietnamese and English",
+      "status": "PASS",
+      "evidence": [
+        "settings-category-0-vi-final.ax.txt",
+        "settings-category-6-vi-final.ax.txt",
+        "settings-category-0-en.ax.txt",
+        "settings-category-6-en.ax.txt",
+        "settings-general-vi-final.jpg"
+      ],
+      "detail": "All seven category snapshots are present; advanced groups expanded during testing."
+    },
+    {
+      "case": "Draft Save Cancel and reset category",
+      "status": "PASS",
+      "evidence": [
+        "native-observations-final.json"
+      ],
+      "detail": "Native focused flows plus automated persistence coverage."
+    },
+    {
+      "case": "Saved appearance controls",
+      "status": "PASS",
+      "evidence": [
+        "native-saved-appearance-validation.json"
+      ],
+      "detail": "Saved dark theme, compact rows and 14pt values."
+    },
+    {
+      "case": "Language relaunch VI to EN to VI",
+      "status": "PASS",
+      "evidence": [
+        "language-save-reopen-en.ax.txt",
+        "native-observations-final.json"
+      ],
+      "detail": "Existing archives preserved across relaunch with restore-session disabled."
+    },
+    {
+      "case": "Classified native menus",
+      "status": "PASS",
+      "evidence": [
+        "native-observations-final.json"
+      ],
+      "detail": "VI/EN menus and extraction, verification, reports groups inspected."
+    },
+    {
+      "case": "List single select and double-open folder/file",
+      "status": "PASS",
+      "evidence": [
+        "native-observations-final.json"
+      ],
+      "detail": "Real pointer double click; Unicode preview and default application."
+    },
+    {
+      "case": "Columns single select and double-open folder/file",
+      "status": "PASS",
+      "evidence": [
+        "columns-double-file-final.ax.txt",
+        "columns-default-open-validation.json"
+      ],
+      "detail": "Final simultaneous row gesture and stable column width."
+    },
+    {
+      "case": "Gallery single select and double-open folder/file",
+      "status": "PASS",
+      "evidence": [
+        "native-observations-final.json"
+      ],
+      "detail": "Real pointer double click."
+    },
+    {
+      "case": "Independent tabs and integrated accent-insensitive search",
+      "status": "PASS",
+      "evidence": [
+        "native-observations-final.json"
+      ],
+      "detail": "Distinct folder, view and query per tab."
+    },
+    {
+      "case": "List scroll restoration",
+      "status": "PASS",
+      "evidence": [
+        "native-scroll-final.json",
+        "list-scroll-release.ax.txt"
+      ],
+      "detail": "Final exact normalized value=0.402393844400114."
+    },
+    {
+      "case": "Columns scroll restoration",
+      "status": "PASS",
+      "evidence": [
+        "native-scroll-final.json",
+        "columns-scroll-final.ax.txt",
+        "native-scroll-diagnostic.log"
+      ],
+      "detail": "Final exact normalized value=0.3896931094383324."
+    },
+    {
+      "case": "Gallery scroll restoration",
+      "status": "PASS",
+      "evidence": [
+        "native-scroll-final.json",
+        "gallery-scroll-release.ax.txt"
+      ],
+      "detail": "Final exact normalized value=0.1631050017327019."
+    },
+    {
+      "case": "Extraction defaults from saved preferences",
+      "status": "PASS",
+      "evidence": [
+        "extraction-defaults-final.ax.txt"
+      ],
+      "detail": "Destination, enclosing folder and reveal defaults."
+    },
+    {
+      "case": "Native Extract All and unchanged source",
+      "status": "PASS",
+      "evidence": [
+        "extraction-result-final.ax.txt",
+        "native-extraction-validation.json"
+      ],
+      "detail": "91 items; 87 files independently byte-compared; source hash unchanged."
+    },
+    {
+      "case": "English native CSV export",
+      "status": "PASS",
+      "evidence": [
+        "export-catalog-en.csv",
+        "report-export-validation.json"
+      ],
+      "detail": "89 rows; UTF-8; English headers; source hash matches."
+    },
+    {
+      "case": "QA cleanup and original preferences",
+      "status": "PASS",
+      "evidence": [
+        "native-cleanup.json",
+        "preferences-restoration.json"
+      ],
+      "detail": "Only own disposable document tabs closed; original preference dictionary restored exactly."
+    },
+    {
+      "case": "Change OS file associations via UI",
+      "status": "SKIP",
+      "evidence": [
+        "preferences-restoration.json"
+      ],
+      "detail": "Intentionally did not change personal file associations during QA."
+    },
+    {
+      "case": "Finder extension activation and Services via Finder UI",
+      "status": "SKIP",
+      "evidence": [
+        "release-build.log"
+      ],
+      "detail": "Extension built and signed; activation/Services not freshly exercised."
+    },
+    {
+      "case": "Manual UI test of every settings combination",
+      "status": "PARTIAL",
+      "evidence": [
+        "settings-results.json"
+      ],
+      "detail": "All 38 controls persisted/validated automatically; native coverage of representative flows and all categories."
+    }
+  ]
+}

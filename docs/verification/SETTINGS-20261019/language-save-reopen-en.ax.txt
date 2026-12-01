@@ -1,0 +1,44 @@
+Window: "ZipBrowser Settings", App: ZipBrowser.
+0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Settings General Changes take effect only when you save.
+		3 button Description: General, ID: settings.category.0
+		4 button Description: Browsing & Tabs, ID: settings.category.1
+		5 button Description: Appearance, ID: settings.category.2
+		6 button Description: Search & Preview, ID: settings.category.3
+		7 button Description: Extraction, ID: settings.category.4
+		8 button Description: Reports, ID: settings.category.5
+		9 button Description: Storage & Tools, ID: settings.category.6
+		10 text 1.1 · Build 9
+		11 scroll area
+			12 text Language Applies to the interface, menus and dialogs after reopening.
+			13 pop up button Description: Language, Value: Tiếng Việt, ID: settings.language
+			14 text Restore Tabs
+			15 toggle button Description: Restore Tabs, Value: off, ID: settings.restore
+			16 text Reopen archives from the previous session. Without a Previous Session
+			17 pop up button Description: Without a Previous Session, Value: Welcome Screen, ID: settings.startup
+			18 text Recent Files Limit
+			19 pop up button Description: Recent Files Limit, Value: 10, ID: settings.recents
+			20 text Default Application Only selected formats change when you click Set Default.
+			21 checkbox Description: ZIP, Value: 1
+			22 checkbox Description: RAR, Value: 0
+			23 checkbox Description: 7Z, Value: 0
+			24 checkbox Description: TAR, Value: 0
+			25 button Set Default…
+		26 link Restore Defaults…
+		27 button Cancel
+		28 button Description: Save & Reopen, ID: settings.save
+	29 close button
+	30 zoom button (disabled)
+	31 text ZipBrowser Settings
+32 menu bar
+	33 ZipBrowser
+	34 File
+	35 Edit
+	36 View
+	37 Go
+	38 Archive
+	39 Window
+	40 Help
+
+The focused UI element is 0 standard window ZipBrowser Settings, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise

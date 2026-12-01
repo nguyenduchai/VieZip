@@ -1,0 +1,55 @@
+Window: "Cài đặt ZipBrowser", App: ZipBrowser.
+0 cửa sổ thông thường Cài đặt ZipBrowser, ID: com_apple_SwiftUI_Settings_window, Secondary Actions: Raise
+	1 container
+		2 text ZipBrowser Lưu trữ & công cụ Giới hạn cache và quản lý công cụ hỗ trợ. Sử dụng
+		3 nút Description: Chung, ID: settings.category.0
+		4 hình ảnh Description: Tìm Kiếm, ID: magnifyingglass
+		5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search
+		6 nút Description: Duyệt tệp & tab, ID: settings.category.1
+		7 nút Description: Giao diện, ID: settings.category.2
+		8 nút Description: Tìm kiếm & xem trước, ID: settings.category.3
+		9 text Tác vụ
+		10 nút Description: Giải nén, ID: settings.category.4
+		11 nút Description: Báo cáo, ID: settings.category.5
+		12 text Hệ thống
+		13 nút Description: Lưu trữ & công cụ, ID: settings.category.6
+		14 text 1.1 · Build 10
+		15 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			16 text Tệp tạm & cache Giữ tệp tạm trong Bỏ qua tài liệu đang mở bằng ứng dụng khác.
+			17 nút bật lên Description: Giữ tệp tạm trong, Value: 7 ngày, ID: settings.tempDays
+			18 text Giới hạn tệp tạm
+			19 nút bật lên Description: Giới hạn tệp tạm, Value: 2 GB, ID: settings.tempBudget
+			20 text Giới hạn cache ảnh
+			21 nút bật lên Description: Giới hạn cache ảnh, Value: 512 MB, ID: settings.thumbBudget
+			22 tam giác hiển thị Description: Nâng cao, Value: on
+			23 text Công cụ hỗ trợ Tìm công cụ hỗ trợ Không tự tải hoặc cài thêm công cụ.
+			24 nút bật lên Description: Tìm công cụ hỗ trợ, Value: Tự động, ID: settings.toolSearch
+			25 text Chưa chọn thư mục công cụ
+				26 text Chưa chọn thư mục công cụ
+			27 nút Chọn thư mục công cụ…
+			28 text Công cụ hiện có lsar /opt/homebrew/bin/lsar unar /opt/homebrew/bin/unar 7zz /opt/homebrew/bin/7zz 7z Chưa tìm thấy
+			29 nút Dọn tệp tạm chưa dùng
+			30 nút Xóa cache ảnh
+			31 thanh cuộn (settable, float) 0
+				32 chỉ báo giá trị (settable, float) 0
+				33 nút mũi tên tăng dần
+				34 nút mũi tên giảm dần
+				35 nút trang tăng dần
+				36 nút trang giảm dần
+		37 liên kết Khôi phục nhóm…
+		38 nút Hủy
+		39 nút (disabled) Description: Lưu thay đổi, ID: settings.save
+	40 nút đóng
+	41 nút thu phóng (disabled)
+	42 text Cài đặt ZipBrowser
+43 menu bar
+	44 ZipBrowser
+	45 Tệp
+	46 Sửa
+	47 Xem
+	48 Điều hướng
+	49 Tệp nén
+	50 Cửa sổ
+	51 Trợ giúp
+
+The focused UI element is 5 trường văn bản (settable) Placeholder: Tìm trong cài đặt…, ID: settings.search

@@ -1,0 +1,261 @@
+{
+  "status": "PASS",
+  "count": 36,
+  "platform": "macOS 27.0.1 / Apple Silicon arm64",
+  "method": "Native macOS app via cua_repl AX and screenshots; synthetic fixtures only",
+  "scope": "Observed cases during implementation/debug cycle. Final-bundle cases explicitly tagged; earlier unaffected flows retained with stage tags. Initial failures are preserved separately.",
+  "cases": [
+    {
+      "id": "GUI-01",
+      "case": "Welcome launches without archive search",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Welcome shows Open/Create, with no archive search field."
+    },
+    {
+      "id": "GUI-02",
+      "case": "Open from CmdO",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Native Open panel appears; archive 01 opens from a selected item."
+    },
+    {
+      "id": "GUI-03",
+      "case": "Single archive tab and short full title",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Native screenshot shows full short Vietnamese filename and .zip on one visible tab."
+    },
+    {
+      "id": "GUI-04",
+      "case": "Breadcrumb avoids archive title duplication",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Root label is Tất cả nội dung; archive full name remains in tooltip."
+    },
+    {
+      "id": "GUI-05",
+      "case": "CmdT opens another native panel",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "CmdT opens native picker while existing query remains in its archive."
+    },
+    {
+      "id": "GUI-06",
+      "case": "Four archives open as separate tabs",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Opening archives 02,03,04 with archive 01 already open produces exactly four tabs."
+    },
+    {
+      "id": "GUI-07",
+      "case": "NFD Vietnamese title",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Tab 04 and full-name menu retain decomposed Vietnamese characters; rendered glyphs are readable."
+    },
+    {
+      "id": "GUI-08",
+      "case": "CmdF focuses native search",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "AX focus moves to archive-search; existing query is selected."
+    },
+    {
+      "id": "GUI-09",
+      "case": "CmdF replaces existing query",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Query tab 04 is replaced by tab 01 without appending."
+    },
+    {
+      "id": "GUI-10",
+      "case": "Accent-insensitive Unicode search",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Exact query de nghi yields Đề nghị.txt."
+    },
+    {
+      "id": "GUI-11",
+      "case": "Search only selected archive",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Query tab 01 in archive 04 returns zero, although archive 01 is open elsewhere."
+    },
+    {
+      "id": "GUI-12",
+      "case": "Per-tab query retained",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Switch from archive 04 to archive 01 restores de nghi; back to 04 restores tab 04."
+    },
+    {
+      "id": "GUI-13",
+      "case": "Clear is scoped to selected tab",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Clearing archive 01 query does not remove archive 04 query."
+    },
+    {
+      "id": "GUI-14",
+      "case": "Plus button opens picker",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Native plus button opens archive picker."
+    },
+    {
+      "id": "GUI-15",
+      "case": "12 archives with duplicate suppression",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Opening all 12 fixtures with four already open produces 12, not 16, tabs."
+    },
+    {
+      "id": "GUI-16",
+      "case": "Complete all-tabs menu",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "List includes full archive names, selected checkmark, total and Close other tabs."
+    },
+    {
+      "id": "GUI-17",
+      "case": "Select hidden tab",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Selecting 07 from list brings its tab into visible range and displays Chỉ thuộc tab 07.txt."
+    },
+    {
+      "id": "GUI-18",
+      "case": "Zoomed native layout",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Native zoom reflows more visible tabs and keeps search at right without overlap."
+    },
+    {
+      "id": "GUI-19",
+      "case": "1000-point native window",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Saved frame fixture 1000x700 restores a native 2000px-wide Retina capture with three tabs, selected title wider, search on right."
+    },
+    {
+      "id": "GUI-20",
+      "case": "Session restoration with 12 archives",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Relaunch restores exactly 12 fixture tabs; no extra window or duplicate tabs observed."
+    },
+    {
+      "id": "GUI-21",
+      "case": "Unicode preview",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Selected text file 07 displays exact Vietnamese payload in preview."
+    },
+    {
+      "id": "GUI-22",
+      "case": "Selected extraction scope",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "CmdE opens extraction sheet for one selected file, not all three."
+    },
+    {
+      "id": "GUI-23",
+      "case": "Extraction output readback",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Completion reports one extracted item; independent ZIP readback verifies exactly one output and matching bytes."
+    },
+    {
+      "id": "GUI-24",
+      "case": "Find disabled in modal sheet",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "View menu Find is disabled while extraction options sheet is presented."
+    },
+    {
+      "id": "GUI-25",
+      "case": "Find disabled in Settings",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "View menu Find is disabled while Settings owns focus."
+    },
+    {
+      "id": "GUI-26",
+      "case": "Close Settings preserves archives",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "CmdW closes Settings and returns to existing browser with 12 tabs."
+    },
+    {
+      "id": "GUI-27",
+      "case": "Columns from View menu",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Columns renders folder and file columns while compact header remains present."
+    },
+    {
+      "id": "GUI-28",
+      "case": "Folder breadcrumb and native back",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Selecting Hồ sơ shows folder crumb and children; Back button returns to root."
+    },
+    {
+      "id": "GUI-29",
+      "case": "Gallery and search from gallery",
+      "status": "PASS",
+      "stage": "post-focus-fix",
+      "observation": "Gallery renders grid; CmdF query finds Đề nghị.txt in results list."
+    },
+    {
+      "id": "GUI-30",
+      "case": "Inactive tail tab close regression",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "At 12 tabs, close inactive 10; total becomes 11 and selected 12 remains visible and loaded."
+    },
+    {
+      "id": "GUI-31",
+      "case": "Selected tail tab close regression",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Close selected 12; total becomes 10 and surviving 11 is selected with correct file list."
+    },
+    {
+      "id": "GUI-32",
+      "case": "CmdW during search focus",
+      "status": "PASS",
+      "stage": "after-stable-ids",
+      "observation": "At ten tabs, select first, focus search, close with CmdW; next archive selected, old query absent, count nine."
+    },
+    {
+      "id": "GUI-33",
+      "case": "Close other tabs from all-tabs menu",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "Action changes ten tabs to one surviving selected archive; single tab remains visible."
+    },
+    {
+      "id": "GUI-34",
+      "case": "Last close returns clean welcome",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "CmdW while search focused closes final archive; welcome has no query, search, tab strip or breadcrumb."
+    },
+    {
+      "id": "GUI-35",
+      "case": "Reopen after last close",
+      "status": "PASS",
+      "stage": "final-bundle",
+      "observation": "CmdO from welcome opens 01 again; CmdF and de nghi work on new native search field."
+    },
+    {
+      "id": "GUI-36",
+      "case": "Accessible full names per tab",
+      "status": "PASS",
+      "stage": "after-accessibility-fix",
+      "observation": "AX exposes separate containers and full select/close labels for each visible tab; no inherited first-tab label."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "sourceArchivesUnchanged": 9,
+  "extractedFilesByteCompared": 83,
+  "allBytesMatch": true,
+  "cancelLargeExtractionCreatesNoOutput": true,
+  "disabledHistoryPreservesOriginalOrderAndCount": true
+}

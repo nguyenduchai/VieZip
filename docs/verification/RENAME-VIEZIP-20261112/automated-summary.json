@@ -1,0 +1,31 @@
+{
+ "status": "PASS",
+ "passCount": 453,
+ "failCount": 0,
+ "suites": {
+  "settings": 184,
+  "menu": 27,
+  "compact-tabs": 47,
+  "direct-open": 15,
+  "casework": 115,
+  "unicode": 24,
+  "open": 29,
+  "regression": 12
+ },
+ "uiStructure": "PASS 55/55 (ui-structure.log)",
+ "localization": "PASS (l10n/localization-results.json, errors [])",
+ "newChecks": [
+  "Expired temp files left under the ZipBrowser name are cleaned",
+  "A live ZipBrowser-era lease still protects its cache",
+  "ZipBrowser settings migrate without overwriting VieZip values",
+  "ZipBrowser settings migrate only once"
+ ],
+ "changes": [
+  "App renamed ZipBrowser -> VieZip: project folder, source folder, Xcode project/target, app bundle, display name, Finder Service/extension menu text, localized strings",
+  "Bundle IDs com.example.VieZip and com.example.VieZip.QuickExtract",
+  "PreferenceMigration copies com.example.ZipBrowser settings once, never overwriting VieZip values; the old domain is kept",
+  "TempJanitor and leases also handle ZipBrowser-named temp data",
+  "release_maintenance.py treats ZipBrowser artifacts (old /Applications app, ZipBrowser-* packages, old DerivedData) as previous releases"
+ ],
+ "note": "Visual check not performed by Claude (computer-use access declined)."
+}

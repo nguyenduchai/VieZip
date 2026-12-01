@@ -1,0 +1,151 @@
+{
+  "optimization" : "swiftc -O",
+  "runs" : [
+    {
+      "entries" : 100,
+      "file" : "small.zip",
+      "folderTreeMS" : 0.1924458,
+      "listingMS" : 3.821958,
+      "mainActorMaxTickGapMS" : 10.077208000000001,
+      "normalizeMS" : 4.517334,
+      "openCachedMS" : 3.5830829999999998,
+      "openColdMS" : 10.192375,
+      "readerInitMS" : 0.3125,
+      "run" : 1
+    },
+    {
+      "entries" : 100,
+      "file" : "small.zip",
+      "folderTreeMS" : 0.1428625,
+      "listingMS" : 3.1010840000000002,
+      "mainActorMaxTickGapMS" : 10.08075,
+      "normalizeMS" : 0.97233400000000003,
+      "openCachedMS" : 3.7475000000000001,
+      "openColdMS" : 10.093,
+      "readerInitMS" : 0.17920800000000001,
+      "run" : 2
+    },
+    {
+      "entries" : 100,
+      "file" : "small.zip",
+      "folderTreeMS" : 0.1487667,
+      "listingMS" : 3.4173749999999998,
+      "mainActorMaxTickGapMS" : 8.9337499999999999,
+      "normalizeMS" : 1.0681670000000001,
+      "openCachedMS" : 3.8983340000000002,
+      "openColdMS" : 8.9404170000000001,
+      "readerInitMS" : 0.167708,
+      "run" : 3
+    },
+    {
+      "entries" : 20000,
+      "file" : "many-files.zip",
+      "folderTreeMS" : 18.970483300000001,
+      "listingMS" : 479.96804200000003,
+      "mainActorMaxTickGapMS" : 582.308042,
+      "normalizeMS" : 142.12183300000001,
+      "openCachedMS" : 609.30666699999995,
+      "openColdMS" : 1206.832083,
+      "readerInitMS" : 0.28812500000000002,
+      "run" : 1
+    },
+    {
+      "entries" : 20000,
+      "file" : "many-files.zip",
+      "folderTreeMS" : 18.9678167,
+      "listingMS" : 485.25574999999998,
+      "mainActorMaxTickGapMS" : 568.84308399999998,
+      "normalizeMS" : 146.768,
+      "openCachedMS" : 610.47179200000005,
+      "openColdMS" : 1205.1439170000001,
+      "readerInitMS" : 0.81433299999999997,
+      "run" : 2
+    },
+    {
+      "entries" : 20000,
+      "file" : "many-files.zip",
+      "folderTreeMS" : 18.979099999999999,
+      "listingMS" : 492.88841600000001,
+      "mainActorMaxTickGapMS" : 554.91662499999995,
+      "normalizeMS" : 144.39687499999999,
+      "openCachedMS" : 607.93754200000001,
+      "openColdMS" : 1199.4565,
+      "readerInitMS" : 0.27987499999999998,
+      "run" : 3
+    },
+    {
+      "entries" : 4000,
+      "file" : "many-folders.zip",
+      "folderTreeMS" : 5928.2907875000001,
+      "listingMS" : 97.184124999999995,
+      "mainActorMaxTickGapMS" : 6434.846125,
+      "normalizeMS" : 10.806749999999999,
+      "openCachedMS" : 6125.4210830000002,
+      "openColdMS" : 6542.4090409999999,
+      "readerInitMS" : 0.42354199999999997,
+      "run" : 1
+    },
+    {
+      "entries" : 4000,
+      "file" : "many-folders.zip",
+      "folderTreeMS" : 6058.0615458000002,
+      "listingMS" : 98.739542,
+      "mainActorMaxTickGapMS" : 6042.8087079999996,
+      "normalizeMS" : 11.066417,
+      "openCachedMS" : 6369.8158329999997,
+      "openColdMS" : 6151.86625,
+      "readerInitMS" : 0.34312500000000001,
+      "run" : 2
+    },
+    {
+      "entries" : 4000,
+      "file" : "many-folders.zip",
+      "folderTreeMS" : 5962.7494500000003,
+      "listingMS" : 102.766375,
+      "mainActorMaxTickGapMS" : 6395.2829590000001,
+      "normalizeMS" : 11.288042000000001,
+      "openCachedMS" : 6113.4639580000003,
+      "openColdMS" : 6503.6928330000001,
+      "readerInitMS" : 0.92254199999999997,
+      "run" : 3
+    },
+    {
+      "entries" : 100,
+      "file" : "long-comment.zip",
+      "folderTreeMS" : 0.12322090000000001,
+      "listingMS" : 10.786583,
+      "mainActorMaxTickGapMS" : 11.568375,
+      "normalizeMS" : 0.90725,
+      "openCachedMS" : 9.8787090000000006,
+      "openColdMS" : 21.683333999999999,
+      "readerInitMS" : 6.3147919999999997,
+      "run" : 1
+    },
+    {
+      "entries" : 100,
+      "file" : "long-comment.zip",
+      "folderTreeMS" : 0.1246834,
+      "listingMS" : 10.583875000000001,
+      "mainActorMaxTickGapMS" : 12.113333000000001,
+      "normalizeMS" : 0.89775000000000005,
+      "openCachedMS" : 10.600042,
+      "openColdMS" : 22.264125,
+      "readerInitMS" : 6.4155420000000003,
+      "run" : 2
+    },
+    {
+      "entries" : 100,
+      "file" : "long-comment.zip",
+      "folderTreeMS" : 0.12607499999999999,
+      "listingMS" : 12.369583,
+      "mainActorMaxTickGapMS" : 11.633167,
+      "normalizeMS" : 0.89566699999999999,
+      "openCachedMS" : 9.8063339999999997,
+      "openColdMS" : 21.789625000000001,
+      "readerInitMS" : 6.6250830000000001,
+      "run" : 3
+    }
+  ],
+  "scope" : "Core metadata listing, index readiness and folder tree; excludes process launch and UI rendering. Cold means application memory cache invalidated, not OS disk cache.",
+  "status" : "PASS"
+}
