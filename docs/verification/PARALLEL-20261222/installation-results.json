@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "version": "1.1",
+  "build": "34",
+  "installed": "/Applications/VieZip.app",
+  "installedEqualsSignedBuildBytesModesLinks": true,
+  "deepStrictSignature": "PASS",
+  "signing": "local ad-hoc; not notarized",
+  "architecture": "arm64",
+  "previousBuild": "moved to Trash with restore-map.json (~/.Trash/VieZip-build33-replaced-20261222-210543)",
+  "tool": "scripts/finalize-build.py",
+  "at": "2026-12-22T21:05:43"
+}
