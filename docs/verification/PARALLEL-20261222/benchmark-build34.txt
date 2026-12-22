@@ -1,0 +1,22 @@
+list100k 408.55 ms
+index100k 504.36 ms
+fold100k 24.79 ms
+filter100k 14.25 ms
+ hits 13609
+expandAll100k 791.14 ms
+list100k 383.19 ms
+index100k 511.17 ms
+fold100k 24.71 ms
+filter100k 14.23 ms
+ hits 13609
+expandAll100k 805.73 ms
+ done 10050
+extract small10k.zip 4428.35 ms
+verify small10k.zip 67.41 ms
+ m 1896
+content 'nghiep vu' 1269.56 ms
+ m 0
+content 'khong co tu nay' 284.0 ms
+ done 25
+extract big.zip 288.06 ms
+verify big.zip 232.75 ms

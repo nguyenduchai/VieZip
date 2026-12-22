@@ -316,6 +316,109 @@ struct OpenOptimizationChecks {
         try require(searchModel.searchResults == nil, "Clearing search kept stale results")
         pass("Background name search matches synchronous filtering and column order")
 
+        // Tách đường dẫn nhanh phải cho đúng kết quả của NSString, kể cả đường dẫn bất thường.
+        let parts = ["a", "Hồ sơ", "Hồ sơ".decomposedStringWithCanonicalMapping, ".", "..", ".DS_Store", "..txt", "x.", "x.TXT", "x.t t",
+                     "tar.gz", "~$a.docx", "~", "", "ảnh.Đuôi", ".a.b", "a.b.C7", "👍.png", "e\u{301}/", "/"]
+        var pathsChecked = 0
+        for a in parts { for b in parts { for c in parts {
+            for path in [a, a + "/" + b, a + "/" + b + "/" + c] {
+                let ns = path as NSString, parent = ns.deletingLastPathComponent
+                let entry = ArchiveEntry(path: path, isDirectory: false, size: 0, compressedSize: 0)
+                try require(entry.name == ns.lastPathComponent && entry.parentPath == (parent == "." ? "" : parent)
+                            && entry.fileExtension == (ns.lastPathComponent as NSString).pathExtension.lowercased(),
+                            "Path split differs for \(path.debugDescription)")
+                pathsChecked += 1
+            }
+        } } }
+        pass("Fast path splitting equals NSString rules (\(pathsChecked) paths)")
+
+        for value in (1..<0x3000).compactMap({ Unicode.Scalar(UInt32($0)) }) {
+            for text in [String(scalar: value), "a" + String(scalar: value) + "Ệ", "e" + String(scalar: value)] {
+                try require(Array(ArchiveModel.foldVietnamese(text).utf8) == Array(ArchiveModel.foldThroughNormalization(text).utf8),
+                            "Folding differs for U+\(String(value.value, radix: 16))")
+            }
+        }
+        let phrase = "QUYẾT ĐỊNH khởi tố số 12 — Nguyễn Thị Ý"
+        for text in [phrase, phrase.decomposedStringWithCanonicalMapping, phrase + " 👍"] {
+            let folded = ArchiveModel.foldVietnamese(text)
+            try require(ArchiveModel.foldedContains(folded, "quyet dinh khoi to") && ArchiveModel.foldedContains(folded, "nguyen thi y")
+                        && ArchiveModel.foldedContains(folded, "") && !ArchiveModel.foldedContains(folded, "quyet dinhx"), "Folded search wrong")
+        }
+        pass("Fast Vietnamese folding equals full normalization, NFC and NFD")
+
+        // Sắp xếp với khóa UTF-16 phải trùng localizedStandardCompare trực tiếp.
+        let names = (0..<4000).map { _ in "\(["Hồ sơ", "ho so", "Ảnh", "ảnh", "Đơn", "don", "file", "File"].randomElement()!) \(Int.random(in: 0...300))/\(Int.random(in: 0...20)).txt" }
+        let sortable = Array(Set(names)).map { ArchiveEntry(path: $0, isDirectory: false, size: 0, compressedSize: 0) }
+        for ascending in [true, false] {
+            let wanted: ComparisonResult = ascending ? .orderedAscending : .orderedDescending
+            try require(ArchiveEntry.finderSorted(sortable, by: \.path, ascending: ascending).map(\.path)
+                        == sortable.map(\.path).sorted { $0.localizedStandardCompare($1) == wanted }, "Finder order differs")
+        }
+        pass("UTF-16 keyed sorting equals Finder order in both directions")
+
+        let treeModel = ArchiveModel()
+        treeModel.open(url: try fixture("tree.zip", paths: ["Hồ sơ 10/a.txt", "Hồ sơ 2/a.txt", "Hồ sơ 1/B 11/x.txt", "Hồ sơ 1/B 3/x.txt"]))
+        try await settle(treeModel)
+        try require(treeModel.folderTree.map(\.name) == ["Hồ sơ 1", "Hồ sơ 2", "Hồ sơ 10"]
+                    && treeModel.folderTree[0].children.map(\.name) == ["B 3", "B 11"]
+                    && treeModel.children(of: "").map(\.name) == treeModel.folderTree.map(\.name), "Sidebar order differs from the list")
+        pass("Sidebar folder tree uses the same natural order as the file list")
+
+        // Giải nén song song: đúng byte, giao đúng thứ tự, tên chỉ khác hoa/thường không mất tệp.
+        let manyPaths = (0..<700).map { "Thư mục \($0 % 9)/Tệp \($0).txt" }
+        let manyURL = try fixture("parallel.zip", paths: manyPaths)
+        let manyReader = try ZipArchiveReader(url: manyURL)
+        let manyEntries = try manyReader.listEntries()
+        func extractAll(_ name: String, _ url: URL, policy: ExtractionConflictPolicy = .keepBoth) async throws -> ExtractionResult {
+            let reader = try ZipArchiveReader(url: url)
+            return try await ExtractionService.run(
+                reader: reader, archiveURL: url, allEntries: try reader.listEntries(),
+                options: ExtractionOptions(selectedPaths: nil, destination: root.appendingPathComponent(name),
+                                           createEnclosingFolder: false, conflictPolicy: policy, reveal: false),
+                cancelled: { false }, progress: { _, _ in })
+        }
+        let orderDir = root.appendingPathComponent("parallel-order")
+        try fm.createDirectory(at: orderDir, withIntermediateDirectories: true)
+        var asked: [String] = [], given: [String] = []
+        let ordered = Array(manyEntries.reversed())
+        try manyReader.extractBatch(ordered, to: orderDir, cancellation: WorkCancellation(),
+                                    willExtract: { asked.append($0.path) }, didExtract: { entry, _ in given.append(entry.path) })
+        try require(asked == ordered.map(\.path) && given == asked, "Parallel extraction delivered out of order")
+        let casePaths = manyPaths.prefix(40) + ["Trùng/A.txt", "Trùng/a.txt", "Trùng/B.txt", "Trùng/b.txt"]
+        let caseURL = try fixture("case-only.zip", paths: Array(casePaths))
+        for (name, url, count) in [("parallel-out", manyURL, manyPaths.count), ("case-out", caseURL, casePaths.count)] {
+            let items = try await extractAll(name, url).report.items.filter { !$0.entry.isDirectory }
+            for item in items {
+                try require(item.status == "Đã giải nén" && (try Data(contentsOf: item.target!)) == Data("Fixture \(item.entry.path)".utf8),
+                            "Parallel extraction wrote wrong bytes: \(item.entry.path)")
+            }
+            try require(items.count == count, "Parallel extraction lost files")
+        }
+        pass("Parallel extraction keeps order, exact bytes and case-only duplicate names")
+
+        // Một mục hỏng ở giữa: báo đúng mục, mục trước đã xong, mục sau chưa xử lý; kiểm tra toàn vẹn cũng báo mục đó.
+        let brokenURL = root.appendingPathComponent("broken.zip")
+        var brokenBytes = try Data(contentsOf: manyURL)
+        let needle = Data("Fixture Thư mục 3/Tệp 300.txt".utf8)
+        let hit = brokenBytes.range(of: needle)!
+        brokenBytes[hit.lowerBound] ^= 0xFF
+        try brokenBytes.write(to: brokenURL)
+        do { _ = try await extractAll("broken-out", brokenURL); throw Failure.failed("Corrupt entry extracted") } catch let failure as ExtractionFailure {
+            let items = failure.report.items
+            let bad = items.firstIndex { $0.status == "Lỗi" }
+            try require(bad.map { items[$0].entry.path } == "Thư mục 3/Tệp 300.txt", "Wrong failed entry")
+            try require(items[..<bad!].allSatisfy { $0.status == "Đã giải nén" } && items[(bad! + 1)...].allSatisfy { $0.status == "Chưa xử lý" },
+                        "Items around the failure misreported")
+            try require(!fm.fileExists(atPath: root.appendingPathComponent("broken-out/Thư mục 3/Tệp 300.txt").path), "Corrupt file committed")
+        }
+        do { _ = try ArchiveVerification.test(url: brokenURL, password: nil); throw Failure.failed("Corrupt archive verified") }
+        catch let error as CaseworkError { try require(error.localizedDescription.contains("Tệp 300.txt"), "Verification named the wrong entry") }
+        let ticks = Ticks()
+        let verified = try ArchiveVerification.test(url: manyURL, password: nil) { done, total in ticks.add(done, total) }
+        try require(verified.checkedFiles == manyPaths.count && ticks.values.count == manyPaths.count
+                    && Set(ticks.values) == Set(1...manyPaths.count) && ticks.total == manyPaths.count, "Verification progress wrong")
+        pass("Corrupt entry is reported exactly by parallel extraction and verification, with real progress")
+
         // Đọc vào RAM (ảnh thu nhỏ) cho đúng các byte như giải nén ra đĩa, ở mọi engine.
         let casework = build.appendingPathComponent("casework-fixtures")
         var dataArchives = [dittoZIP] + ["stored.zip", "deflate.zip", "zip64-entry.zip", "payload.7z", "payload.tar",
@@ -467,4 +570,13 @@ struct OpenOptimizationChecks {
         try data.write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
         print("ALL \(results.count) OPEN OPTIMIZATION CHECKS PASSED")
     }
+}
+
+private extension String { init(scalar: Unicode.Scalar) { self = String(Character(scalar)) } }
+
+private final class Ticks: @unchecked Sendable {
+    private let lock = NSLock()
+    private(set) var values: [Int] = []
+    private(set) var total = 0
+    func add(_ done: Int, _ total: Int) { lock.lock(); values.append(done); self.total = total; lock.unlock() }
 }

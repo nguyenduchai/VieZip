@@ -6,10 +6,10 @@
 
 **Trình duyệt tệp nén native cho macOS — xem, tìm, kiểm tra và giải nén an toàn, không bao giờ sửa tệp gốc.**
 
-![Phiên bản](https://img.shields.io/badge/phi%C3%AAn%20b%E1%BA%A3n-1.1%20(build%2033)-blue)
+![Phiên bản](https://img.shields.io/badge/phi%C3%AAn%20b%E1%BA%A3n-1.1%20(build%2034)-blue)
 ![macOS](https://img.shields.io/badge/macOS-26%2B-black?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)
-![Kiểm thử](https://img.shields.io/badge/ki%E1%BB%83m%20th%E1%BB%AD-464%20PASS-brightgreen)
+![Kiểm thử](https://img.shields.io/badge/ki%E1%BB%83m%20th%E1%BB%AD-470%20PASS-brightgreen)
 ![Ngôn ngữ](https://img.shields.io/badge/giao%20di%E1%BB%87n-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%7C%20English-lightgrey)
 
 [**⬇️ Tải VieZip cho macOS**](https://github.com/nguyenduchai/VieZip/releases/latest)
@@ -100,7 +100,7 @@ xcodebuild -project VieZip.xcodeproj -scheme VieZip -configuration Release -deri
 
 ## Kiểm thử
 
-Bản build 33 đạt **464/464 ca tự động** và **65/65 kiểm tra cấu trúc giao diện**:
+Bản build 34 đạt **470/470 ca tự động** và **65/65 kiểm tra cấu trúc giao diện**:
 
 | Bộ kiểm thử | Số ca | Lệnh |
 |---|---:|---|
@@ -108,7 +108,7 @@ Bản build 33 đạt **464/464 ca tự động** và **65/65 kiểm tra cấu t
 | Cài đặt | 190 | `zsh ./scripts/test-settings.sh` |
 | Nghiệp vụ & lỗi | 115 | `./scripts/test-casework.sh` |
 | Hàng tab gọn | 47 | `zsh ./scripts/test-compact-tabs.sh` |
-| Tối ưu mở tệp | 29 | `./scripts/test-open-optimization.sh` |
+| Tối ưu mở tệp, giải nén, tìm kiếm | 35 | `./scripts/test-open-optimization.sh` |
 | Menu | 27 | `zsh ./scripts/test-menu.sh` |
 | Unicode | 24 | `./scripts/test-unicode.sh` |
 | Mở trực tiếp | 20 | `./scripts/test-direct-open.sh` |
@@ -117,7 +117,7 @@ Bản build 33 đạt **464/464 ca tự động** và **65/65 kiểm tra cấu t
 
 Các script compile lõi Swift cùng ZIPFoundation, tự tạo fixture riêng (không dùng hồ sơ thật) và tự xóa bản biên dịch kiểm thử khi chạy xong. Bộ nghiệp vụ cần Python 3, `7zz`/`7z` và `lsar`/`unar`. Đo hiệu năng mở tệp bằng `./scripts/benchmark-open.sh`.
 
-Bằng chứng kiểm thử của từng đợt nằm trong [`docs/verification/`](docs/verification/), mới nhất là [`RESUME-START-20261201`](docs/verification/RESUME-START-20261201/).
+Bằng chứng kiểm thử của từng đợt nằm trong [`docs/verification/`](docs/verification/), mới nhất là [`PARALLEL-20261222`](docs/verification/PARALLEL-20261222/).
 
 ## Cấu trúc dự án
 
@@ -183,7 +183,7 @@ Bỏ `--publish` để chỉ tạo và kiểm tra DMG trong `build/release/`. C�
 
 - 📘 [Hướng dẫn sử dụng](docs/HuongDanSuDung.md) (viết cho build 10; phần chức năng vẫn đúng, một số mô tả vị trí nút và tab đã cũ)
 - 📌 [Phạm vi nghiệp vụ đã chốt](docs/PHAM_VI_CHOT_NGHIEP_VU.md)
-- 📊 [Đánh giá tổng thể giao diện và thuật toán (build 25–28)](docs/bao-cao/BAO_CAO_DANH_GIA_TONG_THE.md)
+- 📊 [Đánh giá tổng thể giao diện và thuật toán (build 25–28, 34)](docs/bao-cao/BAO_CAO_DANH_GIA_TONG_THE.md)
 - 🗃️ Báo cáo theo build:
   [Thanh bên tinh gọn (10)](docs/bao-cao/BAO_CAO_SETTING_TINH_GON.md) ·
   [Cài đặt & ngôn ngữ (9)](docs/bao-cao/BAO_CAO_CAI_DAT_VA_NGON_NGU.md) ·
@@ -200,7 +200,8 @@ Bỏ `--publish` để chỉ tạo và kiểm tra DMG trong `build/release/`. C�
 
 | Build | Ngày | Nội dung chính |
 |---|---|---|
-| **33** | 01/12/2026 | Mở lại đúng thư mục/tệp đã xem; màn hình bắt đầu mới với lưới thẻ “Tiếp tục duyệt” |
+| **34** | 22/12/2026 | Giải nén và kiểm tra ZIP song song, tìm kiếm và lập chỉ mục nhanh hơn; cây thư mục xếp đúng thứ tự số, dung lượng thư mục đang chọn, nút “Hiện trong Finder” |
+| 33 | 01/12/2026 | Mở lại đúng thư mục/tệp đã xem; màn hình bắt đầu mới với lưới thẻ “Tiếp tục duyệt” |
 | 30–32 | 19/11/2026 | Kéo giãn lại vùng xem trước, sửa thanh công cụ, màn hình bắt đầu mới |
 | 29 | 12/11/2026 | Đổi tên **ZipBrowser → VieZip**; tự chép cài đặt từ `com.example.ZipBrowser` |
 | 25–28 | 12/11/2026 | Tối ưu hiệu suất mở/xem trước/tìm kiếm, chuẩn hóa giao diện, dọn mã |

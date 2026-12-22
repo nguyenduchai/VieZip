@@ -137,8 +137,34 @@ func createExclusiveFile(at url: URL) throws -> FileHandle {
     return FileHandle(fileDescriptor: fd, closeOnDealloc: true)
 }
 
+/// Như trên, tạo thư mục cha khi chưa có. Thường thư mục đã có sẵn nên chỉ tốn một lệnh open cho mỗi tệp.
+func createExclusiveFileMakingParent(at url: URL) throws -> FileHandle {
+    do { return try createExclusiveFile(at: url) } catch let error as POSIXError where error.code == .ENOENT {
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        return try createExclusiveFile(at: url)
+    }
+}
+
+extension Date {
+    /// Giá trị cho `futimens`/`utimensat`: giữ nguyên giờ truy cập, chỉ đặt ngày sửa.
+    var modificationTimes: [timespec] {
+        let time = timeIntervalSince1970
+        let seconds = time.rounded(.down)
+        return [timespec(tv_sec: 0, tv_nsec: Int(UTIME_OMIT)),
+                timespec(tv_sec: Int(clamping: Int64(exactly: seconds) ?? 0), tv_nsec: Int((time - seconds) * 1_000_000_000))]
+    }
+}
+
+/// Đặt quyền và ngày sửa ngay trên tệp đang ghi (không mở/tra lại đường dẫn cho từng tệp).
+func applyMetadata(to handle: FileHandle, permissions: UInt16? = nil, modified: Date?) throws {
+    let descriptor = handle.fileDescriptor
+    if let permissions, fchmod(descriptor, mode_t(permissions)) != 0 { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+    if let modified, futimens(descriptor, modified.modificationTimes) != 0 { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+}
+
 /// Chuẩn chung cho mọi bộ đọc archive.
-protocol ArchiveReader: Sendable {    var password: String? { get set }
+protocol ArchiveReader: Sendable {
+    var password: String? { get set }
     /// Liệt kê toàn bộ entries trong archive.
     func listEntries() throws -> [ArchiveEntry]
     /// Giải nén 1 entry ra thư mục đích, trả về URL file kết quả.
@@ -458,11 +484,13 @@ struct ZipArchiveReader: ArchiveReader {
             return try LibArchiveReader(url: url, password: password).extract(entry: entry, to: directory, cancellation: cancellation)
         }
         let archive = try Archive(url: url, accessMode: .read)
-        try Self.write(zipEntry(entry.path, in: archive), of: archive, entry: entry, to: dest, cancellation: cancellation)
+        try Self.write(zipEntry(entry.path, in: archive), of: archive, entry: entry, to: dest, check: cancellation.check)
         return dest
     }
 
-    /// Một lượt: quét mã hóa một lần, mở archive một lần, tra mục theo bảng tên.
+    /// Một lượt: quét mã hóa một lần, tra mục theo bảng vị trí. Mỗi mục ZIP nén độc lập nên được giải nén
+    /// song song trên các nhân; kết quả vẫn được giao tuần tự đúng thứ tự `entries`, nên báo cáo,
+    /// mục lỗi và Hủy giống hệt cách làm từng tệp.
     func extractBatch(_ entries: [ArchiveEntry], to directory: URL, cancellation: WorkCancellation,
                       willExtract: (ArchiveEntry) throws -> Void,
                       didExtract: (ArchiveEntry, URL) throws -> Void) throws {
@@ -477,14 +505,50 @@ struct ZipArchiveReader: ArchiveReader {
                 files, to: directory, cancellation: cancellation, willExtract: willExtract, didExtract: didExtract)
         }
         let archive = try Archive(url: url, accessMode: .read)
-        for entry in files {
-            try cancellation.check()
-            try willExtract(entry)
+        let offsets = lookup.centralOffsets(url: url, archive: archive)
+        @Sendable func produce(_ entry: ArchiveEntry, from archive: Archive, check: () throws -> Void) throws -> URL {
+            try check()
             try ExtractionPlan.validate(entry.path)
             guard !entry.isLink else { throw ArchiveReaderError.extractionFailed(String(localized: "Không giải nén liên kết: \(entry.path)", bundle:L10n.bundle, locale:L10n.locale)) }
             let dest = directory.appendingPathComponent(entry.path)
-            try Self.write(zipEntry(entry.path, in: archive), of: archive, entry: entry, to: dest, cancellation: cancellation)
-            try didExtract(entry, dest)
+            var found = offsets?[entry.path].flatMap { archive.entry(atCentralDirectoryOffset: $0) }
+            if found?.path != entry.path { found = archive[entry.path] }
+            try Self.write(found, of: archive, entry: entry, to: dest, check: check)
+            return dest
+        }
+        // Hai tên chỉ khác hoa/thường trùng chỗ trong thư mục tạm: phải giao xong tệp trước mới ghi được tệp sau.
+        let distinct = Set(files.map { $0.path.precomposedStringWithCanonicalMapping.lowercased() }).count == files.count
+        let workers = distinct ? min(files.count, max(1, min(8, ProcessInfo.processInfo.activeProcessorCount))) : 1
+        guard workers > 1 else {
+            for entry in files {
+                try willExtract(entry)
+                try didExtract(entry, try produce(entry, from: archive, check: cancellation.check))
+            }
+            return
+        }
+        let queue = OrderedExtraction(sizes: files.map(\.size))
+        let group = DispatchGroup()
+        for _ in 0..<workers {
+            DispatchQueue.global(qos: .userInitiated).async(group: group) { [url] in
+                // Mỗi luồng có con trỏ đọc riêng trên tệp nén.
+                let own = Result { try Archive(url: url, accessMode: .read) }
+                while let index = queue.claim() {
+                    queue.finish(index, Result {
+                        try produce(files[index], from: try own.get()) {
+                            try cancellation.check()
+                            if queue.isStopped { throw CancellationError() }
+                        }
+                    })
+                }
+            }
+        }
+        // Chờ mọi luồng dừng hẳn trước khi trả về: nơi gọi sẽ xóa thư mục tạm.
+        defer { queue.stop(); group.wait() }
+        for (index, entry) in files.enumerated() {
+            try cancellation.check()
+            try willExtract(entry)
+            try didExtract(entry, try queue.result(index).get())
+            queue.release(index)
         }
     }
 
@@ -514,25 +578,29 @@ struct ZipArchiveReader: ArchiveReader {
 
     /// Ghi một mục ZIP thường ra `dest`, kiểm tra CRC32 và dung lượng.
     private static func write(_ found: Entry?, of archive: Archive, entry: ArchiveEntry, to dest: URL,
-                              cancellation: WorkCancellation) throws {
+                              check: () throws -> Void) throws {
         guard let zipEntry = found, zipEntry.type == .file else {
             throw ArchiveReaderError.extractionFailed(String(localized: "Không tìm thấy tệp thông thường: \(entry.path)", bundle:L10n.bundle, locale:L10n.locale))
         }
-        try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let output = try createExclusiveFile(at: dest)
+        let output = try createExclusiveFileMakingParent(at: dest)
         defer { try? output.close() }
         var count: UInt64 = 0
-        let checksum = try archive.extract(zipEntry, bufferSize: 262_144) { chunk in
-            try cancellation.check()
+        let checksum = try archive.extract(zipEntry, bufferSize: bufferSize(for: zipEntry)) { chunk in
+            try check()
             count += UInt64(chunk.count)
             try output.write(contentsOf: chunk)
         }
         guard checksum == zipEntry.checksum, count == zipEntry.uncompressedSize else {
             throw ArchiveReaderError.extractionFailed(String(localized: "CRC32 hoặc dung lượng không khớp: \(entry.path)", bundle:L10n.bundle, locale:L10n.locale))
         }
-        var attributes = zipEntry.fileAttributes
-        if let date = entry.modifiedDate { attributes[.modificationDate] = date }
-        try FileManager.default.setAttributes(attributes, ofItemAtPath: dest.path)
+        let attributes = zipEntry.fileAttributes
+        try applyMetadata(to: output, permissions: (attributes[.posixPermissions] as? NSNumber)?.uint16Value,
+                          modified: entry.modifiedDate ?? attributes[.modificationDate] as? Date)
+    }
+
+    /// Bộ đệm vừa đủ cho tệp nhỏ (không cấp 256 KB cho tệp vài KB), tối đa 256 KB.
+    static func bufferSize(for entry: Entry) -> Int {
+        Int(min(262_144, max(4096, max(entry.compressedSize, entry.uncompressedSize).addingReportingOverflow(64).partialValue)))
     }
 
     func extractAll(to directory: URL) throws {
@@ -567,6 +635,11 @@ final class ZipLookup: @unchecked Sendable {
     /// Vị trí bản ghi của mục đầu tiên có đường dẫn này. Chưa có bảng (ví dụ mở từ snapshot cache)
     /// thì dựng một lần bằng một lượt đọc central directory; các lần sau tra hằng số.
     func centralOffset(for path: String, url: URL, archive: Archive) -> UInt64? {
+        centralOffsets(url: url, archive: archive)?[path]
+    }
+
+    /// Cả bảng vị trí, lấy một lần cho lượt giải nén nhiều tệp.
+    func centralOffsets(url: URL, archive: Archive) -> [String: UInt64]? {
         guard let key = ArchiveOpenCache.key(url: url) else { return nil }
         lock.lock(); defer { lock.unlock() }
         if offsets?.key != key {
@@ -580,8 +653,64 @@ final class ZipLookup: @unchecked Sendable {
             guard ArchiveOpenCache.key(url: url) == key else { return nil }
             offsets = (key, map)
         }
-        return offsets?.map[path]
+        return offsets?.map
     }
+}
+
+/// Điều phối giải nén song song nhưng giao kết quả theo thứ tự: các luồng nhận việc theo thứ tự tăng dần,
+/// chỉ chạy trước nơi nhận một đoạn có giới hạn (số tệp và dung lượng) để thư mục tạm không phình.
+final class OrderedExtraction: @unchecked Sendable {
+    private static let window = 128
+    private static let byteBudget: UInt64 = 1024 * 1024 * 1024
+    private let condition = NSCondition()
+    private let sizes: [UInt64]
+    private var results: [Int: Result<URL, Error>] = [:]
+    private var next = 0, released = 0
+    private var pendingBytes: UInt64 = 0
+    private var stopped = false, failed = false
+
+    init(sizes: [UInt64]) { self.sizes = sizes }
+
+    var isStopped: Bool { condition.lock(); defer { condition.unlock() }; return stopped }
+
+    /// Mục kế tiếp cần giải nén; nil khi hết việc, đã dừng hoặc một mục trước đó đã lỗi.
+    func claim() -> Int? {
+        condition.lock(); defer { condition.unlock() }
+        while !stopped, !failed, next < sizes.count {
+            let size = min(sizes[next], Self.byteBudget)
+            if next == released || (next - released < Self.window && pendingBytes + size <= Self.byteBudget) {
+                pendingBytes += size
+                next += 1
+                return next - 1
+            }
+            condition.wait()
+        }
+        return nil
+    }
+
+    func finish(_ index: Int, _ result: Result<URL, Error>) {
+        condition.lock(); defer { condition.unlock() }
+        results[index] = result
+        if case .failure = result { failed = true }
+        condition.broadcast()
+    }
+
+    func result(_ index: Int) -> Result<URL, Error> {
+        condition.lock(); defer { condition.unlock() }
+        while true {
+            if let result = results.removeValue(forKey: index) { return result }
+            condition.wait()
+        }
+    }
+
+    func release(_ index: Int) {
+        condition.lock(); defer { condition.unlock() }
+        released = index + 1
+        pendingBytes -= min(sizes[index], Self.byteBudget)
+        condition.broadcast()
+    }
+
+    func stop() { condition.lock(); stopped = true; condition.broadcast(); condition.unlock() }
 }
 
 // MARK: - Cache mở archive (key theo path + mtime + size)

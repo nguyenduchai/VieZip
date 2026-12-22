@@ -273,9 +273,9 @@ class ArchiveModel {
                       prefix.map({ d.path.hasPrefix($0) }) ?? true, request.date.matches(d.modifiedDate)
                 else { continue }
                 let name = request.accent ? foldVietnamese(d.name) : d.name.lowercased()
-                if name.contains(query) { result.append(d) }
+                if request.accent ? foldedContains(name, query) : name.contains(query) { result.append(d) }
             }
-            return result.sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
+            return ArchiveEntry.finderSorted(result, by: \.path)
         }
         for (index, e) in snapshot.entries.enumerated() {
             if index & 4095 == 0, cancellation?.isCancelled == true { return [] }
@@ -286,7 +286,7 @@ class ArchiveModel {
                   request.kind.matches(e), request.size.matches(size: e.size),
                   request.date.matches(e.modifiedDate) else { continue }
             let haystack = request.accent ? (aligned ? snapshot.folded[index] : foldVietnamese(e.path)) : e.path.lowercased()
-            if haystack.contains(query) || snapshot.contentMatches.contains(e.id) { result.append(e) }
+            if (request.accent ? foldedContains(haystack, query) : haystack.contains(query)) || snapshot.contentMatches.contains(e.id) { result.append(e) }
         }
         return result
     }
@@ -441,7 +441,7 @@ class ArchiveModel {
                 while !parent.isEmpty && parent != "." {
                     // Cha đã có nghĩa là các tổ tiên của nó đã được thêm.
                     guard dirs.insert(parent).inserted else { break }
-                    parent = (parent as NSString).deletingLastPathComponent
+                    parent = ArchiveEntry.parentPath(of: parent)
                 }
                 if !e.isDirectory { lastParent = e.parentPath }
             }
@@ -474,9 +474,10 @@ class ArchiveModel {
         var folderBuckets = [Int](repeating: 0, count: 8)
         for directory in dmap.values { folderBuckets[Int(directory.visibilityMask & 7)] += 1 }
         let stats = try directoryStats(children: idx, directories: dmap, cancellation: cancellation)
+        // Cây bên trái cùng thứ tự với danh sách: "Hồ sơ 2" trước "Hồ sơ 10".
         var directoryChildren: [String: [String]] = [:]
-        for path in dirs.sorted() {
-            directoryChildren[dmap[path]!.parentPath, default: []].append(path)
+        for directory in ArchiveEntry.finderSorted(Array(dmap.values)) {
+            directoryChildren[directory.parentPath, default: []].append(directory.path)
         }
         func tree(_ parent: String, visibleOnly: Bool) throws -> [FolderNode] {
             try cancellation?.check()
@@ -558,9 +559,9 @@ class ArchiveModel {
         var result = lists
         for key in lists.keys {
             try cancellation?.check()
-            result[key]!.sort {
-                if $0.isDirectory != $1.isDirectory { return $0.isDirectory }
-                return $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            let list = lists[key]!
+            result[key] = ArchiveEntry.finderSorted(list) { a, b in
+                list[a].isDirectory == list[b].isDirectory ? nil : list[a].isDirectory
             }
         }
         return result
@@ -579,11 +580,7 @@ class ArchiveModel {
     nonisolated private static func sortedWithinGroup(_ entries: [ArchiveEntry], by order: [KeyPathComparator<ArchiveEntry>]) -> [ArchiveEntry] {
         guard let first = order.first else { return entries }
         if order.count == 1, first.keyPath == \ArchiveEntry.name {
-            let ascending = first.order == .forward
-            return entries.sorted {
-                let result = $0.name.localizedStandardCompare($1.name)
-                return ascending ? result == .orderedAscending : result == .orderedDescending
-            }
+            return ArchiveEntry.finderSorted(entries, ascending: first.order == .forward)
         }
         return entries.sorted(using: order)
     }
@@ -969,9 +966,11 @@ class ArchiveModel {
         -> (String, String)? {
         // UTF-8 trước (nhanh, như cũ); chỉ khi không phải UTF-8 mới thử mã có BOM/Windows-1258.
         guard let text = (try? String(contentsOf: url, encoding: .utf8)) ?? TextDecoding.read(url) else { return nil }
-        guard let line = text.components(separatedBy: .newlines).first(where: {
-            (accentInsensitive ? foldVietnamese($0) : $0.lowercased()).contains(foldedQuery)
-        }) else { return nil }
+        func matches(_ part: String) -> Bool {
+            accentInsensitive ? foldedContains(foldVietnamese(part), foldedQuery) : part.lowercased().contains(foldedQuery)
+        }
+        // Phần lớn tệp không khớp: loại bằng một lượt trên cả tệp, chỉ tách dòng khi có kết quả.
+        guard matches(text), let line = text.components(separatedBy: .newlines).first(where: matches) else { return nil }
         var s = line.trimmingCharacters(in: .whitespaces)
         if s.count > 120 { s = String(s.prefix(120)) + "…" }
         return (id, s)
@@ -1007,7 +1006,47 @@ class ArchiveModel {
         return m
     }()
 
+    /// Bảng thẳng cho Latin, Latin mở rộng và khối dấu tiếng Việt (U+1E00–1EFF): scalar → chữ thường không dấu.
+    /// 0 là ký tự cần đi đường đầy đủ (dấu tổ hợp NFD, ký tự đổi thành nhiều scalar, khối chữ khác).
+    private static let directFold: [UInt16] = (0..<0x1F00).map { value in
+        guard value > 0, value < 0x300 || value >= 0x1E00, let scalar = Unicode.Scalar(UInt32(value)) else { return 0 }
+        let folded = foldThroughNormalization(String(scalar)).unicodeScalars
+        return folded.count == 1 ? UInt16(exactly: folded.first!.value) ?? 0 : 0
+    }
+
     static func foldVietnamese(_ s: String) -> String {
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(s.utf8.count)
+        let direct = directFold.withUnsafeBufferPointer { table in
+            for scalar in s.unicodeScalars {
+                guard scalar.value < 0x1F00 else { return false }
+                let folded = table[Int(scalar.value)]
+                switch folded {
+                case 0: return false
+                case ..<0x80: bytes.append(UInt8(folded))
+                case ..<0x800: bytes.append(0xC0 | UInt8(folded >> 6)); bytes.append(0x80 | UInt8(folded & 0x3F))
+                default:
+                    bytes.append(0xE0 | UInt8(folded >> 12))
+                    bytes.append(0x80 | UInt8((folded >> 6) & 0x3F))
+                    bytes.append(0x80 | UInt8(folded & 0x3F))
+                }
+            }
+            return true
+        }
+        return direct ? String(decoding: bytes, as: UTF8.self) : foldThroughNormalization(s)
+    }
+
+    /// Tìm chuỗi con theo byte. Chỉ dùng khi cả hai vế đã qua `foldVietnamese` (cùng chuẩn NFC, không dấu).
+    static func foldedContains(_ haystack: String, _ query: String) -> Bool {
+        var haystack = haystack, query = query
+        return haystack.withUTF8 { text in
+            query.withUTF8 { key in
+                key.isEmpty || (text.count >= key.count && memmem(text.baseAddress!, text.count, key.baseAddress!, key.count) != nil)
+            }
+        }
+    }
+
+    static func foldThroughNormalization(_ s: String) -> String {
         var out = String.UnicodeScalarView()
         for scalar in s.precomposedStringWithCanonicalMapping.lowercased().unicodeScalars {
             out.append(scalarFoldMap[scalar.value] ?? scalar)

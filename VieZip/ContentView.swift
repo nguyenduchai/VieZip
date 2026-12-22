@@ -348,6 +348,8 @@ private struct ArchiveBrowserView: View {
     @State private var conflictMessage = ""
     @State private var showConflicts = false
     @State private var completionMessage = ""
+    /// Thư mục vừa giải nén; nil khi Finder đã được mở theo tùy chọn của lượt giải nén.
+    @State private var completedDestination: URL?
     @State private var showCompletion = false
     @State private var showArchiveInfo = false
     @State private var quickLookEntry: ArchiveEntry?
@@ -438,6 +440,9 @@ private struct ArchiveBrowserView: View {
             Button("Thay thế tệp", role: .destructive) { retryWithPolicy(.replace) }
         } message: { Text(conflictMessage) }
         .alert("Kết quả giải nén", isPresented: $showCompletion) {
+            if let folder = completedDestination {
+                Button("Hiện trong Finder") { NSWorkspace.shared.activateFileViewerSelecting([folder]) }
+            }
             Button("OK", role: .cancel) {}
         } message: { Text(completionMessage) }
         .sheet(isPresented: $showHash) { CaseworkHashSheet(model: model) }
@@ -783,9 +788,12 @@ private struct ArchiveBrowserView: View {
         HStack(spacing: UI.Space.s) {
             if model.isOperationRunning, let done = model.progressDone {
                 // Tiến trình không chặn: vẫn duyệt và xem trước trong lúc giải nén/kiểm tra.
-                ProgressView(value: Double(done), total: Double(max(1, model.progressTotal)))
+                // Chưa biết tổng số mục (RAR/7Z kiểm tra bằng công cụ ngoài): thanh chạy liên tục, không hiện "0/1".
+                ProgressView(value: model.progressTotal > 0 ? Double(done) : nil, total: Double(max(1, model.progressTotal)))
+                    .progressViewStyle(.linear)
                     .frame(width: 110)
                 Text(model.cancelRequested ? L10n.text("Đang hủy…")
+                     : model.progressTotal == 0 ? L10n.text("Đang xử lý…")
                      : L10n.format("Đang xử lý %lld/%lld mục…", done, model.progressTotal))
                     .monospacedDigit()
                 Button("Hủy") { model.cancelRequested = true }
@@ -798,8 +806,9 @@ private struct ArchiveBrowserView: View {
                         .accessibilityLabel(Text(model.preparingFileCount > 0 ? L10n.text("Đang chuẩn bị tệp…") : ""))
                 }
                 if !model.selection.isEmpty {
-                    let sel = model.selection.compactMap { model.entry(for: $0) }.filter { !$0.isDirectory }
-                    Text("Đã chọn \(model.selection.count): \(ByteCountFormatter.string(fromByteCount: Int64(clamping: ArchiveEntry.totalSize(sel)), countStyle: .file))")
+                    // Gồm cả nội dung bên trong thư mục được chọn, khớp với bảng thông tin và lượt giải nén.
+                    let bytes = model.selectionStats(model.selection).bytes
+                    Text("Đã chọn \(model.selection.count): \(ByteCountFormatter.string(fromByteCount: Int64(clamping: bytes), countStyle: .file))")
                         .monospacedDigit()
                 } else {
                     let shownCount = model.presentedEntries(sortedBy: tab.sortOrder).count
@@ -910,12 +919,23 @@ private struct ArchiveBrowserView: View {
         model.isOperationRunning = true
         model.cancelRequested = false
         model.progressDone = 0
-        model.progressTotal = 1
+        model.progressTotal = 0
         Task {
+            // Chỉ giữ giá trị mới nhất để archive nhiều tệp không dồn việc lên giao diện.
+            let (ticks, tick) = AsyncStream.makeStream(of: (done: Int, total: Int).self, bufferingPolicy: .bufferingNewest(1))
+            let pump = Task {
+                for await value in ticks where model.workCancellation === cancellation && value.done > (model.progressDone ?? .max) {
+                    model.progressDone = value.done
+                    model.progressTotal = value.total
+                }
+            }
+            defer { tick.finish(); pump.cancel() }
             defer { model.isOperationRunning = false; model.progressDone = nil; model.cancelRequested = false }
             do {
                 let result = try await Task.detached(priority: .userInitiated) {
-                    try ArchiveVerification.test(url: archive, password: password, cancellation: cancellation)
+                    try ArchiveVerification.test(url: archive, password: password, cancellation: cancellation) { done, total in
+                        tick.yield((done, total))
+                    }
                 }.value
                 verificationMessage = String(localized: "PASS — \(result.checkedFiles) tệp.\n\n\(result.method)\n\nTệp nguồn được giữ nguyên. SHA-256 là thao tác đối chiếu riêng.", bundle:L10n.bundle, locale:L10n.locale)
                 showVerification = true
@@ -1003,6 +1023,7 @@ private struct ArchiveBrowserView: View {
                 model.lastOperationReport = report
                 completionMessage = String(localized: "\(L10n.text(report.outcome)): \(result.completed) mục đã giải nén; \(result.skipped) mục bỏ qua.\n\nĐích: \(result.destination.path)\n\nTệp nguồn được giữ nguyên. Có thể xuất kết quả từ menu Tệp nén → Xuất kết quả giải nén.", bundle:L10n.bundle, locale:L10n.locale)
                 CompletionNotifier.post(completed:result.completed,skipped:result.skipped,wasActive:NSApp.isActive)
+                completedDestination = options.reveal ? nil : result.destination
                 if options.reveal { NSWorkspace.shared.open(result.destination) }
                 showCompletion = true
             } catch let conflict as ExtractionConflict {
@@ -1170,10 +1191,15 @@ private struct StartScreen: View {
     @State private var gridWidth: CGFloat = 900
     @State private var restoreOnLaunch = BrowserPreferences.current.bool("restore")
 
+    /// Đọc đĩa và cài đặt một lần cho mỗi lần hiện màn hình, không lặp lại theo từng phím gõ, đổi cỡ hay kéo thả.
+    @State private var loadedRecents: [RecentArchiveInfo]?
+
     private var query: String { workspace.selectedTab?.model.searchText ?? "" }
 
+    private func loadRecents() -> [RecentArchiveInfo] { workspace.recentArchiveURLs.map { RecentArchiveInfo(url: $0) } }
+
     var body: some View {
-        let recents = workspace.recentArchiveURLs.map { RecentArchiveInfo(url: $0) }
+        let recents = loadedRecents ?? loadRecents()
         let shown = recents.filter { $0.matches(query) }
         ScrollView {
             VStack(alignment: .leading, spacing: UI.Start.sectionGap) {
@@ -1195,6 +1221,13 @@ private struct StartScreen: View {
         .animation(.easeOut(duration: 0.15), value: isDropTargeted)
         .onReceive(NotificationCenter.default.publisher(for: .zipSettingsSaved)) { _ in
             restoreOnLaunch = BrowserPreferences.current.bool("restore")
+            loadedRecents = loadRecents()
+        }
+        .onAppear { loadedRecents = loadRecents() }
+        .onChange(of: workspace.recentArchiveURLs) { loadedRecents = loadRecents() }
+        // Tệp có thể đã đổi trong Finder, thời gian "2 giờ trước" cũng cần tính lại.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            loadedRecents = loadRecents()
         }
     }
 

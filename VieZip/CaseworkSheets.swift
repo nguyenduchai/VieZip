@@ -143,7 +143,7 @@ struct CaseworkExportSheet: View {
                         // Danh mục toàn bộ theo thứ tự đường dẫn như Finder (danh mục khi mở giữ thứ tự trong tệp nén).
                         let entries = scopeName == "Các mục đã chọn"
                             ? ExtractionPlan.expandedEntries(all: allEntries, selectedPaths: selection)
-                            : allEntries.sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
+                            : ArchiveEntry.finderSorted(allEntries, by: \.path)
                         result = OperationReport(archiveURL: archive, scope: scopeName, outcome: "Danh mục — chưa kiểm tra toàn vẹn",
                                                  items: entries.map { OperationItem(entry: $0, status: "Liệt kê") })
                     }

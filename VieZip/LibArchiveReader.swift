@@ -189,8 +189,7 @@ struct LibArchiveReader: ArchiveReader {
     /// Ghi dữ liệu mục hiện tại của handle ra `dest`, kiểm tra dung lượng khai báo.
     private func writeData(_ handle: LibArchiveHandle, found: ArchiveEntry, to dest: URL,
                            buffer: inout [UInt8], cancellation: WorkCancellation) throws {
-        try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let output = try createExclusiveFile(at: dest)
+        let output = try createExclusiveFileMakingParent(at: dest)
         defer { try? output.close() }
         var total: UInt64 = 0
         while true {
@@ -202,7 +201,7 @@ struct LibArchiveReader: ArchiveReader {
             try output.write(contentsOf: buffer[0..<n])
         }
         guard total == found.size else { throw ArchiveReaderError.extractionFailed(String(localized: "Dung lượng giải nén không khớp: \(found.path)", bundle:L10n.bundle, locale:L10n.locale)) }
-        if let date = found.modifiedDate { try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: dest.path) }
+        try applyMetadata(to: output, modified: found.modifiedDate)
     }
 
     func verify(cancellation: WorkCancellation = WorkCancellation()) throws -> IntegrityResult {

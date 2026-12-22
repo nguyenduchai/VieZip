@@ -379,3 +379,40 @@ Còn lại:
 
 - `ArchiveModel.refresh()` (đọc lại nguồn) đã có kiểm thử nhưng chưa có lệnh nào trên giao diện gọi tới.
 - Cảnh báo trình biên dịch về `weak self` trong `openEntry` vẫn còn.
+
+## 10. Kết quả triển khai đợt 6 — giải nén song song, tìm kiếm, sắp xếp (build 34, 22/12/2026)
+
+Đo trên Apple M1 Pro 10 nhân, macOS 27.2, biên dịch `-O`, cùng một bộ tệp sinh tự động, trước và sau thay đổi. Mỗi số là một lượt chạy, chỉ để so sánh tương đối.
+
+| Thao tác | Build 33 | Build 34 |
+|---|---:|---:|
+| Kiểm tra toàn vẹn ZIP 433 MB (24 tệp) | 1.721–1.756 ms | 233 ms |
+| Kiểm tra toàn vẹn ZIP 10.000 tệp nhỏ | 200–214 ms | 67 ms |
+| Giải nén ZIP 433 MB (788 MB sau giải nén) | 1.901–1.943 ms | 288–583 ms |
+| Giải nén ZIP 10.000 tệp nhỏ | 8.314–8.997 ms | 4.428 ms |
+| Lọc tên trong 100.000 mục | 95 ms | 14 ms |
+| Lập chỉ mục 100.000 mục | 1.203–1.244 ms | 504–511 ms |
+| Đọc danh mục 100.000 mục | 494–527 ms | 383–409 ms |
+| Mở rộng và sắp xếp lựa chọn 100.000 mục | 2.458–2.467 ms | 791–806 ms |
+
+Tìm trong nội dung không nhanh hơn rõ rệt: 1.438 → 1.270 ms khi có nhiều kết quả, 250 → 284 ms khi không có kết quả (dao động giữa các lượt đo).
+
+**Thuật toán**
+
+- Mỗi mục ZIP nén độc lập nên được giải nén trên tối đa 8 luồng, mỗi luồng một con trỏ đọc. Kết quả vẫn giao tuần tự đúng thứ tự, nên báo cáo, mục lỗi, Hủy và quy tắc trùng tên giữ như cũ. Tên chỉ khác hoa/thường thì chạy tuần tự. CRC32 và dung lượng vẫn được kiểm tra cho từng tệp.
+- Chuyển tệp vào đích bằng đổi tên nguyên tử có cờ từ chối ghi đè; kiểm tra liên kết tượng trưng bằng `lstat`.
+- Sắp xếp kiểu Finder chuyển khóa sang UTF-16 một lần; kết quả trùng `localizedStandardCompare`.
+- Gộp dấu tiếng Việt bằng bảng thẳng; ký tự ngoài bảng và chuỗi NFD vẫn đi đường chuẩn hóa đầy đủ.
+
+**Giao diện**
+
+- Cây thư mục bên trái xếp “Hồ sơ 2” trước “Hồ sơ 10”, giống danh sách.
+- Thanh trạng thái tính cả nội dung trong thư mục đang chọn (trước đây hiện 0 byte).
+- Kiểm tra toàn vẹn ZIP báo số mục thật; định dạng chưa biết tổng số dùng thanh chạy liên tục.
+- Hộp kết quả giải nén có nút “Hiện trong Finder” khi chưa bật tự mở thư mục kết quả.
+- Màn hình bắt đầu không đọc lại đĩa theo từng phím gõ hoặc khi đổi cỡ cửa sổ.
+
+**Giới hạn còn lại**
+
+- Với hàng chục nghìn tệp nhỏ, phần lớn thời gian còn lại là lệnh đổi tên của hệ thống tệp.
+- RAR, 7Z, TAR và ZIP có mật khẩu vẫn giải nén tuần tự.
