@@ -38,10 +38,7 @@ enum ExtractionPlan {
     static func expandedEntries(all: [ArchiveEntry], selectedPaths: Set<String>?) -> [ArchiveEntry] {
         var byPath: [String: ArchiveEntry] = [:]
         var selectedWithDescendants = Set<String>()
-        func parent(of path: String) -> String {
-            let p = (path as NSString).deletingLastPathComponent
-            return p == "." ? "" : p
-        }
+        func parent(of path: String) -> String { ArchiveEntry.parentPath(of: path) }
         for entry in all {
             if let selectedPaths {
                 var included = selectedPaths.contains(entry.path)
@@ -73,12 +70,12 @@ enum ExtractionPlan {
                 ancestor = next
             }
         }
-        let keyed = byPath.values.map { ($0, $0.path.split(separator: "/").count) }
-        return keyed.sorted {
-            if $0.0.isDirectory != $1.0.isDirectory { return $0.0.isDirectory }
-            if $0.1 != $1.1 { return $0.1 < $1.1 }
-            return $0.0.path.localizedStandardCompare($1.0.path) == .orderedAscending
-        }.map(\.0)
+        let entries = Array(byPath.values)
+        let depths = entries.map { $0.path.utf8.split(separator: UInt8(ascii: "/")).count }
+        return ArchiveEntry.finderSorted(entries, by: \.path) { a, b in
+            if entries[a].isDirectory != entries[b].isDirectory { return entries[a].isDirectory }
+            return depths[a] == depths[b] ? nil : depths[a] < depths[b]
+        }
     }
 
     static func validate(_ path: String) throws {
@@ -107,7 +104,7 @@ enum ExtractionService {
         var destination = options.destination.standardizedFileURL
         if options.createEnclosingFolder { destination = QuickExtractor.outputDirectory(for: archiveURL, in: destination) }
         let root = destination.resolvingSymlinksInPath().standardizedFileURL
-        let archive = archiveURL.resolvingSymlinksInPath().standardizedFileURL
+        let archiveKey = key(archiveURL.resolvingSymlinksInPath())
         var report = OperationReport(archiveURL: archiveURL,
                                      scope: options.selectedPaths == nil ? "Toàn bộ archive" : "Các mục đã chọn (kèm mục con)",
                                      outcome: "Đang xử lý", destination: root,
@@ -142,7 +139,7 @@ enum ExtractionService {
                 }
                 let parent = mapped[entry.parentPath] ?? root
                 var target = parent.appendingPathComponent(entry.name, isDirectory: entry.isDirectory)
-                try validateTarget(target, root: root, archive: archive, verified: &planVerified)
+                try validateTarget(target, root: root, archiveKey: archiveKey, verified: &planVerified)
                 var isDir: ObjCBool = false
                 let exists = fm.fileExists(atPath: target.path, isDirectory: &isDir)
                 let conflict = (exists && !(entry.isDirectory && isDir.boolValue)) || reserved.contains(key(target))
@@ -188,7 +185,7 @@ enum ExtractionService {
                 try cancellation.check()
                 let index = reportIndex[target.entry.path]!
                 do {
-                    try validateTarget(target.url, root: root, archive: archive)
+                    try validateTarget(target.url, root: root, archiveKey: archiveKey)
                     try fm.createDirectory(at: target.url, withIntermediateDirectories: true)
                     done += 1
                     report.items[index].status = "Đã giải nén"
@@ -212,6 +209,7 @@ enum ExtractionService {
                     }
                 }
                 let workRoot = staging.resolvingSymlinksInPath().standardizedFileURL
+                var stagingParents = Set<String>() // thư mục cha trong staging đã xác nhận nằm trong workRoot
                 var current: Int?
                 do {
                     try reader.extractBatch(fileEntries, to: staging, cancellation: cancellation, willExtract: { entry in
@@ -222,22 +220,32 @@ enum ExtractionService {
                             throw ArchiveReaderError.extractionFailed(String(localized: "Mục giải nén không hợp lệ hoặc sai dung lượng: \(entry.path)", bundle:L10n.bundle, locale:L10n.locale))
                         }
                         current = index
-                        let resolved = produced.resolvingSymlinksInPath().standardizedFileURL
-                        let attrs = try fm.attributesOfItem(atPath: produced.path)
-                        guard resolved.path.hasPrefix(workRoot.path + "/"), attrs[.type] as? FileAttributeType == .typeRegular,
-                              (attrs[.size] as? NSNumber)?.uint64Value == target.entry.size else {
+                        let producedParent = produced.deletingLastPathComponent().path
+                        if !stagingParents.contains(producedParent) {
+                            let resolved = produced.resolvingSymlinksInPath().standardizedFileURL
+                            if resolved.path.hasPrefix(workRoot.path + "/") { stagingParents.insert(producedParent) }
+                        }
+                        let info = fileStatus(produced.path)
+                        guard stagingParents.contains(producedParent), let info, info.st_mode & S_IFMT == S_IFREG,
+                              UInt64(info.st_size) == target.entry.size else {
                             throw ArchiveReaderError.extractionFailed(String(localized: "Mục giải nén không hợp lệ hoặc sai dung lượng: \(target.entry.path)", bundle:L10n.bundle, locale:L10n.locale))
                         }
                         try cancellation.check()
-                        try validateTarget(target.url, root: root, archive: archive)
-                        try fm.createDirectory(at: target.url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                        if fm.fileExists(atPath: target.url.path) {
+                        try validateTarget(target.url, root: root, archiveKey: archiveKey)
+                        let folder = target.url.deletingLastPathComponent()
+                        if fileStatus(folder.path).map({ $0.st_mode & S_IFMT != S_IFDIR }) ?? true {
+                            try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+                        }
+                        if fileStatus(target.url.path) != nil {
                             guard options.conflictPolicy == .replace else { throw ExtractionConflict(paths: [target.entry.path]) }
                             let existing = try fm.attributesOfItem(atPath: target.url.path)
                             guard existing[.type] as? FileAttributeType == .typeRegular else { throw ArchiveReaderError.extractionFailed(String(localized: "Đích không phải tệp thông thường.", bundle:L10n.bundle, locale:L10n.locale)) }
                             _ = try fm.replaceItemAt(target.url, withItemAt: produced)
-                        } else { try fm.moveItem(at: produced, to: target.url) }
-                        try fm.setAttributes([.modificationDate: options.preserveDates ? (target.entry.modifiedDate ?? Date()) : Date()], ofItemAtPath: target.url.path)
+                        } else { try moveWithoutReplacing(produced, to: target.url) }
+                        let modified = options.preserveDates ? (target.entry.modifiedDate ?? Date()) : Date()
+                        if utimensat(AT_FDCWD, target.url.path, modified.modificationTimes, AT_SYMLINK_NOFOLLOW) != 0 {
+                            try fm.setAttributes([.modificationDate: modified], ofItemAtPath: target.url.path)
+                        }
                         done += 1
                         report.items[index].status = "Đã giải nén"
                         current = nil
@@ -276,15 +284,31 @@ enum ExtractionService {
         var cursor = path
         while !cursor.isEmpty && cursor != "." {
             if skipped.contains(cursor) { return true }
-            let next = (cursor as NSString).deletingLastPathComponent
+            let next = ArchiveEntry.parentPath(of: cursor)
             if next == cursor { break }
             cursor = next
         }
         return false
     }
 
+    /// `lstat`: không đi theo liên kết và không đọc thuộc tính mở rộng như `attributesOfItem`. nil khi không có mục.
+    private static func fileStatus(_ path: String) -> stat? {
+        var info = stat()
+        return lstat(path, &info) == 0 ? info : nil
+    }
+
+    /// Đổi tên nguyên tử, từ chối nếu đích vừa xuất hiện. Khác ổ đĩa hoặc hệ tệp không hỗ trợ thì dùng FileManager.
+    private static func moveWithoutReplacing(_ source: URL, to target: URL) throws {
+        if renamex_np(source.path, target.path, UInt32(RENAME_EXCL)) == 0 { return }
+        try FileManager.default.moveItem(at: source, to: target)
+    }
+
     private static func key(_ url: URL) -> String {
-        url.standardizedFileURL.path.precomposedStringWithCanonicalMapping.lowercased()
+        key(path: url.standardizedFileURL.path)
+    }
+
+    private static func key(path: String) -> String {
+        path.precomposedStringWithCanonicalMapping.lowercased()
     }
 
     private static func availableName(_ target: URL, reserved: Set<String>) -> URL {
@@ -304,29 +328,27 @@ enum ExtractionService {
     /// `verified`: thư mục đã kiểm tra không phải liên kết trong cùng lượt lập kế hoạch (chưa ghi gì),
     /// để archive nhiều tệp chung thư mục không `stat` lại mọi cấp cho từng tệp. Lượt ghi thật gọi không có
     /// bộ nhớ này nên vẫn kiểm tra đầy đủ ngay trước khi tạo thư mục hoặc chuyển từng tệp.
-    private static func validateTarget(_ target: URL, root: URL, archive: URL, verified: inout Set<String>) throws {
-        let fm = FileManager.default
-        let standardized = target.standardizedFileURL
-        guard standardized.path.hasPrefix(root.path + "/"), key(standardized) != key(archive) else {
+    private static func validateTarget(_ target: URL, root: URL, archiveKey: String, verified: inout Set<String>) throws {
+        let path = target.standardizedFileURL.path, rootPath = root.path
+        guard path.hasPrefix(rootPath + "/"), key(path: path) != archiveKey else {
             throw ArchiveReaderError.extractionFailed(String(localized: "Đích giải nén không an toàn: \(target.lastPathComponent)", bundle:L10n.bundle, locale:L10n.locale))
         }
-        var cursor = standardized
+        var cursor = path
         var checked: [String] = []
-        while cursor.path != root.path {
-            if verified.contains(cursor.path) { break }
-            if let attrs = try? fm.attributesOfItem(atPath: cursor.path),
-               attrs[.type] as? FileAttributeType == .typeSymbolicLink {
-                throw ArchiveReaderError.extractionFailed(String(localized: "Đích giải nén có liên kết tượng trưng: \(cursor.lastPathComponent)", bundle:L10n.bundle, locale:L10n.locale))
+        while cursor != rootPath, cursor.utf8.count > 1 {
+            if verified.contains(cursor) { break }
+            if let info = fileStatus(cursor), info.st_mode & S_IFMT == S_IFLNK {
+                throw ArchiveReaderError.extractionFailed(String(localized: "Đích giải nén có liên kết tượng trưng: \((cursor as NSString).lastPathComponent)", bundle:L10n.bundle, locale:L10n.locale))
             }
             // Chỉ nhớ các cấp cha (đích cuối có thể là tệp sắp ghi).
-            if cursor != standardized { checked.append(cursor.path) }
-            cursor.deleteLastPathComponent()
+            if cursor != path { checked.append(cursor) }
+            cursor = (cursor as NSString).deletingLastPathComponent
         }
         verified.formUnion(checked)
     }
 
-    private static func validateTarget(_ target: URL, root: URL, archive: URL) throws {
+    private static func validateTarget(_ target: URL, root: URL, archiveKey: String) throws {
         var none = Set<String>()
-        try validateTarget(target, root: root, archive: archive, verified: &none)
+        try validateTarget(target, root: root, archiveKey: archiveKey, verified: &none)
     }
 }

@@ -56,12 +56,49 @@ struct ArchiveEntry: Identifiable, Hashable, Sendable {
     }
 
     private mutating func derive() {
-        let ns = path as NSString
-        name = ns.lastPathComponent
-        let parent = ns.deletingLastPathComponent
-        parentPath = parent == "." ? "" : parent
-        fileExtension = isDirectory ? "" : (name as NSString).pathExtension.lowercased()
+        parentPath = Self.parentPath(of: path)
+        // Đường dẫn chuẩn (không "/" thừa): tách thẳng trên UTF-8, không qua NSString cho từng mục.
+        let slash = UInt8(ascii: "/"), bytes = path.utf8
+        if let last = bytes.last, last != slash {
+            name = bytes.lastIndex(of: slash).map { String(path[bytes.index(after: $0)...]) } ?? path
+        } else {
+            name = (path as NSString).lastPathComponent
+        }
+        fileExtension = isDirectory ? "" : Self.lowercasedExtension(of: name)
         visibilityMask = Self.mask(for: path)
+    }
+
+    /// Thư mục cha, "" ở gốc. Cùng kết quả với `NSString.deletingLastPathComponent` (và "." thành "").
+    static func parentPath(of path: String) -> String {
+        let slash = UInt8(ascii: "/"), bytes = path.utf8
+        // "//" ở bất kỳ đâu được NSString gộp lại: để NSString xử lý.
+        var cut: String.Index?, previous = slash, regular = true
+        for index in bytes.indices {
+            let byte = bytes[index]
+            if byte == slash {
+                if previous == slash { regular = false; break }
+                cut = index
+            }
+            previous = byte
+        }
+        if regular, previous != slash {
+            guard let cut else { return "" }
+            let parent = path[..<cut]
+            return parent == "." ? "" : String(parent)
+        }
+        let parent = (path as NSString).deletingLastPathComponent
+        return parent == "." ? "" : parent
+    }
+
+    /// Đuôi chữ-số ASCII thường gặp được đọc trực tiếp; trường hợp khác theo quy tắc của NSString.
+    private static func lowercasedExtension(of name: String) -> String {
+        let bytes = name.utf8
+        guard let dot = bytes.lastIndex(of: UInt8(ascii: ".")) else { return "" }
+        let suffix = bytes[bytes.index(after: dot)...]
+        if bytes.first != UInt8(ascii: "."), !suffix.isEmpty, suffix.allSatisfy({
+            (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0)
+        }) { return name[suffix.startIndex...].lowercased() }
+        return (name as NSString).pathExtension.lowercased()
     }
 
     /// Cùng quy tắc với bộ lọc hiển thị cũ (tách theo "/", bỏ thành phần rỗng).
@@ -86,6 +123,22 @@ struct ArchiveEntry: Identifiable, Hashable, Sendable {
             let sum = total.addingReportingOverflow(entry.size)
             return sum.overflow ? .max : sum.partialValue
         }
+    }
+
+    /// Sắp xếp như Finder (`localizedStandardCompare`). Chuỗi khóa được chuyển sang UTF-16 một lần:
+    /// chuỗi Swift bắc cầu phải giải mã UTF-8 lại ở mỗi phép so, chiếm phần lớn thời gian với tên tiếng Việt.
+    /// `precedes` so nhóm trước (nil là cùng nhóm, so tiếp theo khóa).
+    static func finderSorted(_ entries: [ArchiveEntry], by key: KeyPath<ArchiveEntry, String> = \.name, ascending: Bool = true,
+                             precedes: (Int, Int) -> Bool? = { _, _ in nil }) -> [ArchiveEntry] {
+        guard entries.count > 1 else { return entries }
+        let keys = entries.map { entry -> NSString in
+            let units = Array(entry[keyPath: key].utf16)
+            return NSString(characters: units, length: units.count)
+        }
+        let wanted: ComparisonResult = ascending ? .orderedAscending : .orderedDescending
+        return entries.indices.sorted { a, b in
+            precedes(a, b) ?? (keys[a].localizedStandardCompare(keys[b] as String) == wanted)
+        }.map { entries[$0] }
     }
 
     // MARK: - Kind & icon

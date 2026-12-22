@@ -1,0 +1,14 @@
+{
+ "status": "PASS",
+ "version": "1.1",
+ "build": "34",
+ "minimumSystemVersion": "26.0",
+ "change": "Parallel ZIP extraction and verification, faster search/index/sort, natural folder tree order, folder sizes in the status bar, Show in Finder after extraction",
+ "testCases": "470 PASS",
+ "uiStructure": "PASS 65/65",
+ "localization": "PASS",
+ "visualCheck": "Window-only captures of a separate test copy (own bundle ID): file list and folder tree, selection size, verification result, extraction sheet and result with Show in Finder",
+ "notVerified": "Pressing Show in Finder; start screen with recent cards; live progress of a long verification; installed app launch (recorded separately after install)",
+ "architecture": "arm64",
+ "signing": "local ad-hoc; not notarized"
+}
